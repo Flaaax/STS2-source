@@ -10,7 +10,7 @@ The default [main branch](https://github.com/Flaaax/STS2-source/tree/main) follo
 
 | Game branch | Current version | Source snapshot |
 | --- | --- | --- |
-| Stable | 0.111.1 | [0.111.0](https://github.com/Flaaax/STS2-source/tree/0.111.0) |
+| Stable | 0.111.1 | [0.111.1](https://github.com/Flaaax/STS2-source/tree/0.111.1) |
 | Public beta | 0.114.0 | [0.114.0](https://github.com/Flaaax/STS2-source/tree/0.114.0) |
 
 ## Where to look
@@ -26,6 +26,7 @@ The default [main branch](https://github.com/Flaaax/STS2-source/tree/main) follo
 
 - [0.114.0](https://github.com/Flaaax/STS2-source/tree/0.114.0)
 - [0.113.0](https://github.com/Flaaax/STS2-source/tree/0.113.0)
+- [0.111.1](https://github.com/Flaaax/STS2-source/tree/0.111.1)
 - [0.111.0](https://github.com/Flaaax/STS2-source/tree/0.111.0)
 - [0.110.0](https://github.com/Flaaax/STS2-source/tree/0.110.0)
 - [0.109.1](https://github.com/Flaaax/STS2-source/tree/0.109.1)
