@@ -1,5 +1,7 @@
 ## STS2
 
+中文 · [English](README.en.md)
+
 这是 [Slay The Spire 2](https://store.steampowered.com/app/2868840/Slay_the_Spire_2/) 的反编译仓库，仅供 mod 开发和学习使用，侵删。
 
 ## 仓库运作方式
@@ -9,7 +11,7 @@
 
 ## 当前游戏版本
 
-- 稳定版：`0.107.1`
+- 稳定版：`0.111.1`（参考快照为 `0.111.0`）
 - 测试版：`0.114.0`
 
 ## 常见入口
