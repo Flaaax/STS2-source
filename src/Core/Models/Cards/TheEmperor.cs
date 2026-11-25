@@ -10,7 +10,7 @@ namespace MegaCrit.Sts2.Core.Models.Cards;
 
 public sealed class TheEmperor : CardModel
 {
-	protected override IEnumerable<DynamicVar> CanonicalVars => new global::_003C_003Ez__ReadOnlySingleElementList<DynamicVar>(new EnergyVar(7));
+	protected override IEnumerable<DynamicVar> CanonicalVars => new global::_003C_003Ez__ReadOnlySingleElementList<DynamicVar>(new EnergyVar(3));
 
 	public override IEnumerable<CardKeyword> CanonicalKeywords => new global::_003C_003Ez__ReadOnlySingleElementList<CardKeyword>(CardKeyword.Exhaust);
 
@@ -28,6 +28,6 @@ public sealed class TheEmperor : CardModel
 
 	protected override void OnUpgrade()
 	{
-		base.DynamicVars.Energy.UpgradeValueBy(2m);
+		base.DynamicVars.Energy.UpgradeValueBy(1m);
 	}
 }

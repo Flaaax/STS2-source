@@ -26,6 +26,7 @@ using MegaCrit.Sts2.Core.Nodes.GodotExtensions;
 using MegaCrit.Sts2.Core.Nodes.Multiplayer;
 using MegaCrit.Sts2.Core.Nodes.Screens.CharacterSelect;
 using MegaCrit.Sts2.Core.Nodes.Screens.MainMenu;
+using MegaCrit.Sts2.Core.Nodes.Screens.ScreenContext;
 using MegaCrit.Sts2.Core.Nodes.Vfx.Ui;
 using MegaCrit.Sts2.Core.Nodes.Vfx.Utilities;
 using MegaCrit.Sts2.Core.Platform;
@@ -112,7 +113,18 @@ public partial class NDreadScreen : NSubmenu, IStartRunLobbyListener, ICharacter
 
 	public StartRunLobby Lobby => _lobby;
 
-	protected override Control? InitialFocusedControl => _overriddenFocusedControl ?? _charButtonContainer.GetChild<Control>(0);
+	protected override Control InitialFocusedControl
+	{
+		get
+		{
+			NDreadInfoDisclaimer nDreadInfoDisclaimer = GetChildren().OfType<NDreadInfoDisclaimer>().FirstOrDefault();
+			if (nDreadInfoDisclaimer != null)
+			{
+				return nDreadInfoDisclaimer;
+			}
+			return _overriddenFocusedControl ?? _charButtonContainer.GetChild<Control>(0);
+		}
+	}
 
 	public override void _Ready()
 	{
@@ -139,6 +151,7 @@ public partial class NDreadScreen : NSubmenu, IStartRunLobbyListener, ICharacter
 		_unreadyButton.Disable();
 		_dreadInfoButton = GetNode<NDreadInfoButton>("%DreadInfoButton");
 		_dreadInfoButton.Connect(NClickableControl.SignalName.Released, Callable.From<NButton>(OpenDreadInfo));
+		_dreadInfoButton.Disable();
 		_chainVisualization = GetNode<NChainVisualization>("%DreadWinStreak");
 		_scoreLabels = GetNode<MegaRichTextLabel>("%ScoreLabels");
 		_scoreValues = GetNode<MegaRichTextLabel>("%ScoreValues");
@@ -461,6 +474,7 @@ public partial class NDreadScreen : NSubmenu, IStartRunLobbyListener, ICharacter
 	{
 		base.OnSubmenuClosed();
 		_embarkButton.Disable();
+		_dreadInfoButton.Disable();
 		_remotePlayerContainer.Cleanup();
 		if (_lobby.NetService.Type.IsMultiplayer())
 		{
@@ -672,6 +686,7 @@ public partial class NDreadScreen : NSubmenu, IStartRunLobbyListener, ICharacter
 	private void OpenDreadInfo(NButton _)
 	{
 		this.AddChildSafely(NDreadInfoDisclaimer.Create(isDelayedOpen: false));
+		ActiveScreenContext.Instance.Update();
 	}
 
 	private void UpdateRichPresence()
@@ -702,6 +717,7 @@ public partial class NDreadScreen : NSubmenu, IStartRunLobbyListener, ICharacter
 		_rotatingDisplayCharacterOverride = null;
 		_rotatingPostAnimationCharacterSelect = null;
 		_embarkButton.Enable();
+		_dreadInfoButton.Enable();
 		bool flag = _lobby.NetService.Type == NetGameType.Singleplayer;
 		ModelId preferredCharacterId = (flag ? SaveManager.Instance.Progress.PreferredDreadCharacter : SaveManager.Instance.Progress.PreferredMultiplayerDreadCharacter);
 		PendingDreadWinStreakResult pendingDreadWinStreakResult = (flag ? SaveManager.Instance.Progress.PendingSingleplayerDreadWinStreakResult : SaveManager.Instance.Progress.PendingMultiplayerDreadWinStreakResult);
@@ -750,6 +766,7 @@ public partial class NDreadScreen : NSubmenu, IStartRunLobbyListener, ICharacter
 		if (!SaveManager.Instance.SeenPopup("dread_disclaimer"))
 		{
 			this.AddChildSafely(NDreadInfoDisclaimer.Create(isDelayedOpen: true));
+			ActiveScreenContext.Instance.Update();
 		}
 		foreach (StartRunLobbyPlayer player in _lobby.Players)
 		{

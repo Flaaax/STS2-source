@@ -38,7 +38,7 @@ public sealed class TheSun : CardModel
 	{
 		await CardPileCmd.Draw(choiceContext, base.DynamicVars.Cards.BaseValue, base.Owner);
 		await PlayerCmd.GainEnergy(base.DynamicVars.Energy.IntValue, base.Owner);
-		await CardPileCmd.AddToCombatAndPreview<Soot>(base.Owner.Creature, PileType.Discard, 1, base.Owner);
+		await CardPileCmd.AddToCombatAndPreview<Soot>(base.Owner.Creature, PileType.Draw, 2, base.Owner, CardPilePosition.Random);
 	}
 
 	protected override void OnUpgrade()

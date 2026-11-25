@@ -94,8 +94,8 @@ public partial class NPopupYesNoButton : NButton
 		string[] hotkeys = Hotkeys;
 		foreach (string hotkey in hotkeys)
 		{
-			NHotkeyManager.Instance.RemoveHotkeyPressedBinding(hotkey, base.OnPressHandler);
-			NHotkeyManager.Instance.RemoveHotkeyReleasedBinding(hotkey, base.OnReleaseHandler);
+			NHotkeyManager.Instance.RemoveHotkeyPressedBinding(hotkey, this, base.OnPressHandler);
+			NHotkeyManager.Instance.RemoveHotkeyReleasedBinding(hotkey, this, base.OnReleaseHandler);
 		}
 	}
 

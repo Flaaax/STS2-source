@@ -25,6 +25,8 @@ public partial class NCannotPlayCardFtue : NFtue
 
 	private Control _sneakyHitbox;
 
+	protected override string SeenOnShowId => "cannot_play_card_ftue";
+
 	public override void _Ready()
 	{
 		_header = GetNode<MegaLabel>("FtuePopup/Header");

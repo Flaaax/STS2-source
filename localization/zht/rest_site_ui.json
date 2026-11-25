@@ -1,5 +1,6 @@
 {
   "OPTION_CLONE.description": "複製所有附魔為[gold]{EnchantmentName}[/gold]的卡牌。",
+  "OPTION_CLONE.descriptionDisabled": "[red]你的牌組中已沒有附魔為再製的卡牌。[/red]",
   "OPTION_CLONE.name": "再製",
   "OPTION_COOK.description": "[gold]移除[/gold]你[gold]牌組[/gold]中的 [blue]{Cards}[/blue] 張牌，並獲得 [green]{MaxHp}[/green] 點最大生命。",
   "OPTION_COOK.descriptionDisabled": "[red]你的牌組中至少需要 2 張可移除的牌。[/red]",

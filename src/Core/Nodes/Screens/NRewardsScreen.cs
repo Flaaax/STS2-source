@@ -241,7 +241,6 @@ public partial class NRewardsScreen : Control, IOverlayScreen, IScreenContext
 			if (item.Reward is RelicReward)
 			{
 				NModalContainer.Instance.Add(NRelicRewardFtue.Create(item));
-				SaveManager.Instance.MarkFtueAsComplete("obtain_relic_ftue");
 				break;
 			}
 		}
@@ -516,7 +515,6 @@ public partial class NRewardsScreen : Control, IOverlayScreen, IScreenContext
 		_proceedButton.Hide();
 		NCombatRewardFtue nCombatRewardFtue = NCombatRewardFtue.Create(_rewardsContainer);
 		NModalContainer.Instance.Add(nCombatRewardFtue);
-		SaveManager.Instance.MarkFtueAsComplete("combat_reward_ftue");
 		await nCombatRewardFtue.WaitForPlayerToConfirm();
 		_proceedButton.Show();
 	}

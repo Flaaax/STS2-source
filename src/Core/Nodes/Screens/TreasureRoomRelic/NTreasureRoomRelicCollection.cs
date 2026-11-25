@@ -351,14 +351,14 @@ public partial class NTreasureRoomRelicCollection : Control, IScreenContext
 		{
 			return;
 		}
-		foreach (RelicPickingResult result2 in results)
+		foreach (RelicPickingResult result3 in results)
 		{
-			NTreasureRoomRelicHolder nTreasureRoomRelicHolder = _holdersInUse[result2.relicIndex];
-			RelicModel relic = result2.relic.ToMutable();
-			if (result2.type != RelicPickingResultType.Skipped)
+			NTreasureRoomRelicHolder nTreasureRoomRelicHolder = _holdersInUse[result3.relicIndex];
+			RelicModel relic = result3.relic.ToMutable();
+			if (result3.type != RelicPickingResultType.Skipped)
 			{
-				TaskHelper.RunSafely(RelicCmd.Obtain(relic, result2.player));
-				if (LocalContext.IsMe(result2.player))
+				TaskHelper.RunSafely(RelicCmd.Obtain(relic, result3.player));
+				if (LocalContext.IsMe(result3.player))
 				{
 					NRun.Instance.GlobalUi.RelicInventory.AnimateRelic(relic, nTreasureRoomRelicHolder.GlobalPosition, nTreasureRoomRelicHolder.Scale);
 				}
@@ -369,9 +369,9 @@ public partial class NTreasureRoomRelicCollection : Control, IScreenContext
 			}
 			foreach (Player player2 in _runState.Players)
 			{
-				if (player2 != result2.player)
+				if (player2 != result3.player)
 				{
-					player2.RelicGrabBag.MoveToFallback(result2.relic);
+					player2.RelicGrabBag.MoveToFallback(result3.relic);
 				}
 			}
 		}
@@ -380,14 +380,16 @@ public partial class NTreasureRoomRelicCollection : Control, IScreenContext
 			_relicPickingCompleteTaskCompletionSource.SetResult();
 			return;
 		}
-		foreach (RelicPickingResult result3 in results)
+		foreach (RelicPickingResult result2 in results)
 		{
-			_holdersInUse.RemoveAt(result3.relicIndex);
+			_holdersInUse.RemoveAll((NTreasureRoomRelicHolder h) => h.Index == result2.relicIndex);
 		}
 		for (int num = 0; num < _holdersInUse.Count; num++)
 		{
 			_holdersInUse[num].Index = num;
 		}
+		_hands.AfterNewRelicPickingRoundStarted();
+		RefreshVotes();
 		RefreshNavigation();
 		DefaultFocusedControl?.TryGrabFocus();
 		SetSelectionEnabled(isEnabled: true);

@@ -176,7 +176,6 @@ public partial class NPotionContainer : Control
 		if (!SaveManager.Instance.SeenFtue("obtain_potion_ftue"))
 		{
 			NModalContainer.Instance.Add(NObtainPotionFtue.Create());
-			SaveManager.Instance.MarkFtueAsComplete("obtain_potion_ftue");
 		}
 	}
 

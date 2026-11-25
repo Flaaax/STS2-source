@@ -111,6 +111,16 @@ public class MockGodotFileIo : ISaveStore
 	public HashSet<string> UnreadablePaths { get; } = new HashSet<string>();
 
 	/// <summary>
+	/// Directories whose GetFilesInDirectory throws, to simulate a listing that fails partway through a sync.
+	/// </summary>
+	public HashSet<string> UnlistableDirectories { get; } = new HashSet<string>();
+
+	/// <summary>
+	/// Paths whose DeleteFile leaves the file in place without throwing, like GodotFileIo.DeleteFile, which only logs.
+	/// </summary>
+	public HashSet<string> UndeletablePaths { get; } = new HashSet<string>();
+
+	/// <summary>
 	/// Creates a new instance of the mock save store with the specified base directory
 	/// </summary>
 	/// <param name="saveDir">The base directory for file operations</param>
@@ -202,11 +212,11 @@ public class MockGodotFileIo : ISaveStore
 	/// </summary>
 	public string? ReadFile(string path)
 	{
-		if (UnreadablePaths.Contains(path))
+		CanonicalizePath(ref path);
+		if (ContainsPath(UnreadablePaths, path))
 		{
 			throw new IOException("Simulated read failure for " + path);
 		}
-		CanonicalizePath(ref path);
 		Calls.Add(("ReadFile", new object[1] { path }));
 		if (!_files.TryGetValue(path, out File value))
 		{
@@ -232,8 +242,8 @@ public class MockGodotFileIo : ISaveStore
 	/// </summary>
 	public void WriteFile(string path, string content)
 	{
-		bool flag = UnreadablePaths.Contains(path);
 		CanonicalizePath(ref path);
+		bool flag = ContainsPath(UnreadablePaths, path);
 		Calls.Add(("WriteFile", new object[2] { path, content }));
 		if (ShouldFailWrites)
 		{
@@ -303,7 +313,10 @@ public class MockGodotFileIo : ISaveStore
 	{
 		CanonicalizePath(ref path);
 		Calls.Add(("DeleteFile", new object[1] { path }));
-		_files.Remove(path, out var _);
+		if (!ContainsPath(UndeletablePaths, path))
+		{
+			_files.Remove(path, out var _);
+		}
 	}
 
 	/// <summary>
@@ -329,32 +342,41 @@ public class MockGodotFileIo : ISaveStore
 	}
 
 	/// <summary>
-	/// Gets all files in a directory from the virtual file system
+	/// Gets the files directly inside a directory, not in its subdirectories, like DirAccess and Steam's listing.
 	/// </summary>
 	public string[] GetFilesInDirectory(string directoryPath)
 	{
 		CanonicalizePath(ref directoryPath);
+		if (ContainsPath(UnlistableDirectories, directoryPath))
+		{
+			throw new IOException("Simulated listing failure for " + directoryPath);
+		}
 		Calls.Add(("GetFilesInDirectory", new object[1] { directoryPath }));
 		string prefix = (directoryPath.EndsWith('/') ? directoryPath : (directoryPath + "/"));
-		return (from path in _files.Keys
-			where path.StartsWith(prefix)
-			select Path.GetFileName(path)).ToArray();
+		return (from relativePath in _files.Keys.Where((string path) => path.StartsWith(prefix)).Select(delegate(string path)
+			{
+				int length = prefix.Length;
+				return path.Substring(length, path.Length - length);
+			})
+			where !relativePath.Contains('/')
+			select relativePath).ToArray();
 	}
 
 	/// <summary>
-	/// Gets all directories in a directory from the virtual file system
+	/// Gets the directories directly inside a directory that hold at least one file.
 	/// </summary>
 	public string[] GetDirectoriesInDirectory(string directoryPath)
 	{
 		CanonicalizePath(ref directoryPath);
 		Calls.Add(("GetDirectoriesInDirectory", new object[1] { directoryPath }));
 		string prefix = (directoryPath.EndsWith('/') ? directoryPath : (directoryPath + "/"));
-		return (from path in _files.Keys.Where((string path) => path.StartsWith(prefix)).Select(delegate(string path)
+		return (from relativePath in _files.Keys.Where((string path) => path.StartsWith(prefix)).Select(delegate(string path)
 			{
-				int num = prefix.Length + 1;
-				return path.Substring(num, path.Length - num);
+				int length = prefix.Length;
+				return path.Substring(length, path.Length - length);
 			})
-			select new DirectoryInfo(path).Root.Name).ToArray();
+			where relativePath.Contains('/')
+			select relativePath.Substring(0, relativePath.IndexOf('/'))).Distinct().ToArray();
 	}
 
 	/// <summary>
@@ -392,6 +414,23 @@ public class MockGodotFileIo : ISaveStore
 		{
 			_files.Remove(item, out var _);
 		}
+	}
+
+	/// <summary>
+	/// Matches a canonical path against paths a test listed, so a test can list a path built with either separator.
+	/// </summary>
+	private bool ContainsPath(HashSet<string> listedPaths, string canonicalPath)
+	{
+		foreach (string listedPath in listedPaths)
+		{
+			string path = listedPath;
+			CanonicalizePath(ref path);
+			if (path == canonicalPath)
+			{
+				return true;
+			}
+		}
+		return false;
 	}
 
 	protected void CanonicalizePath(ref string path, bool getFullPath = true)

@@ -1,4 +1,5 @@
 {
+  "DREAD.AEONGLASS.description": "ตอนเริ่มต้นเทิร์น เพิ่ม [gold]เหี่ยวเฉา[/gold] [blue]1[/blue] ใบใส่ใบบนสุดของ[gold]กองจั่ว[/gold]",
   "LEVEL_00.description": "เล่นโดยปราศจากกติกาผู้บรรลุ",
   "LEVEL_00.title": "ไม่บรรลุ",
   "LEVEL_01.description": "เจอ[gold]ลูกพี่[/gold]บ่อยขึ้น",
@@ -21,7 +22,11 @@
   "LEVEL_09.title": "ศัตรูร้ายกาจ",
   "LEVEL_10.description": "ต่อสู้[red]บอส[/red] [blue]2[/blue] ตัวตอนจบ[gold]องก์[/gold] [blue]3[/blue]",
   "LEVEL_10.title": "บอสเบิ้ล",
+  "PORTRAIT_ASCENSION_HEADER": "[gold]ผู้บรรลุ {ascension}[/gold]",
   "PORTRAIT_DESCRIPTION": "{ascensions:list: +{}|\n}",
+  "PORTRAIT_GAME_MODE_MODDED": "{gameMode} (ม็อด)",
+  "PORTRAIT_GAME_MODE_MULTIPLAYER": "{gameMode}, โหมดหลายคน",
   "PORTRAIT_TITLE": "{character} - ผู้บรรลุ {ascension}",
+  "PORTRAIT_TITLE_MODDED": "{character} (ม็อด)",
   "PORTRAIT_TITLE_NO_ASCENSION": "{character}"
 }

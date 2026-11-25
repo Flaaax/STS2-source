@@ -25,7 +25,7 @@ public sealed class EnsemblePower : PowerModel
 
 	public override async Task AfterCardPlayed(PlayerChoiceContext choiceContext, CardPlay cardPlay)
 	{
-		if (cardPlay.Player.Creature != base.Owner)
+		if (cardPlay.Player.Creature != base.Owner && cardPlay.IsLastInSeries)
 		{
 			await PowerCmd.Decrement(this);
 		}

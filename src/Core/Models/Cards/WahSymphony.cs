@@ -16,9 +16,8 @@ public sealed class WahSymphony : CardModel
 {
 	protected override HashSet<CardTag> CanonicalTags => new HashSet<CardTag> { CardTag.Wah };
 
-	protected override IEnumerable<IHoverTip> ExtraHoverTips => new global::_003C_003Ez__ReadOnlyArray<IHoverTip>(new IHoverTip[3]
+	protected override IEnumerable<IHoverTip> ExtraHoverTips => new global::_003C_003Ez__ReadOnlyArray<IHoverTip>(new IHoverTip[2]
 	{
-		HoverTipFactory.Static(StaticHoverTip.WahMelody),
 		HoverTipFactory.Static(StaticHoverTip.ChoMelody),
 		HoverTipFactory.Static(StaticHoverTip.KiMelody)
 	});
@@ -27,7 +26,7 @@ public sealed class WahSymphony : CardModel
 	{
 		new CalculationBaseVar(6m),
 		new ExtraDamageVar(4m),
-		new CalculatedDamageVar(ValueProp.Move).WithMultiplier((CardModel card, Creature? _) => card.Owner.PlayerCombatState.AllCards.Count((CardModel c) => c.Tags.Contains(CardTag.Wah) || c.Tags.Contains(CardTag.Cho) || c.Tags.Contains(CardTag.Ki)))
+		new CalculatedDamageVar(ValueProp.Move).WithMultiplier((CardModel card, Creature? _) => card.Owner.PlayerCombatState.AllCards.Count((CardModel c) => c.Tags.Contains(CardTag.Cho) || c.Tags.Contains(CardTag.Ki)))
 	});
 
 	protected override IEnumerable<string> ExtraRunAssetPaths => NWahVfx.AssetPaths;

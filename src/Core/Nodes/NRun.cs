@@ -76,7 +76,6 @@ public partial class NRun : Control
 	{
 		NRun nRun = PreloadManager.Cache.GetScene("res://scenes/run.tscn").Instantiate<NRun>(PackedScene.GenEditState.Disabled);
 		nRun._state = state;
-		NHotkeyManager.Instance?.ClearHotkeys();
 		return nRun;
 	}
 
@@ -104,6 +103,23 @@ public partial class NRun : Control
 		{
 			RunManager.Instance.CleanUp(graceful: false);
 		}
+	}
+
+	/// <summary>
+	/// True while a capstone is open and <paramref name="node" /> is in the room, an overlay or the map, which are all
+	/// drawn under it. The top bar stays live, so its deck and map buttons can still switch or close the capstone.
+	/// </summary>
+	public bool IsBehindCapstone(Node node)
+	{
+		if (!GlobalUi.CapstoneContainer.InUse)
+		{
+			return false;
+		}
+		if (!_roomContainer.IsAncestorOf(node) && !GlobalUi.Overlays.IsAncestorOf(node) && GlobalUi.MapScreen != node)
+		{
+			return GlobalUi.MapScreen.IsAncestorOf(node);
+		}
+		return true;
 	}
 
 	public void SetCurrentRoom(Control? node)

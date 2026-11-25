@@ -1,92 +1,88 @@
 restsite_necrobinder.png
-size:1477,540
+size:395,523
 filter:Linear,Linear
-scale:1.137
+scale:0.569
 back shoulder
-bounds:1392,276,55,137
-offsets:1,1,57,139
+bounds:284,129,28,69
+rotate:90
 belt
-bounds:363,8,88,39
-offsets:1,1,90,41
+bounds:271,353,44,20
+offsets:1,0,45,20
 rotate:90
 bottom arm
-bounds:435,63,139,230
-offsets:1,1,142,233
+bounds:2,166,70,116
+offsets:0,0,71,117
 fire_placehlder
-bounds:1177,14,117,116
-offsets:2,1,121,117
+bounds:298,6,59,59
+offsets:1,0,60,59
 glow
-bounds:2,100,193,198
-offsets:20,17,230,238
+bounds:294,425,96,99
+offsets:10,9,115,119
 rotate:90
 legs
-bounds:202,98,61,212
-offsets:2,1,65,214
-rotate:90
+bounds:171,52,30,106
+offsets:1,1,32,107
 legs copy
-bounds:1296,21,109,177
-offsets:2,2,113,181
+bounds:294,344,54,87
+offsets:1,2,56,90
 rotate:90
 light arm back
-bounds:747,32,96,108
-offsets:2,1,99,111
+bounds:214,175,48,55
+offsets:1,0,50,56
 rotate:90
 light arm front
-bounds:747,130,47,192
-offsets:2,1,50,194
+bounds:294,400,23,97
+offsets:1,0,25,97
 rotate:90
 light body
-bounds:950,4,225,534
-offsets:0,0,226,536
+bounds:2,284,113,267
+offsets:0,0,113,268
+rotate:90
 ribcage
-bounds:119,4,92,105
-offsets:3,2,96,108
+bounds:214,127,46,53
+offsets:1,1,48,54
 rotate:90
 shade arm back
-bounds:202,161,132,231
-offsets:1,2,135,235
-rotate:90
+bounds:74,166,67,116
+offsets:0,1,68,118
 shade arm front
-bounds:583,179,115,328
-offsets:1,9,118,341
-rotate:90
+bounds:2,3,58,154
+offsets:0,5,59,171
 shade body
-bounds:2,295,243,579
-offsets:0,1,243,580
+bounds:2,399,122,290
 rotate:90
 shade shoulder back
-bounds:404,11,50,137
-offsets:5,1,55,138
-rotate:90
+bounds:143,213,25,69
+offsets:2,0,27,69
 shade shoulder front
-bounds:226,5,91,135
-offsets:0,399,235,549
-rotate:90
+bounds:203,56,46,69
+offsets:0,199,118,275
 shadow
-bounds:583,296,365,242
-offsets:1,1,367,244
+bounds:271,159,183,121
+offsets:1,0,184,122
+rotate:90
 skirt
-bounds:1177,249,213,289
-offsets:0,0,215,289
+bounds:62,12,107,145
+offsets:0,0,108,145
 skirt flap
-bounds:576,62,115,169
-offsets:1,2,118,172
+bounds:171,225,57,84
+offsets:1,1,59,86
 rotate:90
 skull
-bounds:857,5,123,90
-offsets:2,0,126,90
+bounds:251,3,62,45
+offsets:1,0,63,45
 rotate:90
 spine
-bounds:913,236,25,58
-offsets:1,1,28,60
+bounds:269,127,13,30
+offsets:0,0,14,30
 top arm copy
-bounds:1177,132,115,275
-offsets:1,1,125,277
+bounds:251,67,58,135
+offsets:0,4,63,139
 rotate:90
 top shoulder
-bounds:2,2,96,115
-offsets:2,1,99,117
+bounds:171,2,48,58
+offsets:1,0,50,59
 rotate:90
 top shoulder back
-bounds:1392,415,83,123
-offsets:1,3,86,127
+bounds:170,160,42,63
+offsets:0,1,43,64

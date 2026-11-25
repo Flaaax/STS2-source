@@ -52,11 +52,15 @@ public class AutoSlayer
 
 	private string? _seed;
 
+	private bool _showPopups;
+
 	private Rng? _random;
 
 	private IDisposable? _cardSelectorScope;
 
 	private IDisposable? _watchdogScope;
+
+	private ScreenInvariantMonitor? _screenInvariants;
 
 	private static int _exitCode;
 
@@ -107,8 +111,11 @@ public class AutoSlayer
 	/// <param name="mode">The raw <c>--mode</c> value, or null for a standard run. Parsed inside the run, so a
 	/// bad value fails it with the usual verdict line instead of crashing before the log is open.</param>
 	/// <param name="logFile">Where to write the AutoSlay log, or null for the Godot log only.</param>
-	public void Start(string seed, string? mode, string? logFile = null)
+	/// <param name="showPopups">Leave the mode disclaimers enabled (<c>--show-popups</c>), so they open and the
+	/// launcher closes them. Off by default, and off in CI.</param>
+	public void Start(string seed, string? mode, string? logFile = null, bool showPopups = false)
 	{
+		_showPopups = showPopups;
 		if (logFile != null)
 		{
 			AutoSlayLog.OpenLogFile(logFile);
@@ -152,6 +159,12 @@ public class AutoSlayer
 			AutoSlayMode mode = AutoSlayModes.Parse(modeArg);
 			AutoSlayLog.Info($"Mode: {mode}");
 			await WaitHelper.WithTimeout((CancellationToken token) => PlayRunAsync(seed, mode, token), AutoSlayConfig.runTimeout, ct);
+			if (_screenInvariants != null)
+			{
+				await _screenInvariants.WaitForPendingCheckAsync();
+			}
+			_screenInvariants?.CheckNow("at the end of the run");
+			_screenInvariants?.ThrowIfViolated();
 			AutoSlayLog.RunCompleted(seed);
 		}
 		catch (Exception ex)
@@ -165,6 +178,8 @@ public class AutoSlayer
 			IsActive = false;
 			_watchdogScope?.Dispose();
 			_watchdogScope = null;
+			_screenInvariants?.Dispose();
+			_screenInvariants = null;
 			_cardSelectorScope?.Dispose();
 			_cardSelectorScope = null;
 			MemoryProfiler.Reset();
@@ -180,10 +195,15 @@ public class AutoSlayer
 		NGame.Instance.DebugSeedOverride = seed;
 		SaveManager.Instance.PrefsSave.FastMode = FastModeType.Fast;
 		SaveManager.Instance.SetFtuesEnabled(enabled: false);
-		AutoSlayUnlocks.Apply(SaveManager.Instance.Progress, mode);
+		AutoSlayUnlocks.Apply(SaveManager.Instance.Progress, mode, _showPopups);
+		if (_showPopups)
+		{
+			AutoSlayLog.Info("Mode disclaimers left enabled (--show-popups)");
+		}
 		_random = new Rng(StringHelper.GetDeterministicHashCode(seed));
 		_cardSelectorScope = CardSelectorStack.SetTestSelector(new AutoSlayCardSelector(_random));
 		_watchdogScope = Watchdog.Use(new Watchdog(AutoSlayLog.Info, AutoSlayLog.Error));
+		_screenInvariants = ScreenInvariantMonitor.Install(AutoSlayLog.Error);
 		Watchdog.Current?.Reset("Playing main menu");
 		await PlayMainMenuAsync(RunLaunchers.For(mode), ct);
 		await WaitHelper.Until(() => RunManager.Instance.DebugOnlyGetState() != null, ct, AutoSlayConfig.runStateTimeout, "Run state not initialized");
@@ -196,6 +216,7 @@ public class AutoSlayer
 		while (runState.TotalFloor < 60)
 		{
 			ct.ThrowIfCancellationRequested();
+			_screenInvariants?.ThrowIfViolated();
 			if (runState.CurrentActIndex != checkedActIndex)
 			{
 				checkedActIndex = runState.CurrentActIndex;

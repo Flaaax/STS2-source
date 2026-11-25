@@ -21,16 +21,6 @@ public sealed class PainfulStabsPower : PowerModel
 
 	protected override IEnumerable<IHoverTip> ExtraHoverTips => HoverTipFactory.FromCardWithCardHoverTips<Wound>();
 
-	public override bool ShouldPowerBeRemovedAfterOwnerDeath()
-	{
-		return false;
-	}
-
-	public override bool ShouldCreatureBeRemovedFromCombatAfterDeath(Creature creature)
-	{
-		return creature != base.Owner;
-	}
-
 	public override async Task AfterAttack(PlayerChoiceContext choiceContext, AttackCommand command)
 	{
 		if (command.Attacker != base.Owner || command.TargetSide == base.Owner.Side || !command.DamageProps.IsPoweredAttack())

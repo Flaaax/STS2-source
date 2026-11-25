@@ -26,7 +26,7 @@ public sealed class SelfDeprecate : CardModel
 
 	protected override IEnumerable<DynamicVar> CanonicalVars => new global::_003C_003Ez__ReadOnlyArray<DynamicVar>(new DynamicVar[2]
 	{
-		new DynamicVar("Joy", 2m),
+		new DynamicVar("Joy", 1m),
 		new DynamicVar("Sadness", 1m)
 	});
 

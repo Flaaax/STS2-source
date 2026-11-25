@@ -1,0 +1,9 @@
+[gd_resource type="SpineSkeletonDataResource" load_steps=3 format=3 uid="uid://b35rwktw0hm5v"]
+
+[ext_resource type="SpineAtlasResource" uid="uid://b3x4ximxjnn87" path="res://animations/rest_site/fool/restsite_fool.atlas" id="1_du6c3"]
+[ext_resource type="SpineSkeletonFileResource" uid="uid://dmi36vmehfqfm" path="res://animations/rest_site/fool/restsite_fool.skel" id="2_tmgj3"]
+
+[resource]
+atlas_res = ExtResource("1_du6c3")
+skeleton_file_res = ExtResource("2_tmgj3")
+default_mix = 0.05

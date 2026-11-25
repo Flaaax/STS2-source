@@ -1,5 +1,5 @@
 {
-  "MERCHANT.blitz.card_enchant_entry.description": "為一張牌[gold]附魔[/gold][purple]{Enchantment}{Amount:choose:|{}}[/purple]。",
+  "MERCHANT.blitz.card_enchant_entry.description": "為一張牌[gold]附魔[/gold][purple]{Enchantment}{Amount:choose(1):|{}}[/purple]。",
   "MERCHANT.blitz.card_enchant_entry.title": "{Enchantment}",
   "MERCHANT.blitz.card_packs_entry.description": "從 [blue]2[/blue] 組卡牌包中選擇 [blue]1[/blue] 組加入你的[gold]牌組[/gold]。",
   "MERCHANT.blitz.card_packs_entry.title": "卡牌包",

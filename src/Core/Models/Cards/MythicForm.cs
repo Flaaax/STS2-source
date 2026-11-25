@@ -12,7 +12,7 @@ public sealed class MythicForm : CardModel
 {
 	protected override IEnumerable<IHoverTip> ExtraHoverTips => new global::_003C_003Ez__ReadOnlySingleElementList<IHoverTip>(HoverTipFactory.Static(StaticHoverTip.Tarot));
 
-	public override bool CanBeGeneratedInCombat => false;
+	public override IEnumerable<CardKeyword> CanonicalKeywords => new global::_003C_003Ez__ReadOnlySingleElementList<CardKeyword>(CardKeyword.Ethereal);
 
 	public MythicForm()
 		: base(3, CardType.Power, CardRarity.Rare, TargetType.Self)
@@ -22,10 +22,11 @@ public sealed class MythicForm : CardModel
 	protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
 	{
 		await CreatureCmd.TriggerAnim(base.Owner.Creature, "PowerUp", base.Owner.Character.PowerUpAnimDelay);
-		MythicFormPower mythicFormPower = await PowerCmd.Apply<MythicFormPower>(choiceContext, base.Owner.Creature, 1m, base.Owner.Creature, this);
-		if (base.IsUpgraded)
-		{
-			mythicFormPower?.IncrementUpgraded();
-		}
+		await PowerCmd.Apply<MythicFormPower>(choiceContext, base.Owner.Creature, 1m, base.Owner.Creature, this);
+	}
+
+	protected override void OnUpgrade()
+	{
+		RemoveKeyword(CardKeyword.Ethereal);
 	}
 }

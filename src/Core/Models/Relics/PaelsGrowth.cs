@@ -2,9 +2,7 @@ using System.Collections.Generic;
 using System.Threading.Tasks;
 using MegaCrit.Sts2.Core.CardSelection;
 using MegaCrit.Sts2.Core.Commands;
-using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.Entities.Relics;
-using MegaCrit.Sts2.Core.Entities.RestSite;
 using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models.Enchantments;
@@ -26,15 +24,5 @@ public sealed class PaelsGrowth : RelicModel
 			CardCmd.Enchant<Clone>(item, 4m);
 			CardCmd.Preview(item);
 		}
-	}
-
-	public override bool TryModifyRestSiteOptions(Player player, ICollection<RestSiteOption> options)
-	{
-		if (player != base.Owner)
-		{
-			return false;
-		}
-		options.Add(new CloneRestSiteOption(player));
-		return true;
 	}
 }

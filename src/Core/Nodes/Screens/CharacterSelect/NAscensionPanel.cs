@@ -51,6 +51,8 @@ public partial class NAscensionPanel : Control
 
 	private ShaderMaterial _standardIconHsv;
 
+	private bool _manuallyHidden;
+
 	private bool _arrowsVisible = true;
 
 	private GameMode _gameMode = GameMode.Standard;
@@ -93,7 +95,7 @@ public partial class NAscensionPanel : Control
 		if (_uiMode == MultiplayerUiMode.Host)
 		{
 			SetFireBlue();
-			_arrowsVisible = true;
+			_arrowsVisible = _gameMode != GameMode.Dread;
 			if (_gameMode != GameMode.Blitz)
 			{
 				SetMaxAscension(SaveManager.Instance.Progress.MaxMultiplayerAscension);
@@ -104,13 +106,16 @@ public partial class NAscensionPanel : Control
 				SetMaxAscension(SaveManager.Instance.Progress.MaxBlitzAscension);
 				SetAscensionLevel(Math.Min(_maxAscension, SaveManager.Instance.Progress.PreferredBlitzAscension));
 			}
-			NHotkeyManager.Instance.PushHotkeyPressedBinding(_tabLeftHotkey, DecrementAscension, 0L);
-			NHotkeyManager.Instance.PushHotkeyPressedBinding(_tabRightHotkey, IncrementAscension, 0L);
+			if (_arrowsVisible)
+			{
+				NHotkeyManager.Instance.PushHotkeyPressedBinding(_tabLeftHotkey, this, DecrementAscension, 0L);
+				NHotkeyManager.Instance.PushHotkeyPressedBinding(_tabRightHotkey, this, IncrementAscension, 0L);
+			}
 		}
 		else if (_uiMode == MultiplayerUiMode.Singleplayer)
 		{
 			SetFireRed();
-			_arrowsVisible = true;
+			_arrowsVisible = _gameMode != GameMode.Dread;
 			if (_gameMode != GameMode.Blitz)
 			{
 				SetMaxAscension(0);
@@ -121,8 +126,11 @@ public partial class NAscensionPanel : Control
 				SetMaxAscension(SaveManager.Instance.Progress.MaxBlitzAscension);
 				SetAscensionLevel(Math.Min(_maxAscension, SaveManager.Instance.Progress.PreferredBlitzAscension));
 			}
-			NHotkeyManager.Instance.PushHotkeyPressedBinding(_tabLeftHotkey, DecrementAscension, 0L);
-			NHotkeyManager.Instance.PushHotkeyPressedBinding(_tabRightHotkey, IncrementAscension, 0L);
+			if (_arrowsVisible)
+			{
+				NHotkeyManager.Instance.PushHotkeyPressedBinding(_tabLeftHotkey, this, DecrementAscension, 0L);
+				NHotkeyManager.Instance.PushHotkeyPressedBinding(_tabRightHotkey, this, IncrementAscension, 0L);
+			}
 		}
 		else
 		{
@@ -138,9 +146,23 @@ public partial class NAscensionPanel : Control
 
 	public void SwitchGameMode(GameMode gameMode)
 	{
+		if (_arrowsVisible)
+		{
+			NHotkeyManager.Instance.RemoveHotkeyPressedBinding(_tabLeftHotkey, this, DecrementAscension);
+			NHotkeyManager.Instance.RemoveHotkeyPressedBinding(_tabRightHotkey, this, IncrementAscension);
+		}
 		_gameMode = gameMode;
 		_blitzIcon.Visible = gameMode == GameMode.Blitz;
 		_standardIcon.Visible = gameMode != GameMode.Blitz;
+		MultiplayerUiMode uiMode = _uiMode;
+		bool flag = (uint)(uiMode - 1) <= 1u;
+		_arrowsVisible = flag && gameMode != GameMode.Dread;
+		if (_arrowsVisible)
+		{
+			NHotkeyManager.Instance.PushHotkeyPressedBinding(_tabLeftHotkey, this, DecrementAscension, 0L);
+			NHotkeyManager.Instance.PushHotkeyPressedBinding(_tabRightHotkey, this, IncrementAscension, 0L);
+		}
+		UpdateControllerButton();
 	}
 
 	private void SetFireBlue()
@@ -160,10 +182,11 @@ public partial class NAscensionPanel : Control
 	public void Cleanup()
 	{
 		MultiplayerUiMode uiMode = _uiMode;
-		if ((uint)(uiMode - 1) <= 1u)
+		bool flag = (uint)(uiMode - 1) <= 1u;
+		if (flag && _arrowsVisible)
 		{
-			NHotkeyManager.Instance.RemoveHotkeyPressedBinding(_tabLeftHotkey, DecrementAscension);
-			NHotkeyManager.Instance.RemoveHotkeyPressedBinding(_tabRightHotkey, IncrementAscension);
+			NHotkeyManager.Instance.RemoveHotkeyPressedBinding(_tabLeftHotkey, this, DecrementAscension);
+			NHotkeyManager.Instance.RemoveHotkeyPressedBinding(_tabRightHotkey, this, IncrementAscension);
 		}
 	}
 
@@ -208,8 +231,14 @@ public partial class NAscensionPanel : Control
 		{
 			SetAscensionLevel(_maxAscension);
 		}
-		base.Visible = _maxAscension > 0;
+		RefreshVisibility(_manuallyHidden);
 		RefreshArrowVisibility();
+	}
+
+	public void RefreshVisibility(bool hideManually)
+	{
+		_manuallyHidden = hideManually;
+		base.Visible = _maxAscension > 0 && !_manuallyHidden;
 	}
 
 	private void RefreshAscensionText()
@@ -238,7 +267,8 @@ public partial class NAscensionPanel : Control
 	private void UpdateControllerButton()
 	{
 		MultiplayerUiMode uiMode = _uiMode;
-		if ((uint)(uiMode - 1) <= 1u)
+		bool flag = (uint)(uiMode - 1) <= 1u;
+		if (flag && _arrowsVisible)
 		{
 			_leftTabIcon.Visible = NControllerManager.Instance.IsUsingDirectionalNavigation;
 			_rightTabIcon.Visible = NControllerManager.Instance.IsUsingDirectionalNavigation;

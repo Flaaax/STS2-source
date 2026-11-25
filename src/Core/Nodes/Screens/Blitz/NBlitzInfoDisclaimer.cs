@@ -6,6 +6,7 @@ using MegaCrit.Sts2.Core.Localization;
 using MegaCrit.Sts2.Core.Nodes.CommonUi;
 using MegaCrit.Sts2.Core.Nodes.GodotExtensions;
 using MegaCrit.Sts2.Core.Nodes.Screens.Dread;
+using MegaCrit.Sts2.Core.Nodes.Screens.MainMenu;
 using MegaCrit.Sts2.Core.Nodes.Screens.ScreenContext;
 using MegaCrit.Sts2.Core.Saves;
 
@@ -36,7 +37,7 @@ public partial class NBlitzInfoDisclaimer : Control, IScreenContext
 
 	private bool _isDelayedOpen;
 
-	public Control? DefaultFocusedControl => null;
+	public Control DefaultFocusedControl => this;
 
 	public NBlitzInfoDisclaimer()
 	{
@@ -62,7 +63,27 @@ public partial class NBlitzInfoDisclaimer : Control, IScreenContext
 		GetNode<MegaLabel>("%Header").SetTextAutoSize(formattedText);
 		_image = GetNode<TextureRect>("Image");
 		UpdateDisclaimerDescription();
+		if (GetParent() is NSubmenu nSubmenu)
+		{
+			nSubmenu.Connect(NSubmenu.SignalName.SubmenuClosed, Callable.From(Dismiss));
+		}
 		AnimIn();
+	}
+
+	/// <summary>
+	/// Closes the disclaimer at once. It does not mark the disclaimer as seen, so one the player never confirmed shows
+	/// again on the next visit.
+	/// </summary>
+	private void Dismiss()
+	{
+		this.QueueFreeSafely();
+		NHotkeyManager.Instance?.RemoveBlockingScreen(this);
+	}
+
+	public override void _ExitTree()
+	{
+		base._ExitTree();
+		ActiveScreenContext.Instance.Update();
 	}
 
 	private void OnConfirmPressed(NButton obj)

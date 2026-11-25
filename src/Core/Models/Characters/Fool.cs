@@ -87,8 +87,6 @@ public sealed class Fool : CharacterModel
 
 	public override string CharacterSelectSfx => "event:/sfx/characters/fool/fool_select_B";
 
-	public override string DeathSfx => "event:/sfx/characters/fugitive/fugitive_die";
-
 	protected override List<(AnimState, string)> AnimationStates => base.AnimationStates.Concat<(AnimState, string)>(new global::_003C_003Ez__ReadOnlySingleElementList<(AnimState, string)>((new AnimState("shoot"), "shootBow"))).ToList();
 
 	public override List<string> GetArchitectAttackVfx()

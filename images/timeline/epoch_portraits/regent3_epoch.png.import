@@ -2,8 +2,8 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bnlaxh81w8vii"
-path.bptc="res://.godot/imported/rapid_shot.png-6b0e08180a37b8a1e31e84011881c7e1.bptc.ctex"
+uid="uid://don1ts10acjn7"
+path.bptc="res://.godot/imported/regent3_epoch.png-7d252c1d393bc22dd202f0370cb8d5b5.bptc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://images/packed/card_portraits/fool/beta/rapid_shot.png"
-dest_files=["res://.godot/imported/rapid_shot.png-6b0e08180a37b8a1e31e84011881c7e1.bptc.ctex"]
+source_file="res://images/timeline/epoch_portraits/regent3_epoch.png"
+dest_files=["res://.godot/imported/regent3_epoch.png-7d252c1d393bc22dd202f0370cb8d5b5.bptc.ctex"]
 
 [params]
 

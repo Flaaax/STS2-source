@@ -22,6 +22,11 @@ public static class SharedMigrationHelper
 	public static readonly IReadOnlyDictionary<string, string> v110Renames = new Dictionary<string, string> { ["CARD.SCARE"] = "CARD.SIDESTEP" };
 
 	/// <summary>
+	/// Renames used by SerializableRun V21-&gt;V22, RunHistory V11-&gt;V12 and Progress V24-&gt;V25.
+	/// </summary>
+	public static readonly IReadOnlyDictionary<string, string> v114Renames = new Dictionary<string, string> { ["CARD.RAPID_SHOT"] = "CARD.TWIN_SHOT" };
+
+	/// <summary>
 	/// Recursively walks a JSON tree and replaces string values found in the renames dictionary.
 	/// </summary>
 	public static void ReplaceModelIds(JsonNode? node, IReadOnlyDictionary<string, string> renames)

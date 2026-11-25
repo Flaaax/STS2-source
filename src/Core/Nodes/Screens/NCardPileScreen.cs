@@ -90,7 +90,7 @@ public partial class NCardPileScreen : Control, ICapstoneScreen, IScreenContext
 		string[] closeHotkeys = _closeHotkeys;
 		foreach (string hotkey in closeHotkeys)
 		{
-			NHotkeyManager.Instance.PushHotkeyReleasedBinding(hotkey, NCapstoneContainer.Instance.Close, 0L);
+			NHotkeyManager.Instance.PushHotkeyReleasedBinding(hotkey, this, NCapstoneContainer.Instance.Close, 0L);
 		}
 	}
 
@@ -101,7 +101,7 @@ public partial class NCardPileScreen : Control, ICapstoneScreen, IScreenContext
 		string[] closeHotkeys = _closeHotkeys;
 		foreach (string hotkey in closeHotkeys)
 		{
-			NHotkeyManager.Instance.RemoveHotkeyReleasedBinding(hotkey, NCapstoneContainer.Instance.Close);
+			NHotkeyManager.Instance.RemoveHotkeyReleasedBinding(hotkey, this, NCapstoneContainer.Instance.Close);
 		}
 	}
 

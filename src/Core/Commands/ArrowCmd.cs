@@ -35,16 +35,11 @@ public static class ArrowCmd
 
 	private static void RetrieveArrow(ArrowSlot arrowSlot)
 	{
-		if (arrowSlot.Status == ArrowStatus.Destroyed)
-		{
-			throw new InvalidOperationException("Destroyed arrows cannot be retrieved");
-		}
 		if (arrowSlot.Status == ArrowStatus.Retrieved)
 		{
 			throw new InvalidOperationException("This arrow has already been retrieved");
 		}
 		arrowSlot.Status = ArrowStatus.Retrieved;
-		arrowSlot.DestroyAfterImpaled = false;
 	}
 
 	/// <summary>
@@ -170,6 +165,7 @@ public static class ArrowCmd
 	{
 		if (target.IsDead)
 		{
+			RetrieveArrow(arrowSlot);
 			return;
 		}
 		ICombatState combatState = arrowSlot.owner.Creature.CombatState;
@@ -196,11 +192,7 @@ public static class ArrowCmd
 		}
 		impaledInstance.AddArrow(arrowSlot);
 		await Hook.AfterArrowImpaled(combatState, impaledInstance, arrowSlot, context, null);
-		if (arrowSlot.DestroyAfterImpaled)
-		{
-			await DestroyArrow(target, impaledInstance, arrowSlot);
-		}
-		else if (target.IsDead && impaledInstance.Arrows.Contains(arrowSlot))
+		if (target.IsDead && impaledInstance.Arrows.Contains(arrowSlot))
 		{
 			await DislodgeArrow(combatState, impaledInstance, context, attackCommand.CardPlay.Card);
 		}
@@ -215,6 +207,7 @@ public static class ArrowCmd
 	{
 		if (target.IsDead)
 		{
+			RetrieveArrow(arrowSlot);
 			return;
 		}
 		ICombatState combatState = arrowSlot.owner.Creature.CombatState;
@@ -240,11 +233,7 @@ public static class ArrowCmd
 		}
 		impaledInstance.AddArrow(arrowSlot);
 		await Hook.AfterArrowImpaled(combatState, impaledInstance, arrowSlot, context, card);
-		if (arrowSlot.DestroyAfterImpaled)
-		{
-			await DestroyArrow(target, impaledInstance, arrowSlot);
-		}
-		else if (target.IsDead && impaledInstance.Arrows.Contains(arrowSlot))
+		if (target.IsDead && impaledInstance.Arrows.Contains(arrowSlot))
 		{
 			await DislodgeArrow(combatState, impaledInstance, context, card);
 		}
@@ -272,25 +261,8 @@ public static class ArrowCmd
 	public static async Task DislodgeArrow(ICombatState combatState, ImpaledPower impaledArrow, PlayerChoiceContext context, CardModel? source)
 	{
 		ArrowSlot arrow = impaledArrow.RemoveFirstArrow();
-		if (arrow.DestroyAfterImpaled)
-		{
-			arrow.Status = ArrowStatus.Destroyed;
-			return;
-		}
 		await Hook.AfterArrowDislodged(combatState, impaledArrow, arrow, context, source);
 		RetrieveArrow(arrow);
 		await Cmd.CustomScaledWait(0.1f, 0.25f);
-	}
-
-	private static async Task DestroyArrow(Creature target, ImpaledPower impaledInstance, ArrowSlot arrow)
-	{
-		if (arrow.Status != ArrowStatus.Destroyed)
-		{
-			if (target.IsAlive)
-			{
-				await impaledInstance.ForceRemoveArrow(arrow);
-			}
-			arrow.Status = ArrowStatus.Destroyed;
-		}
 	}
 }

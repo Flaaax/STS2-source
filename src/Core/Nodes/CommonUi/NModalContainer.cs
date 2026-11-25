@@ -45,6 +45,7 @@ public partial class NModalContainer : Control
 		}
 		OpenModal = (IScreenContext)modalToCreate;
 		this.AddChildSafely(modalToCreate);
+		NHotkeyManager.Instance?.AddBlockingScreen(this);
 		ActiveScreenContext.Instance.Update();
 		if (showBackstop)
 		{
@@ -62,8 +63,29 @@ public partial class NModalContainer : Control
 			}
 		}
 		OpenModal = null;
+		NHotkeyManager.Instance?.RemoveBlockingScreen(this);
 		ActiveScreenContext.Instance.Update();
 		HideBackstop();
+	}
+
+	/// <summary>
+	/// <see cref="M:MegaCrit.Sts2.Core.Nodes.CommonUi.NModalContainer.Clear" />, if <paramref name="node" /> is the open modal or inside it. For a modal's own close, which
+	/// can run after its modal was cleared and another opened: clearing then would close the modal that took its place.
+	/// </summary>
+	public void ClearIfOpen(Node node)
+	{
+		for (Node node2 = node; node2 != null; node2 = node2.GetParent())
+		{
+			if (node2 == OpenModal)
+			{
+				Clear();
+				break;
+			}
+			if (!GodotObject.IsInstanceValid(node2))
+			{
+				break;
+			}
+		}
 	}
 
 	public void ShowBackstop()

@@ -14,10 +14,10 @@ public sealed class ExplosiveArrows : CardModel
 {
 	protected override IEnumerable<IHoverTip> ExtraHoverTips => new global::_003C_003Ez__ReadOnlySingleElementList<IHoverTip>(HoverTipFactory.FromPower<ImpaledPower>());
 
-	protected override IEnumerable<DynamicVar> CanonicalVars => new global::_003C_003Ez__ReadOnlySingleElementList<DynamicVar>(new PowerVar<ExplosiveArrowsPower>(6m));
+	protected override IEnumerable<DynamicVar> CanonicalVars => new global::_003C_003Ez__ReadOnlySingleElementList<DynamicVar>(new PowerVar<ExplosiveArrowsPower>(8m));
 
 	public ExplosiveArrows()
-		: base(1, CardType.Power, CardRarity.Rare, TargetType.Self)
+		: base(1, CardType.Power, CardRarity.Uncommon, TargetType.Self)
 	{
 	}
 
@@ -29,6 +29,6 @@ public sealed class ExplosiveArrows : CardModel
 
 	protected override void OnUpgrade()
 	{
-		base.DynamicVars["ExplosiveArrowsPower"].UpgradeValueBy(2m);
+		base.DynamicVars["ExplosiveArrowsPower"].UpgradeValueBy(3m);
 	}
 }

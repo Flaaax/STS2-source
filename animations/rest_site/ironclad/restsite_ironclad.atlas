@@ -1,47 +1,48 @@
 restsite_ironclad.png
-size:489,526
+size:490,540
 filter:Linear,Linear
-scale:0.5
+scale:0.505
 arm top
-bounds:352,364,127,160
-offsets:0,0,128,162
+bounds:354,377,128,161
+offsets:0,0,129,163
 belt armor
-bounds:463,185,21,50
-offsets:1,0,22,50
+bounds:2,9,21,51
+offsets:1,0,22,51
+rotate:90
 bottom arm
-bounds:293,67,56,170
-offsets:0,0,57,170
+bounds:295,77,57,171
 cast chadow
-bounds:2,218,189,306
+bounds:2,229,190,309
 chest
-bounds:351,134,110,101
+bounds:354,135,111,102
 hair
-bounds:481,486,4,38
+bounds:484,500,4,38
 head
 bounds:351,2,64,73
-offsets:0,2,64,75
+offsets:0,2,65,75
 rotate:90
 highlight
-bounds:193,239,157,285
-offsets:20,0,177,290
+bounds:194,250,158,288
+offsets:20,0,178,293
 hips
-bounds:197,64,173,94
-offsets:0,0,174,98
+bounds:199,73,175,94
+offsets:0,0,176,98
 rotate:90
 l leg
-bounds:197,4,58,149
-offsets:3,2,62,154
+bounds:199,13,58,150
+offsets:3,2,62,155
 rotate:90
 neck
-bounds:426,16,36,50
+bounds:426,15,36,51
 offsets:1,0,37,51
 r leg
-bounds:351,68,64,133
-offsets:3,3,68,139
+bounds:354,68,65,134
+offsets:3,3,69,140
 rotate:90
 shadow 1
-bounds:352,237,135,125
-offsets:1,1,136,126
+bounds:354,239,136,126
+offsets:1,1,137,127
+rotate:90
 shadow 2
-bounds:2,22,193,194
-offsets:2,1,196,196
+bounds:2,32,195,195
+offsets:2,1,198,197

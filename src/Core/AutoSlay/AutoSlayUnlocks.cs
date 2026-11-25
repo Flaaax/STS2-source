@@ -25,7 +25,18 @@ public static class AutoSlayUnlocks
 	/// One-time popups to mark seen. <c>SetFtuesEnabled(false)</c> does not suppress these, and one left open
 	/// blocks the screen under it.
 	/// </summary>
-	private static IReadOnlyList<string> SeenPopupIds => new global::_003C_003Ez__ReadOnlyArray<string>(new string[3] { "ascension_singleplayer_ftue", "blitz_disclaimer", "dread_disclaimer" });
+	/// <remarks>
+	/// Takes precedence over the event room in ActiveScreenContext, so it keeps event proceed buttons (e.g. the
+	/// FakeMerchant's) disabled and hangs the run. Nothing in AutoSlay closes it, so it stays seen under
+	/// <c>--show-popups</c> too.
+	/// </remarks>
+	private static IReadOnlyList<string> AlwaysSeenPopupIds => new global::_003C_003Ez__ReadOnlySingleElementList<string>("ascension_singleplayer_ftue");
+
+	/// <summary>
+	/// The mode disclaimers. Marked seen by default. Under <c>--show-popups</c> they are marked unseen instead, so
+	/// each opens with its mode screen and the launcher has to close it the way a player would.
+	/// </summary>
+	public static IReadOnlyList<string> DisclaimerPopupIds => new global::_003C_003Ez__ReadOnlyArray<string>(new string[2] { "blitz_disclaimer", "dread_disclaimer" });
 
 	/// <summary>
 	/// Epochs revealed at startup for <paramref name="mode" />. <c>AutoSlayUnlocksTest</c> fails if a character in
@@ -78,15 +89,29 @@ public static class AutoSlayUnlocks
 	}
 
 	/// <summary>Reveals every epoch <paramref name="mode" /> needs and marks the blocking popups seen.</summary>
-	public static void Apply(ProgressState progress, AutoSlayMode mode)
+	/// <param name="progress">The profile to change.</param>
+	/// <param name="mode">The mode about to be played.</param>
+	/// <param name="showPopups">Mark the mode disclaimers unseen rather than seen, so they open.</param>
+	public static void Apply(ProgressState progress, AutoSlayMode mode, bool showPopups = false)
 	{
 		foreach (string item in EpochIdsFor(mode))
 		{
 			progress.ObtainEpochOverride(item, EpochState.Revealed);
 		}
-		foreach (string seenPopupId in SeenPopupIds)
+		foreach (string alwaysSeenPopupId in AlwaysSeenPopupIds)
 		{
-			progress.MarkFtueAsComplete(seenPopupId);
+			progress.MarkFtueAsComplete(alwaysSeenPopupId);
+		}
+		foreach (string disclaimerPopupId in DisclaimerPopupIds)
+		{
+			if (showPopups)
+			{
+				progress.UnmarkFtueAsComplete(disclaimerPopupId);
+			}
+			else
+			{
+				progress.MarkFtueAsComplete(disclaimerPopupId);
+			}
 		}
 	}
 }

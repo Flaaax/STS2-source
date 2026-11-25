@@ -187,7 +187,6 @@ public abstract partial class NCardPlay : Node
 		if (!SaveManager.Instance.SeenFtue("cannot_play_card_ftue") && !card.CanPlay(out UnplayableReason reason, out AbstractModel _) && reason == UnplayableReason.EnergyCostTooHigh)
 		{
 			NModalContainer.Instance.Add(NCannotPlayCardFtue.Create());
-			SaveManager.Instance.MarkFtueAsComplete("cannot_play_card_ftue");
 		}
 	}
 

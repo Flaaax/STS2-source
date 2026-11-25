@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
@@ -14,15 +15,7 @@ public class InsatiableDominion : DominionModel
 {
 	private const int _miasmaAmount = 1;
 
-	public override IEnumerable<IHoverTip> ExtraHoverTips
-	{
-		get
-		{
-			List<IHoverTip> list = new List<IHoverTip>();
-			list.AddRange(HoverTipFactory.FromPowerWithPowerHoverTips<InsatiableDominionPower>(1));
-			return new _003C_003Ez__ReadOnlyList<IHoverTip>(list);
-		}
-	}
+	public override IEnumerable<IHoverTip> ExtraHoverTips => Array.Empty<IHoverTip>();
 
 	public override async Task AfterRoomEntered(AbstractRoom room)
 	{

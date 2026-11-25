@@ -21,7 +21,7 @@ public sealed class Motif : CardModel
 	protected override IEnumerable<DynamicVar> CanonicalVars => new global::_003C_003Ez__ReadOnlySingleElementList<DynamicVar>(new PowerVar<MotifPower>(1m));
 
 	public Motif()
-		: base(2, CardType.Power, CardRarity.Uncommon, TargetType.Self)
+		: base(2, CardType.Power, CardRarity.Rare, TargetType.Self)
 	{
 	}
 

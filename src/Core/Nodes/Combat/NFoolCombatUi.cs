@@ -133,9 +133,8 @@ public partial class NFoolCombatUi : Control
 			ArrowSlot arrowSlot = arrows[i];
 			if (!hashSet.Contains(arrowSlot))
 			{
-				NFoolArrowUi nFoolArrowUi = NFoolArrowUi.Create(arrowSlot, i);
-				_arrowContainer.AddChildSafely(nFoolArrowUi);
-				nFoolArrowUi.SetVisible(arrowSlot.Status != ArrowStatus.Destroyed);
+				NFoolArrowUi child = NFoolArrowUi.Create(arrowSlot, i);
+				_arrowContainer.AddChildSafely(child);
 			}
 		}
 	}

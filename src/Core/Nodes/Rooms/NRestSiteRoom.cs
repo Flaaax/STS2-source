@@ -202,7 +202,6 @@ public partial class NRestSiteRoom : Control, IScreenContext, IRoomWithProceedBu
 			tween.TweenProperty(_choicesContainer, "modulate:a", 1f, 0.5);
 			tween.TweenProperty(Header, "modulate:a", 1f, 0.5);
 			NModalContainer.Instance.Add(NRestSiteFtue.Create(_choicesContainer));
-			SaveManager.Instance.MarkFtueAsComplete("rest_site_ftue");
 		}
 	}
 

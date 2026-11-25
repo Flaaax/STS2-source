@@ -309,84 +309,48 @@ public static class CreatureCmd
 			IEnumerable<AbstractModel> modifiers;
 			decimal modifiedAmount = Hook.ModifyDamage(runState, combatState, originalTarget, dealer, amount, props, cardSource, cardPlay, modifyDamageHookType, CardPreviewMode.None, out modifiers);
 			await Hook.AfterModifyingDamageAmount(runState, combatState, cardSource, modifiers);
-			await Hook.BeforeDamageReceived(choiceContext, runState, combatState, originalTarget, modifiedAmount, props, dealer, cardSource);
-			Creature creature = originalTarget.PetOwner?.Creature ?? originalTarget;
-			List<DamageResult> damageResults = new List<DamageResult>();
-			Creature preBlockTarget = Hook.ModifyPreBlockDamageTarget(combatState, originalTarget, amount, props, dealer);
-			decimal damageRemaining = modifiedAmount;
-			if (preBlockTarget != null)
+			DamageResults damageResults = GetDamageResults(runState, combatState, originalTarget, modifiedAmount, props, dealer, cardSource, cardPlay);
+			foreach (DamageResult result in damageResults.AllResults())
 			{
-				decimal amount2 = Hook.ModifyHpLost(runState, combatState, originalTarget, damageRemaining, props, dealer, cardSource, HpLossHookPhase.BeforeWuppy, out modifiers);
-				DamageResult damageResult = preBlockTarget.LoseHpInternal(amount2, props);
-				damageResult.IntendedHpLoss = (int)damageRemaining;
-				damageResult.OriginalTarget = originalTarget;
-				damageResults.Add(damageResult);
-				damageRemaining = damageResult.OverkillDamage;
-			}
-			decimal blockedDamage = creature.DamageBlockInternal(damageRemaining, props);
-			damageRemaining = Math.Max(damageRemaining - blockedDamage, 0m);
-			decimal unblockedDamage = Hook.ModifyHpLost(runState, combatState, originalTarget, damageRemaining, props, dealer, cardSource, HpLossHookPhase.BeforeOsty, out modifiers);
-			await Hook.AfterModifyingHpLostBeforeOsty(runState, combatState, modifiers);
-			Creature unblockedDamageTarget = Hook.ModifyUnblockedDamageTarget(combatState, originalTarget, unblockedDamage, props, dealer);
-			unblockedDamage = Hook.ModifyHpLost(runState, combatState, unblockedDamageTarget, unblockedDamage, props, dealer, cardSource, HpLossHookPhase.AfterOsty, out modifiers);
-			await Hook.AfterModifyingHpLostAfterOsty(runState, combatState, modifiers);
-			DamageResult unblockedDamageResult = unblockedDamageTarget.LoseHpInternal(unblockedDamage, props);
-			unblockedDamageResult.IntendedHpLoss = (int)damageRemaining;
-			unblockedDamageResult.OriginalTarget = originalTarget;
-			damageResults.Add(unblockedDamageResult);
-			damageRemaining = unblockedDamageResult.OverkillDamage;
-			bool wasBlockBroken = originalTarget.Block <= 0 && blockedDamage > 0m;
-			bool wasFullyBlocked = !props.HasFlag(ValueProp.Unblockable) && (blockedDamage > 0m || originalTarget.Block > 0) && (int)unblockedDamage == 0;
-			if (originalTarget == unblockedDamageTarget)
-			{
-				unblockedDamageResult.BlockedDamage = (int)blockedDamage;
-				unblockedDamageResult.WasBlockBroken = wasBlockBroken;
-				unblockedDamageResult.WasFullyBlocked = wasFullyBlocked;
-			}
-			else
-			{
-				decimal originalTargetDamage = Hook.ModifyHpLost(runState, combatState, originalTarget, damageRemaining, props, dealer, cardSource, HpLossHookPhase.AfterOsty, out modifiers);
-				await Hook.AfterModifyingHpLostAfterOsty(runState, combatState, modifiers);
-				DamageResult damageResult2 = ((!(originalTargetDamage > 0m)) ? new DamageResult(originalTarget, props) : originalTarget.LoseHpInternal(originalTargetDamage, props));
-				damageResult2.IntendedHpLoss = (int)damageRemaining;
-				damageResult2.BlockedDamage = (int)blockedDamage;
-				damageResult2.WasBlockBroken = wasBlockBroken;
-				damageResult2.WasFullyBlocked = wasFullyBlocked;
-				damageResults.Add(damageResult2);
-			}
-			List<Task> hitTriggers = new List<Task>();
-			foreach (DamageResult result in damageResults)
-			{
-				int damage = result.UnblockedDamage + result.OverkillDamage;
 				Creature receiver = result.Receiver;
-				if (CombatManager.Instance.IsInProgress && !CombatManager.Instance.IsEnding)
-				{
-					CombatManager.Instance.History.DamageReceived(combatState, receiver, dealer, result, cardSource);
-				}
-				bool flag = modifiedAmount == 0m && (result.Receiver == unblockedDamageTarget || result.Receiver == preBlockTarget);
-				if (result.IntendedHpLoss > 0 || (result.WasFullyBlocked && result.BlockedDamage > 0) || flag)
-				{
-					DamageTargetData? damageTargetData = targetData.FirstOrDefault((DamageTargetData t) => t.target == result.OriginalTarget);
-					if (damageTargetData.HasValue && damageTargetData.Value.hitVfx != null)
-					{
-						if (damageTargetData.Value.playVfxOnCreatureCenter)
-						{
-							VfxCmd.PlayOnCreatureCenter(result.Receiver, damageTargetData.Value.hitVfx, result.WasTargetKilled);
-						}
-						else
-						{
-							VfxCmd.PlayOnCreature(result.Receiver, damageTargetData.Value.hitVfx, result.WasTargetKilled);
-						}
-					}
-				}
-				if (result.WasFullyBlocked)
+				bool flag = modifiedAmount == 0m && receiver == (damageResults.preBlockRedirect?.Receiver ?? damageResults.unblockedRedirect?.Receiver);
+				if (!(result.IntendedHpLoss > 0 || (result.WasFullyBlocked && result.BlockedDamage > 0) || flag))
 				{
 					continue;
 				}
-				Node vfxContainer = receiver.GetVfxContainer();
-				if (damage > 0 || flag)
+				DamageTargetData? damageTargetData = targetData.FirstOrDefault((DamageTargetData t) => t.target == result.OriginalTarget);
+				if (damageTargetData.HasValue && damageTargetData.Value.hitVfx != null)
 				{
-					NDamageNumVfx nDamageNumVfx = NDamageNumVfx.Create(receiver, result);
+					if (damageTargetData.Value.playVfxOnCreatureCenter)
+					{
+						VfxCmd.PlayOnCreatureCenter(result.Receiver, damageTargetData.Value.hitVfx, result.WasTargetKilled);
+					}
+					else
+					{
+						VfxCmd.PlayOnCreature(result.Receiver, damageTargetData.Value.hitVfx, result.WasTargetKilled);
+					}
+				}
+			}
+			await Hook.BeforeDamageReceived(choiceContext, runState, combatState, originalTarget, modifiedAmount, props, dealer, cardSource);
+			await ApplyDamageResults(runState, combatState, damageResults);
+			List<Task> hitTriggers = new List<Task>();
+			foreach (DamageResult item in damageResults.AllResults())
+			{
+				int damage = item.UnblockedDamage + item.OverkillDamage;
+				Creature receiver2 = item.Receiver;
+				if (CombatManager.Instance.IsInProgress && !CombatManager.Instance.IsEnding)
+				{
+					CombatManager.Instance.History.DamageReceived(combatState, receiver2, dealer, item, cardSource);
+				}
+				bool flag2 = modifiedAmount == 0m && receiver2 == (damageResults.preBlockRedirect?.Receiver ?? damageResults.unblockedRedirect?.Receiver);
+				if (item.WasFullyBlocked)
+				{
+					continue;
+				}
+				Node vfxContainer = receiver2.GetVfxContainer();
+				if (damage > 0 || flag2)
+				{
+					NDamageNumVfx nDamageNumVfx = NDamageNumVfx.Create(receiver2, item);
 					if (nDamageNumVfx != null)
 					{
 						if (vfxContainer != null)
@@ -401,19 +365,19 @@ public static class CreatureCmd
 				}
 				if (damage > 0)
 				{
-					vfxContainer?.AddChildSafely(NHitSparkVfx.Create(receiver));
-					if (receiver != dealer && !props.HasFlag(ValueProp.SkipHurtAnim))
+					vfxContainer?.AddChildSafely(NHitSparkVfx.Create(receiver2));
+					if (receiver2 != dealer && !props.HasFlag(ValueProp.SkipHurtAnim))
 					{
-						hitTriggers.Add(TriggerAnim(receiver, "Hit", 0f));
-						if (receiver.IsMonster && receiver.Monster.HasHurtSfx)
+						hitTriggers.Add(TriggerAnim(receiver2, "Hit", 0f));
+						if (receiver2.IsMonster && receiver2.Monster.HasHurtSfx)
 						{
-							SfxCmd.Play(receiver.Monster.HurtSfx);
+							SfxCmd.Play(receiver2.Monster.HurtSfx);
 						}
 					}
-					MapPointHistoryEntry mapPointHistoryEntry = receiver.Player?.RunState.CurrentMapPointHistoryEntry;
+					MapPointHistoryEntry mapPointHistoryEntry = receiver2.Player?.RunState.CurrentMapPointHistoryEntry;
 					if (mapPointHistoryEntry != null)
 					{
-						mapPointHistoryEntry.GetEntry(receiver.Player.NetId).DamageTaken += result.UnblockedDamage;
+						mapPointHistoryEntry.GetEntry(receiver2.Player.NetId).DamageTaken += item.UnblockedDamage;
 					}
 				}
 				await Task.WhenAll(hitTriggers);
@@ -421,7 +385,7 @@ public static class CreatureCmd
 				{
 					continue;
 				}
-				if (damageResults.Any((DamageResult r) => r.WasBlockBroken))
+				if (damageResults.AllResults().Any((DamageResult r) => r.WasBlockBroken))
 				{
 					SfxCmd.Play("event:/sfx/block_break");
 				}
@@ -429,17 +393,18 @@ public static class CreatureCmd
 				{
 					PlayerHurtVignetteHelper.Play();
 				}
+				int num = damageResults.AllResults().Sum((DamageResult d) => d.UnblockedDamage);
 				if (originalTarget.Side == CombatSide.Enemy)
 				{
-					SfxCmd.PlayDamage(originalTarget.Monster, unblockedDamageResult.UnblockedDamage);
+					SfxCmd.PlayDamage(originalTarget.Monster, num);
 				}
 				if (CombatManager.Instance.IsInProgress || LocalContext.ContainsMe(targetList))
 				{
-					if (unblockedDamageResult.UnblockedDamage < 6)
+					if (num < 6)
 					{
 						NGame.Instance?.ScreenShake(ShakeStrength.Weak, ShakeDuration.Short);
 					}
-					else if (unblockedDamageResult.UnblockedDamage < 11)
+					else if (num < 11)
 					{
 						NGame.Instance?.ScreenShake(ShakeStrength.Medium, ShakeDuration.Short);
 					}
@@ -449,48 +414,205 @@ public static class CreatureCmd
 					}
 				}
 			}
-			results.AddRange(damageResults);
+			results.AddRange(damageResults.AllResults());
 		}
 		List<Creature> killedCreatures = new List<Creature>();
-		foreach (DamageResult unblockedDamageResult in results)
+		foreach (DamageResult result2 in results)
 		{
-			Creature originalTarget = unblockedDamageResult.Receiver;
-			if (unblockedDamageResult.WasBlockBroken)
+			Creature originalTarget = result2.Receiver;
+			if (result2.WasBlockBroken)
 			{
 				await Hook.AfterBlockBroken(originalTarget.CombatState, choiceContext, originalTarget, dealer);
 			}
-			if (unblockedDamageResult.UnblockedDamage > 0)
+			if (result2.UnblockedDamage > 0)
 			{
-				await Hook.AfterCurrentHpChanged(runState, combatState, originalTarget, -unblockedDamageResult.UnblockedDamage);
+				await Hook.AfterCurrentHpChanged(runState, combatState, originalTarget, -result2.UnblockedDamage);
 			}
 			if (dealer != null && dealer.Player != null && originalTarget.Player == null)
 			{
-				dealer.Player.ExtraFields.DamageDealt += unblockedDamageResult.UnblockedDamage;
+				dealer.Player.ExtraFields.DamageDealt += result2.UnblockedDamage;
 			}
 			if (combatState != null)
 			{
-				await Hook.AfterDamageGiven(choiceContext, combatState, dealer, unblockedDamageResult, props, originalTarget, cardSource);
+				await Hook.AfterDamageGiven(choiceContext, combatState, dealer, result2, props, originalTarget, cardSource);
 			}
-			if (!unblockedDamageResult.WasTargetKilled || !originalTarget.IsDead)
+			if (!result2.WasTargetKilled || !originalTarget.IsDead)
 			{
-				await Hook.AfterDamageReceived(choiceContext, runState, combatState, originalTarget, unblockedDamageResult, props, dealer, cardSource);
+				await Hook.AfterDamageReceived(choiceContext, runState, combatState, originalTarget, result2, props, dealer, cardSource);
 			}
 			else
 			{
 				killedCreatures.Add(originalTarget);
 			}
-			if (unblockedDamageResult.WasFullyBlocked && CombatManager.Instance.IsInProgress)
+			if (result2.WasFullyBlocked && CombatManager.Instance.IsInProgress)
 			{
 				SfxCmd.Play("event:/sfx/block_hit");
-				Node vfxContainer2 = unblockedDamageResult.Receiver.GetVfxContainer();
-				vfxContainer2?.AddChildSafely(NBlockSparkVfx.Create(unblockedDamageResult.Receiver));
-				vfxContainer2?.AddChildSafely(NDamageBlockedVfx.Create(unblockedDamageResult.Receiver));
+				Node vfxContainer2 = result2.Receiver.GetVfxContainer();
+				vfxContainer2?.AddChildSafely(NBlockSparkVfx.Create(result2.Receiver));
+				vfxContainer2?.AddChildSafely(NDamageBlockedVfx.Create(result2.Receiver));
 				NGame.Instance?.ScreenShake(ShakeStrength.Weak, ShakeDuration.Short);
 			}
 		}
 		await Kill(killedCreatures, cardSource);
 		await Cmd.CustomScaledWait(0.1f, 0.2f);
 		return results;
+	}
+
+	/// <summary>
+	/// Obtain the resulting damage that would be done to the target if the card were played.
+	/// </summary>
+	/// <param name="runState">The run state.</param>
+	/// <param name="combatState">The combat state.</param>
+	/// <param name="target">The target against whom we'll preview damage.</param>
+	/// <param name="damage">The damage that will be done to the target.</param>
+	/// <param name="props">The properties of the damage.</param>
+	/// <param name="dealer">The dealer of the damage.</param>
+	/// <param name="cardSource">The card that will be dealing damage.</param>
+	/// <returns>The list of damage results that would be applied if damage were done. Note that this is a list because
+	/// the damage may be redirected, e.g. to Wuppy or Osty.</returns>
+	public static List<DamageResult> GetDamageResultsPreview(IRunState runState, ICombatState? combatState, Creature target, decimal damage, ValueProp props, Creature? dealer, CardModel cardSource)
+	{
+		return GetDamageResults(runState, combatState, target, damage, props, dealer, cardSource, null).AllResults().ToList();
+	}
+
+	/// <summary>
+	/// Obtains the damage results that should be applied to the target.
+	/// Damage may be redirected to other targets, e.g. Osty or Wuppy. The damage results list the actual damage done.
+	/// </summary>
+	/// <param name="runState">The run state.</param>
+	/// <param name="combatState">The combat state.</param>
+	/// <param name="target">The target that will be taking damage.</param>
+	/// <param name="damage">The damage being done to the target.</param>
+	/// <param name="props">Properties of the damage.</param>
+	/// <param name="dealer">The originator of the damage.</param>
+	/// <param name="cardSource">The source of the damage, if we're previewing damage from a card.</param>
+	/// <param name="cardPlay">The source of the damage, if there is a card doing the damage for real.</param>
+	/// <returns>The list of damage results that were applied (or would be applied, if this is a dry run). Note that
+	/// this is a list because the damage may be redirected, e.g. to Wuppy or Osty.</returns>
+	private static DamageResults GetDamageResults(IRunState runState, ICombatState? combatState, Creature target, decimal damage, ValueProp props, Creature? dealer, CardModel? cardSource, CardPlay? cardPlay)
+	{
+		Creature creature = target.PetOwner?.Creature ?? target;
+		List<AbstractModel> list = new List<AbstractModel>();
+		List<AbstractModel> list2 = new List<AbstractModel>();
+		List<AbstractModel> list3 = new List<AbstractModel>();
+		List<AbstractModel> list4 = new List<AbstractModel>();
+		DamageResult preBlockRedirect = null;
+		DamageResult unblockedRedirect = null;
+		DamageResult blockRedirect = null;
+		Creature creature2 = Hook.ModifyPreBlockDamageTarget(combatState, target, damage, props, dealer);
+		decimal num = damage;
+		IEnumerable<AbstractModel> modifiers;
+		if (creature2 != null)
+		{
+			decimal amount = Hook.ModifyHpLost(runState, combatState, target, num, props, dealer, cardSource, HpLossHookPhase.BeforeWuppy, out modifiers);
+			list2.AddRange(modifiers);
+			HpLossResult hpLossResult = creature2.LoseHpInternal(amount, dryRun: true);
+			preBlockRedirect = new DamageResult(creature2, props)
+			{
+				UnblockedDamage = hpLossResult.hpLost,
+				WasTargetKilled = hpLossResult.killed,
+				OverkillDamage = hpLossResult.overkillAmount,
+				IntendedHpLoss = (int)num,
+				OriginalTarget = target
+			};
+			num = hpLossResult.overkillAmount;
+		}
+		decimal num2 = creature.DamageBlockInternal(num, props, dryRun: true);
+		num = Math.Max(num - num2, 0m);
+		decimal amount2 = Hook.ModifyHpLost(runState, combatState, target, num, props, dealer, cardSource, HpLossHookPhase.BeforeOsty, out modifiers);
+		list.AddRange(modifiers);
+		Creature creature3 = Hook.ModifyUnblockedDamageTarget(combatState, target, amount2, props, dealer);
+		amount2 = Hook.ModifyHpLost(runState, combatState, creature3, amount2, props, dealer, cardSource, HpLossHookPhase.AfterOsty, out modifiers);
+		list3.AddRange(modifiers);
+		HpLossResult hpLossResult2 = creature3.LoseHpInternal(amount2, dryRun: true);
+		DamageResult damageResult = new DamageResult(creature3, props)
+		{
+			UnblockedDamage = hpLossResult2.hpLost,
+			WasTargetKilled = hpLossResult2.killed,
+			OverkillDamage = hpLossResult2.overkillAmount,
+			IntendedHpLoss = (int)num,
+			OriginalTarget = target
+		};
+		num = hpLossResult2.overkillAmount;
+		bool wasBlockBroken = (decimal)target.Block <= num2 && num2 > 0m;
+		bool wasFullyBlocked = !props.HasFlag(ValueProp.Unblockable) && (num2 > 0m || target.Block > 0) && (int)amount2 == 0;
+		DamageResult damageResult2;
+		if (target == creature3)
+		{
+			damageResult.BlockedDamage = (int)num2;
+			damageResult.WasBlockBroken = wasBlockBroken;
+			damageResult.WasFullyBlocked = wasFullyBlocked;
+			damageResult2 = damageResult;
+			if (damageResult2.Receiver != creature)
+			{
+				blockRedirect = new DamageResult(creature, props)
+				{
+					UnblockedDamage = 0,
+					WasTargetKilled = false,
+					OverkillDamage = 0,
+					IntendedHpLoss = (int)num,
+					BlockedDamage = (int)num2,
+					WasBlockBroken = wasBlockBroken,
+					WasFullyBlocked = wasFullyBlocked
+				};
+			}
+		}
+		else
+		{
+			unblockedRedirect = damageResult;
+			decimal num3 = Hook.ModifyHpLost(runState, combatState, target, num, props, dealer, cardSource, HpLossHookPhase.AfterOsty, out modifiers);
+			list4.AddRange(modifiers);
+			if (num3 > 0m)
+			{
+				HpLossResult hpLossResult3 = target.LoseHpInternal(num3, dryRun: true);
+				damageResult2 = new DamageResult(target, props)
+				{
+					UnblockedDamage = hpLossResult3.hpLost,
+					WasTargetKilled = hpLossResult3.killed,
+					OverkillDamage = hpLossResult3.overkillAmount
+				};
+			}
+			else
+			{
+				damageResult2 = new DamageResult(target, props);
+			}
+			damageResult2.IntendedHpLoss = (int)num;
+			damageResult2.BlockedDamage = (int)num2;
+			damageResult2.WasBlockBroken = wasBlockBroken;
+			damageResult2.WasFullyBlocked = wasFullyBlocked;
+		}
+		return new DamageResults
+		{
+			original = damageResult2,
+			preBlockRedirect = preBlockRedirect,
+			unblockedRedirect = unblockedRedirect,
+			blockRedirect = blockRedirect,
+			beforeWuppyHpLossModifiers = list2,
+			beforeOstyHpLossModifiers = list,
+			afterOstyHpLossModifiers = list3,
+			afterOstyHpLossModifiers2 = list4
+		};
+	}
+
+	private static async Task ApplyDamageResults(IRunState runState, ICombatState? combatState, DamageResults results)
+	{
+		results.preBlockRedirect?.Receiver.LoseHpInternal(results.preBlockRedirect.UnblockedDamage);
+		results.blockRedirect?.Receiver.DamageBlockInternal(results.blockRedirect.BlockedDamage, results.blockRedirect.Props);
+		results.original.Receiver.DamageBlockInternal(results.original.BlockedDamage, results.original.Props);
+		if (results.beforeOstyHpLossModifiers.Count > 0)
+		{
+			await Hook.AfterModifyingHpLostBeforeOsty(runState, combatState, results.beforeOstyHpLossModifiers);
+		}
+		results.unblockedRedirect?.Receiver.LoseHpInternal(results.unblockedRedirect.UnblockedDamage);
+		if (results.afterOstyHpLossModifiers.Count > 0)
+		{
+			await Hook.AfterModifyingHpLostAfterOsty(runState, combatState, results.afterOstyHpLossModifiers);
+		}
+		results.original.Receiver.LoseHpInternal(results.original.UnblockedDamage);
+		if (results.afterOstyHpLossModifiers2.Count > 0)
+		{
+			await Hook.AfterModifyingHpLostAfterOsty(runState, combatState, results.afterOstyHpLossModifiers2);
+		}
 	}
 
 	public static async Task Kill(Creature creature, bool force = false)
@@ -605,7 +727,7 @@ public static class CreatureCmd
 		int currentHp = creature.CurrentHp;
 		if (currentHp > 0)
 		{
-			creature.LoseHpInternal(currentHp, ValueProp.Unblockable | ValueProp.Unpowered);
+			creature.LoseHpInternal(currentHp);
 			await Hook.AfterCurrentHpChanged(runState, creature.CombatState, creature, -currentHp);
 		}
 		await Hook.BeforeDeath(runState, combatState, creature);
@@ -628,20 +750,23 @@ public static class CreatureCmd
 			List<Creature> teammates = (from t in combatState?.GetTeammatesOf(creature)
 				where t.IsAlive
 				select t).ToList() ?? new List<Creature>();
+			bool flag = (creature.Monster != null && creature.Monster.IsPerformingMove) || creature.IsAttacking;
 			if (shouldRemoveFromCombat && creature.Side == CombatSide.Enemy && (combatState?.Enemies.Contains(creature) ?? false))
 			{
 				CombatManager.Instance.RemoveCreature(creature);
-				MonsterModel monster = creature.Monster;
-				if (monster != null && !monster.IsPerformingMove)
+				if (!flag)
 				{
 					combatState.RemoveCreature(creature);
 				}
 			}
 			bool isPrimaryEnemy = creature.IsPrimaryEnemy;
-			IEnumerable<PowerModel> enumerable = creature.RemoveAllPowersAfterDeath();
-			foreach (PowerModel item in enumerable)
+			if (!flag)
 			{
-				await item.AfterRemoved(creature);
+				IEnumerable<PowerModel> enumerable = creature.RemoveAllPowersAfterDeath();
+				foreach (PowerModel item in enumerable)
+				{
+					await item.AfterRemoved(creature);
+				}
 			}
 			if (creature.Side == CombatSide.Enemy)
 			{
@@ -658,7 +783,10 @@ public static class CreatureCmd
 				{
 					await Kill(player.Osty, force);
 				}
-				player.DeactivateHooks();
+				if (!creature.IsAttacking)
+				{
+					player.DeactivateHooks();
+				}
 				if (combatState != null)
 				{
 					await CombatManager.Instance.HandlePlayerDeath(killCombatId, player);

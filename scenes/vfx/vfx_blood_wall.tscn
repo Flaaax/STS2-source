@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://c1l6o5agmtqnh" path="res://images/vfx/vfx_blood_wall/blood_wall_asset.png" id="2_0pf2o"]
 [ext_resource type="Texture2D" uid="uid://qdvs7l5huchx" path="res://images/vfx/vfx_blood_wall/tear_drop.png" id="3_shnsk"]
 [ext_resource type="Texture2D" uid="uid://cfk8rxi7hbjab" path="res://images/vfx/vfx_blood_wall/vfx_blood_wall_flash.png" id="4_tulw6"]
+[ext_resource type="Shader" uid="uid://lw5xygnodmcb" path="res://shaders/vfx/particles_floor_collision.gdshader" id="floor_collision_shader"]
 
 [sub_resource type="Gradient" id="Gradient_lcf6m"]
 offsets = PackedFloat32Array(0.125, 0.152344, 0.613281, 0.789062, 1)
@@ -765,30 +766,73 @@ point_count = 2
 [sub_resource type="CurveTexture" id="CurveTexture_474b6"]
 curve = SubResource("Curve_hlvae")
 
-[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_hro6w"]
-particle_flag_align_y = true
-particle_flag_disable_z = true
-emission_shape_scale = Vector3(20, 1, 1)
-emission_shape = 1
-emission_sphere_radius = 6.47
-direction = Vector3(0, -1, 0)
-initial_velocity_min = 150.0
-initial_velocity_max = 400.0
-gravity = Vector3(0, 500, 0)
-scale_min = 0.2
-scale_max = 0.6
-scale_curve = SubResource("CurveTexture_474b6")
-color_ramp = SubResource("GradientTexture1D_7a1m4")
-alpha_curve = SubResource("CurveTexture_alpha_ParticleProcessMaterial_hiyd2")
-turbulence_noise_strength = 0.0
-turbulence_noise_scale = 1.5
-collision_mode = 1
-collision_friction = 0.09
-collision_bounce = 1.0
-collision_use_scale = true
-
-[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_v8e52"]
-polygon = PackedVector2Array(-42.6453, 1.67545, -0.0972091, 1.67544, 53.3067, 1.93999, 53.0644, 3.7918, -42.403, 3.61544)
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_hro6w"]
+shader = ExtResource("floor_collision_shader")
+shader_parameter/use_color_ramp = true
+shader_parameter/emission_shape = 1
+shader_parameter/attractor_enabled = true
+shader_parameter/turbulence_enabled = false
+shader_parameter/use_alpha_curve = true
+shader_parameter/use_tex_param = [false, false, false, false, false, false, false, false, true, false, false, false, false, false, false, false, false, false]
+shader_parameter/particle_flags = [true, false, true, false]
+shader_parameter/direction = Vector3(0, -1, 0)
+shader_parameter/spread = 45.0
+shader_parameter/flatness = 0.0
+shader_parameter/initial_linear_velocity_min = 150.0
+shader_parameter/initial_linear_velocity_max = 400.0
+shader_parameter/directional_velocity_min = 1.0
+shader_parameter/directional_velocity_max = 1.0
+shader_parameter/angular_velocity_min = 0.0
+shader_parameter/angular_velocity_max = 0.0
+shader_parameter/orbit_velocity_min = 0.0
+shader_parameter/orbit_velocity_max = 0.0
+shader_parameter/linear_accel_min = 0.0
+shader_parameter/linear_accel_max = 0.0
+shader_parameter/radial_accel_min = 0.0
+shader_parameter/radial_accel_max = 0.0
+shader_parameter/tangent_accel_min = 0.0
+shader_parameter/tangent_accel_max = 0.0
+shader_parameter/damping_min = 0.0
+shader_parameter/damping_max = 0.0
+shader_parameter/initial_angle_min = 0.0
+shader_parameter/initial_angle_max = 0.0
+shader_parameter/scale_min = 0.2
+shader_parameter/scale_max = 0.6
+shader_parameter/hue_variation_min = 0.0
+shader_parameter/hue_variation_max = 0.0
+shader_parameter/anim_speed_min = 0.0
+shader_parameter/anim_speed_max = 0.0
+shader_parameter/anim_offset_min = 0.0
+shader_parameter/anim_offset_max = 0.0
+shader_parameter/lifetime_randomness = 0.0
+shader_parameter/emission_shape_offset = Vector3(0, 0, 0)
+shader_parameter/emission_shape_scale = Vector3(20, 1, 1)
+shader_parameter/emission_sphere_radius = 6.47
+shader_parameter/emission_box_extents = Vector3(1, 1, 1)
+shader_parameter/emission_ring_axis = Vector3(0, 0, 1)
+shader_parameter/emission_ring_height = 1.0
+shader_parameter/emission_ring_radius = 1.0
+shader_parameter/emission_ring_inner_radius = 0.0
+shader_parameter/emission_ring_cone_angle = 90.0
+shader_parameter/color_value = Color(1, 1, 1, 1)
+shader_parameter/gravity = Vector3(0, 500, 0)
+shader_parameter/color_ramp = SubResource("GradientTexture1D_7a1m4")
+shader_parameter/alpha_curve = SubResource("CurveTexture_alpha_ParticleProcessMaterial_hiyd2")
+shader_parameter/scale_curve = SubResource("CurveTexture_474b6")
+shader_parameter/collision_friction = 0.09
+shader_parameter/collision_bounce = 1.0
+shader_parameter/turbulence_noise_strength = 0.0
+shader_parameter/turbulence_noise_scale = -1.510668
+shader_parameter/turbulence_influence_min = 0.1
+shader_parameter/turbulence_influence_max = 0.1
+shader_parameter/turbulence_initial_displacement_min = 0.0
+shader_parameter/turbulence_initial_displacement_max = 0.0
+shader_parameter/turbulence_noise_speed_random = 0.2
+shader_parameter/turbulence_noise_speed = Vector3(0, 0, 0)
+shader_parameter/floor_rect = Vector4(-441.6965, 17, 545.3714, 41.0002)
+shader_parameter/floor_particle_size = 1.01
+shader_parameter/floor_texture_size = Vector2(32, 32)
+shader_parameter/floor_use_scale = true
 
 [sub_resource type="Gradient" id="Gradient_rblyp"]
 offsets = PackedFloat32Array(0, 0.19437, 0.717158, 1)
@@ -861,18 +905,12 @@ collision_base_size = 0.7
 position = Vector2(6, -1)
 emitting = false
 amount = 10
-process_material = SubResource("ParticleProcessMaterial_hro6w")
+process_material = SubResource("ShaderMaterial_hro6w")
 texture = ExtResource("3_shnsk")
 lifetime = 0.8
 one_shot = true
 speed_scale = 1.2
 explosiveness = 0.68
-
-[node name="floor_collider" type="LightOccluder2D" parent="blood_splash_bottom2"]
-visibility_layer = 0
-position = Vector2(-3, -1.99999)
-scale = Vector2(10.2871, 11.3403)
-occluder = SubResource("OccluderPolygon2D_v8e52")
 
 [node name="flash" type="GPUParticles2D" parent="."]
 emitting = false

@@ -24,7 +24,7 @@ public sealed class KiRest : CardModel
 		HoverTipFactory.FromKeyword(CardKeyword.Retain)
 	});
 
-	protected override IEnumerable<DynamicVar> CanonicalVars => new global::_003C_003Ez__ReadOnlySingleElementList<DynamicVar>(new EnergyVar(5));
+	protected override IEnumerable<DynamicVar> CanonicalVars => new global::_003C_003Ez__ReadOnlySingleElementList<DynamicVar>(new EnergyVar(4));
 
 	protected override IEnumerable<string> ExtraRunAssetPaths
 	{

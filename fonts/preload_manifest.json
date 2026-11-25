@@ -28,10 +28,10 @@
     ]
   },
   "fonts/jpn/NotoSansCJKjp-Bold.otf.import": {
-    "corpus_hash": "57d387d7313054d9",
+    "corpus_hash": "85fd98a9ad03e193",
     "font_hash": "9ca911f033c61616",
-    "glyph_hash": "4a36b7f826feb2ab",
-    "glyphs": 866,
+    "glyph_hash": "bbcb42ccedc140ae",
+    "glyphs": 867,
     "sources": [
       [
         "jpn",
@@ -52,7 +52,7 @@
     ]
   },
   "fonts/rus/FiraSansExtraCondensed-Bold.ttf.import": {
-    "corpus_hash": "bac4f832aad83c94",
+    "corpus_hash": "8c2dbd50eb4647d4",
     "font_hash": "3e385cfbd93c8a92",
     "glyph_hash": "ea2b49f1d2635884",
     "glyphs": 153,

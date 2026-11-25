@@ -20,6 +20,8 @@ public partial class NAscensionSingleplayerFtue : NFtue
 
 	private static readonly string _scenePath = SceneHelper.GetScenePath("ftue/ascension_singleplayer_ftue");
 
+	protected override string? SeenOnShowId => null;
+
 	public override void _Ready()
 	{
 		GetNode<MegaLabel>("%Header").SetTextAutoSize(new LocString("ftues", "ASCENSION_SINGLEPLAYER_FTUE_TITLE").GetFormattedText());

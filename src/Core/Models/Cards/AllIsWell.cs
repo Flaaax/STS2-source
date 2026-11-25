@@ -31,6 +31,6 @@ public sealed class AllIsWell : CardModel
 
 	protected override void OnUpgrade()
 	{
-		base.DynamicVars["AllIsWellPower"].UpgradeValueBy(1m);
+		base.DynamicVars["AllIsWellPower"].UpgradeValueBy(2m);
 	}
 }

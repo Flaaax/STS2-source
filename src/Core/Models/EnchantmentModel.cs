@@ -126,6 +126,12 @@ public abstract class EnchantmentModel : AbstractModel
 	public virtual bool ShouldStartAtBottomOfDrawPile => false;
 
 	/// <summary>
+	/// True if this enchantment gains Block when its card is played, so effects on Block gained from a card (like
+	/// <see cref="T:MegaCrit.Sts2.Core.Models.Powers.StretchPower" />) count the card even when the card itself doesn't gain Block.
+	/// </summary>
+	public virtual bool GainsBlock => false;
+
+	/// <summary>
 	/// Get the card that this is enchanting.
 	/// This is almost never null, so we leave it as non-nullable to make it easier to use. If you really need to check
 	/// for null, use <see cref="P:MegaCrit.Sts2.Core.Models.EnchantmentModel.HasCard" />.

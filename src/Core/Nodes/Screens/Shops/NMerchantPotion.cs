@@ -87,6 +87,7 @@ public partial class NMerchantPotion : NMerchantSlot
 		{
 			bool flag = base.GlobalPosition.X > GetViewport().GetVisibleRect().Size.X * 0.5f;
 			nHoverTipSet.SetAlignment(GetHoveredHitboxGlobalRect(), flag ? HoverTipAlignment.Left : HoverTipAlignment.Right);
+			nHoverTipSet.SetFollowOwner();
 		}
 	}
 

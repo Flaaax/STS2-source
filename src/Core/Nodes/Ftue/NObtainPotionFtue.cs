@@ -23,6 +23,8 @@ public partial class NObtainPotionFtue : NFtue
 
 	private int _defaultZIndex;
 
+	protected override string SeenOnShowId => "obtain_potion_ftue";
+
 	public override void _Ready()
 	{
 		_header = GetNode<MegaLabel>("FtuePopup/Header");

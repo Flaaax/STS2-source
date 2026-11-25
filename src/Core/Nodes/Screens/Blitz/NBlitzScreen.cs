@@ -27,6 +27,7 @@ using MegaCrit.Sts2.Core.Nodes.Multiplayer;
 using MegaCrit.Sts2.Core.Nodes.Screens.CharacterSelect;
 using MegaCrit.Sts2.Core.Nodes.Screens.Dread;
 using MegaCrit.Sts2.Core.Nodes.Screens.MainMenu;
+using MegaCrit.Sts2.Core.Nodes.Screens.ScreenContext;
 using MegaCrit.Sts2.Core.Nodes.Vfx.Ui;
 using MegaCrit.Sts2.Core.Nodes.Vfx.Utilities;
 using MegaCrit.Sts2.Core.Platform;
@@ -95,7 +96,18 @@ public partial class NBlitzScreen : NSubmenu, IStartRunLobbyListener, ICharacter
 
 	public StartRunLobby Lobby => _lobby;
 
-	protected override Control InitialFocusedControl => _selectedButton ?? _charButtonContainer.GetChild<Control>(0);
+	protected override Control InitialFocusedControl
+	{
+		get
+		{
+			NBlitzInfoDisclaimer nBlitzInfoDisclaimer = GetChildren().OfType<NBlitzInfoDisclaimer>().FirstOrDefault();
+			if (nBlitzInfoDisclaimer != null)
+			{
+				return nBlitzInfoDisclaimer;
+			}
+			return _selectedButton ?? _charButtonContainer.GetChild<Control>(0);
+		}
+	}
 
 	public override void _Ready()
 	{
@@ -129,6 +141,7 @@ public partial class NBlitzScreen : NSubmenu, IStartRunLobbyListener, ICharacter
 		_unreadyButton.Disable();
 		_infoButton = GetNode<NDreadInfoButton>("%BlitzInfoButton");
 		_infoButton.Connect(NClickableControl.SignalName.Released, Callable.From<NButton>(OpenBlitzInfo));
+		_infoButton.Disable();
 		InitCharacterButtons();
 		Type type = BootstrapSettingsUtil.Get();
 		if (type != null)
@@ -182,7 +195,6 @@ public partial class NBlitzScreen : NSubmenu, IStartRunLobbyListener, ICharacter
 		}
 		_randomCharacterButton = SceneHelper.Instantiate<NCharacterSelectButton>("screens/char_select/char_select_button");
 		_charButtonContainer.AddChildSafely(_randomCharacterButton);
-		_randomCharacterButton.InitAsRandom(this);
 		UpdateRandomCharacterVisibility();
 		List<NCharacterSelectButton> list = (from c in _charButtonContainer.GetChildren().OfType<NCharacterSelectButton>()
 			where c.Visible
@@ -237,6 +249,7 @@ public partial class NBlitzScreen : NSubmenu, IStartRunLobbyListener, ICharacter
 	public override void OnSubmenuOpened()
 	{
 		base.OnSubmenuOpened();
+		_randomCharacterButton.InitAsRandom(this);
 		foreach (NCharacterSelectButton item in _charButtonContainer.GetChildren().OfType<NCharacterSelectButton>())
 		{
 			if (!item.IsLocked)
@@ -250,6 +263,7 @@ public partial class NBlitzScreen : NSubmenu, IStartRunLobbyListener, ICharacter
 			item.Reset();
 		}
 		_embarkButton.Enable();
+		_infoButton.Enable();
 		if (SaveManager.Instance.Progress.PendingCharacterUnlock == ModelId.none)
 		{
 			(GetPreferredCharacterButton() ?? _charButtonContainer.GetChild<NCharacterSelectButton>(0)).Select();
@@ -269,6 +283,11 @@ public partial class NBlitzScreen : NSubmenu, IStartRunLobbyListener, ICharacter
 		foreach (StartRunLobbyPlayer player in _lobby.Players)
 		{
 			RefreshButtonSelectionForPlayer(player);
+		}
+		if (!SaveManager.Instance.SeenPopup("blitz_disclaimer"))
+		{
+			this.AddChildSafely(NBlitzInfoDisclaimer.Create(isDelayedOpen: true));
+			ActiveScreenContext.Instance.Update();
 		}
 	}
 
@@ -347,6 +366,7 @@ public partial class NBlitzScreen : NSubmenu, IStartRunLobbyListener, ICharacter
 	{
 		base.OnSubmenuClosed();
 		_embarkButton.Disable();
+		_infoButton.Disable();
 		_remotePlayerContainer.Cleanup();
 		_ascensionPanel.Cleanup();
 		if (_lobby.NetService.Type.IsMultiplayer())
@@ -544,6 +564,7 @@ public partial class NBlitzScreen : NSubmenu, IStartRunLobbyListener, ICharacter
 				_relicDescription.Text = string.Empty;
 			}
 			_lobby.SetLocalCharacter(character);
+			_ascensionPanel.RefreshVisibility(hideManually: false);
 			if (!_lobby.NetService.Type.IsMultiplayer())
 			{
 				_ascensionPanel.AnimIn();
@@ -574,7 +595,7 @@ public partial class NBlitzScreen : NSubmenu, IStartRunLobbyListener, ICharacter
 				_relicTitle.Text = string.Empty;
 				_relicDescription.Text = string.Empty;
 			}
-			_ascensionPanel.Visible = false;
+			_ascensionPanel.RefreshVisibility(hideManually: true);
 		}
 		foreach (NCharacterSelectButton item in _charButtonContainer.GetChildren().OfType<NCharacterSelectButton>())
 		{
@@ -618,6 +639,7 @@ public partial class NBlitzScreen : NSubmenu, IStartRunLobbyListener, ICharacter
 	private void OpenBlitzInfo(NButton _)
 	{
 		this.AddChildSafely(NBlitzInfoDisclaimer.Create(isDelayedOpen: false));
+		ActiveScreenContext.Instance.Update();
 	}
 
 	private void UpdateRichPresence()
@@ -765,15 +787,9 @@ public partial class NBlitzScreen : NSubmenu, IStartRunLobbyListener, ICharacter
 			if (settings != null && settings.BootstrapInMultiplayer)
 			{
 				NGame.Instance.DebugSeedOverride = _settings.Seed;
-				goto IL_0150;
+				return;
 			}
 		}
 		NGame.Instance.DebugSeedOverride = null;
-		goto IL_0150;
-		IL_0150:
-		if (!SaveManager.Instance.SeenPopup("blitz_disclaimer"))
-		{
-			this.AddChildSafely(NBlitzInfoDisclaimer.Create(isDelayedOpen: true));
-		}
 	}
 }

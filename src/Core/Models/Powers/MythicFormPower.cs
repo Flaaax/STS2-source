@@ -8,19 +8,14 @@ using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.Entities.Powers;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.HoverTips;
-using MegaCrit.Sts2.Core.Localization.DynamicVars;
 
 namespace MegaCrit.Sts2.Core.Models.Powers;
 
 public sealed class MythicFormPower : PowerModel
 {
-	private const string _upgradedKey = "Upgraded";
-
 	public override PowerType Type => PowerType.Buff;
 
 	public override PowerStackType StackType => PowerStackType.Counter;
-
-	protected override IEnumerable<DynamicVar> CanonicalVars => new global::_003C_003Ez__ReadOnlySingleElementList<DynamicVar>(new DynamicVar("Upgraded", 0m));
 
 	protected override IEnumerable<IHoverTip> ExtraHoverTips => new global::_003C_003Ez__ReadOnlySingleElementList<IHoverTip>(HoverTipFactory.Static(StaticHoverTip.Tarot));
 
@@ -31,25 +26,13 @@ public sealed class MythicFormPower : PowerModel
 			return;
 		}
 		Flash();
-		int upgradedCount = base.DynamicVars["Upgraded"].IntValue;
 		for (int i = 0; i < base.Amount; i++)
 		{
 			CardModel cardModel = player.RunState.Rng.CombatCardSelection.NextItem(TarotCards.All.Where((CardModel c) => c.IsAllowedInRun(player.RunState)));
 			if (cardModel != null)
 			{
-				CardModel card = combatState.CreateCard(cardModel, player);
-				if (i < upgradedCount)
-				{
-					CardCmd.Upgrade(card);
-				}
-				await CardPileCmd.AddGeneratedCardToCombat(card, PileType.Hand, player);
+				await CardPileCmd.AddGeneratedCardToCombat(combatState.CreateCard(cardModel, player), PileType.Hand, player);
 			}
 		}
-	}
-
-	public void IncrementUpgraded()
-	{
-		AssertMutable();
-		base.DynamicVars["Upgraded"].BaseValue++;
 	}
 }

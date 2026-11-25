@@ -23,6 +23,8 @@ public partial class NAcceptTutorialsFtue : NFtue
 
 	private Action _onFinished;
 
+	protected override string? SeenOnShowId => null;
+
 	public override void _Ready()
 	{
 		_verticalPopup = GetNode<NVerticalPopup>("VerticalPopup");

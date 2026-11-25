@@ -104,9 +104,6 @@ anim_speed_min = 2.0
 anim_speed_max = 2.0
 anim_offset_min = 0.2934
 anim_offset_max = 0.5138
-collision_mode = 1
-collision_friction = 1.0
-collision_bounce = 0.87
 
 [sub_resource type="Curve" id="Curve_x4t1n"]
 _data = [Vector2(0, 1), 0.0, 0.0, 0, 0]
@@ -131,9 +128,6 @@ anim_speed_min = 2.0
 anim_speed_max = 2.0
 anim_offset_min = 0.2934
 anim_offset_max = 0.5138
-collision_mode = 1
-collision_friction = 1.0
-collision_bounce = 0.87
 
 [sub_resource type="Gradient" id="Gradient_tv7s7"]
 offsets = PackedFloat32Array(0, 0.175556, 0.511111, 0.862222, 1)

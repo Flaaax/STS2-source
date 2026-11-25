@@ -207,9 +207,6 @@ scale_over_velocity_curve = SubResource("CurveXYZTexture_38g2i")
 color_ramp = SubResource("GradientTexture1D_noplm")
 turbulence_noise_strength = 0.0
 turbulence_noise_scale = 1.5
-collision_mode = 1
-collision_friction = 0.1
-collision_bounce = 0.6
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_xbeeq"]
 particles_animation = true
@@ -256,9 +253,6 @@ turbulence_noise_scale = 0.0
 turbulence_noise_speed_random = 1.39
 turbulence_influence_min = 0.0
 turbulence_influence_max = 0.067
-collision_mode = 1
-collision_friction = 0.1
-collision_bounce = 0.6
 
 [sub_resource type="Curve" id="Curve_0dsqh"]
 _limits = [-360.0, 360.0, 0.0, 1.0]
@@ -435,9 +429,6 @@ turbulence_noise_scale = 0.0
 turbulence_noise_speed_random = 1.39
 turbulence_influence_min = 0.0
 turbulence_influence_max = 0.067
-collision_mode = 1
-collision_friction = 0.1
-collision_bounce = 0.6
 
 [sub_resource type="Curve" id="Curve_fe4f2"]
 _data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.147541, 0.998505), 0.0, 0.0, 0, 0, Vector2(0.325137, 0.448494), 0.0, 0.0, 0, 0, Vector2(0.494536, 1), 0.0, 0.0, 0, 0, Vector2(0.631148, 0.429064), 0.0, 0.0, 0, 0, Vector2(0.8347, 0.977581), 0.0, 0.0, 0, 0, Vector2(1, 0), -7.33851, 0.0, 0, 0]
@@ -530,7 +521,6 @@ texture = ExtResource("6_ci138")
 lifetime = 0.8
 one_shot = true
 explosiveness = 1.0
-collision_base_size = 0.7
 
 [node name="rock_light_ver" type="GPUParticles2D" parent="."]
 material = SubResource("CanvasItemMaterial_xbeeq")
@@ -544,7 +534,6 @@ lifetime = 0.6
 one_shot = true
 speed_scale = 1.5
 explosiveness = 1.0
-collision_base_size = 0.7
 
 [node name="spark" type="GPUParticles2D" parent="."]
 position = Vector2(1, 0)
@@ -594,7 +583,6 @@ lifetime = 0.6
 one_shot = true
 speed_scale = 1.5
 explosiveness = 1.0
-collision_base_size = 0.7
 
 [node name="glow" type="GPUParticles2D" parent="."]
 material = SubResource("CanvasItemMaterial_22qmi")

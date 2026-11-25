@@ -354,6 +354,11 @@ public class ProgressState
 		return _ftueCompleted.Add(ftueId);
 	}
 
+	public bool UnmarkFtueAsComplete(string ftueId)
+	{
+		return _ftueCompleted.Remove(ftueId);
+	}
+
 	public void AddUnlockedAchievement(Achievement achievement, long unlockTime)
 	{
 		_unlockedAchievements[achievement] = unlockTime;

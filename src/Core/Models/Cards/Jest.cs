@@ -17,7 +17,7 @@ public sealed class Jest : CardModel
 
 	protected override IEnumerable<DynamicVar> CanonicalVars => new global::_003C_003Ez__ReadOnlyArray<DynamicVar>(new DynamicVar[2]
 	{
-		new BlockVar(14m, ValueProp.Move),
+		new BlockVar(15m, ValueProp.Move),
 		new CardsVar(1)
 	});
 

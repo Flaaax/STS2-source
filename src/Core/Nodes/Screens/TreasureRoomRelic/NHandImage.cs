@@ -40,6 +40,8 @@ public partial class NHandImage : Control
 
 	private TextureRect _textureRect;
 
+	private NTreasureRoomRelicHolder? _heldRelic;
+
 	private Vector2 _currentVelocity;
 
 	private Vector2 _desiredPosition;
@@ -139,6 +141,8 @@ public partial class NHandImage : Control
 		}
 		else
 		{
+			_heldRelic?.QueueFreeSafely();
+			_textureRect.Texture = Player.Character.ArmPointingTexture;
 			_state = State.None;
 		}
 	}
@@ -316,6 +320,7 @@ public partial class NHandImage : Control
 			holder.Reparent(this);
 			holder.Rotation = 0f - base.Rotation;
 			holder.Position = _grabMarker.Position - holder.Size * 0.5f;
+			_heldRelic = holder;
 			tween = CreateTween();
 			tween.TweenProperty(this, "global_position", _desiredPosition, 0.5).SetTrans(Tween.TransitionType.Sine).SetEase(Tween.EaseType.InOut);
 			if (await tween.AwaitFinished(this, ct) == TweenOutcome.Finished)

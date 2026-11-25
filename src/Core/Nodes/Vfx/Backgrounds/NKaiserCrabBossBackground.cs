@@ -35,6 +35,8 @@ public partial class NKaiserCrabBossBackground : Node2D
 
 	private const int _reactionTrack = 3;
 
+	public Node2D Visuals;
+
 	private MegaSprite _animController;
 
 	private Node2D _leftArm;
@@ -52,8 +54,8 @@ public partial class NKaiserCrabBossBackground : Node2D
 
 	public override void _Ready()
 	{
-		Node2D node = GetNode<Node2D>("%Visuals");
-		_animController = new MegaSprite(node);
+		Visuals = GetNode<Node2D>("%Visuals");
+		_animController = new MegaSprite(Visuals);
 		_leftArm = GetNode<Node2D>("%ArmBoneL");
 		_rightArm = GetNode<Node2D>("%ArmBoneR");
 		this.RunWhenSpineReady(_animController, delegate(MegaAnimationState state)

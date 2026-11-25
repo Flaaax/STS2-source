@@ -205,7 +205,16 @@ public abstract class AbstractModel : IComparable<AbstractModel>
 	}
 
 	/// <summary>
+	/// Runs after the run state changes CurrentActIndex and generates the map, but before the player enters the first room.
+	/// </summary>
+	public virtual Task BeforeActEntered()
+	{
+		return Task.CompletedTask;
+	}
+
+	/// <summary>
 	/// Runs after a player enters a new act.
+	/// Note that this runs after the room is fully set up and after the UI is fully faded in.
 	/// </summary>
 	public virtual Task AfterActEntered()
 	{

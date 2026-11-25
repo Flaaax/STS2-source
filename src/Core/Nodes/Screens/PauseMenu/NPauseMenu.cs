@@ -188,7 +188,7 @@ public partial class NPauseMenu : NSubmenu
 	{
 		base.OnSubmenuOpened();
 		RunManager.Instance.IsPaused = true;
-		NHotkeyManager.Instance.AddBlockingScreen(this);
+		NHotkeyManager.Instance.AddBlockingScreen(_stack);
 	}
 
 	public override void OnSubmenuClosed()
@@ -196,6 +196,6 @@ public partial class NPauseMenu : NSubmenu
 		_backButton.Disable();
 		base.Visible = false;
 		RunManager.Instance.IsPaused = false;
-		NHotkeyManager.Instance.RemoveBlockingScreen(this);
+		NHotkeyManager.Instance.RemoveBlockingScreen(_stack);
 	}
 }

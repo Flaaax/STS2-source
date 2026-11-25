@@ -13,6 +13,8 @@ public sealed class LagavulinMatriarchBoss : EncounterModel
 
 	protected override bool HasCustomBackground => true;
 
+	public override string CustomBgm => "event:/music/act1_b_boss_lagavulin_matriarch";
+
 	public override string BossNodePath => "res://images/map/placeholder/" + base.Id.Entry.ToLowerInvariant() + "_icon";
 
 	public override MegaSkeletonDataResource? BossNodeSpineResource => null;

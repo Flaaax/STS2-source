@@ -25,6 +25,6 @@ public sealed class Simpleton : CardModel
 
 	protected override void OnUpgrade()
 	{
-		base.EnergyCost.UpgradeBy(-1);
+		base.DynamicVars["SimpletonPower"].UpgradeValueBy(1m);
 	}
 }

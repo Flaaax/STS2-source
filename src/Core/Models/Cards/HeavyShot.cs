@@ -29,12 +29,12 @@ public sealed class HeavyShot : CardModel
 
 	protected override IEnumerable<DynamicVar> CanonicalVars => new global::_003C_003Ez__ReadOnlyArray<DynamicVar>(new DynamicVar[2]
 	{
-		new DamageVar(20m, ValueProp.Move | ValueProp.FromArrow),
-		new DynamicVar("AimMultiplier", 2m)
+		new DamageVar(16m, ValueProp.Move | ValueProp.FromArrow),
+		new DynamicVar("AimMultiplier", 3m)
 	});
 
 	public HeavyShot()
-		: base(2, CardType.Attack, CardRarity.Common, TargetType.AnyEnemy)
+		: base(2, CardType.Attack, CardRarity.Uncommon, TargetType.AnyEnemy)
 	{
 	}
 
@@ -56,6 +56,7 @@ public sealed class HeavyShot : CardModel
 
 	protected override void OnUpgrade()
 	{
-		base.DynamicVars.Damage.UpgradeValueBy(5m);
+		base.DynamicVars.Damage.UpgradeValueBy(1m);
+		base.DynamicVars["AimMultiplier"].UpgradeValueBy(1m);
 	}
 }

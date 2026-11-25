@@ -4,7 +4,9 @@ using System.Threading.Tasks;
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Creatures;
+using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.Entities.Relics;
+using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Helpers;
 using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
@@ -22,6 +24,8 @@ public sealed class HappyFlower : RelicModel
 	private bool _isActivating;
 
 	private int _turnsSeen;
+
+	private bool _grantEnergyThisTurn;
 
 	public override RelicRarity Rarity => RelicRarity.Common;
 
@@ -76,17 +80,39 @@ public sealed class HappyFlower : RelicModel
 		}
 	}
 
-	public override async Task AfterSideTurnStart(CombatSide side, IReadOnlyList<Creature> participants, ICombatState combatState)
+	private bool GrantEnergyThisTurn
 	{
-		if (participants.Contains(base.Owner.Creature))
+		get
 		{
-			TurnsSeen = (TurnsSeen + 1) % base.DynamicVars["Turns"].IntValue;
-			base.Status = ((TurnsSeen == base.DynamicVars["Turns"].IntValue - 1) ? RelicStatus.Active : RelicStatus.Normal);
-			if (TurnsSeen == 0)
-			{
-				TaskHelper.RunSafely(DoActivateVisuals());
-				await PlayerCmd.GainEnergy(base.DynamicVars.Energy.BaseValue, base.Owner);
-			}
+			return _grantEnergyThisTurn;
+		}
+		set
+		{
+			AssertMutable();
+			_grantEnergyThisTurn = value;
+			InvokeDisplayAmountChanged();
+		}
+	}
+
+	public override Task BeforeSideTurnStart(PlayerChoiceContext choiceContext, CombatSide side, IReadOnlyList<Creature> participants, ICombatState combatState)
+	{
+		if (!participants.Contains(base.Owner.Creature))
+		{
+			return Task.CompletedTask;
+		}
+		TurnsSeen = (TurnsSeen + 1) % base.DynamicVars["Turns"].IntValue;
+		base.Status = ((TurnsSeen == base.DynamicVars["Turns"].IntValue - 1) ? RelicStatus.Active : RelicStatus.Normal);
+		GrantEnergyThisTurn = TurnsSeen == 0;
+		return Task.CompletedTask;
+	}
+
+	public override async Task AfterPlayerTurnStartEarly(PlayerChoiceContext choiceContext, Player player)
+	{
+		if (player == base.Owner && GrantEnergyThisTurn)
+		{
+			GrantEnergyThisTurn = false;
+			TaskHelper.RunSafely(DoActivateVisuals());
+			await PlayerCmd.GainEnergy(base.DynamicVars.Energy.BaseValue, base.Owner);
 		}
 	}
 

@@ -16,7 +16,7 @@ public sealed class TheHermit : CardModel
 
 	protected override IEnumerable<IHoverTip> ExtraHoverTips => Array.Empty<IHoverTip>();
 
-	protected override IEnumerable<DynamicVar> CanonicalVars => new global::_003C_003Ez__ReadOnlySingleElementList<DynamicVar>(new CardsVar(2));
+	protected override IEnumerable<DynamicVar> CanonicalVars => new global::_003C_003Ez__ReadOnlySingleElementList<DynamicVar>(new CardsVar(3));
 
 	public TheHermit()
 		: base(0, CardType.Skill, CardRarity.Token, TargetType.Self)

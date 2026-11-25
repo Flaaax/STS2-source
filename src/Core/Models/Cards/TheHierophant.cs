@@ -23,12 +23,8 @@ public sealed class TheHierophant : CardModel
 
 	protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
 	{
-		List<CardModel> list = CardFactory.GetDistinctForCombat(base.Owner, ModelDb.CardPool<ColorlessCardPool>().GetUnlockedCards(base.Owner.UnlockState, base.RunState.CardMultiplayerConstraint), base.DynamicVars.Cards.IntValue, base.Owner.RunState.Rng.CombatCardGeneration).ToList();
-		foreach (CardModel item in list)
-		{
-			item.EnergyCost.AddThisTurnOrUntilPlayed(-1);
-			await CardPileCmd.AddGeneratedCardToCombat(item, PileType.Hand, base.Owner);
-		}
+		List<CardModel> cards = CardFactory.GetDistinctForCombat(base.Owner, ModelDb.CardPool<ColorlessCardPool>().GetUnlockedCards(base.Owner.UnlockState, base.RunState.CardMultiplayerConstraint), base.DynamicVars.Cards.IntValue, base.Owner.RunState.Rng.CombatCardGeneration).ToList();
+		await CardPileCmd.AddGeneratedCardsToCombat(cards, PileType.Hand, base.Owner);
 	}
 
 	protected override void OnUpgrade()

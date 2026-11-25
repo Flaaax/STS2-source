@@ -258,10 +258,39 @@ public abstract class EventModel : AbstractModel
 				SetInitialEventState(isPreFinished);
 			}
 		}
-		catch
+		catch (OperationCanceledException)
 		{
 			EnsureCleanup();
 			throw;
+		}
+		catch
+		{
+			FinishAfterFault();
+			throw;
+		}
+	}
+
+	/// <summary>
+	/// Finishes an event that threw, so the room offers its proceed button. Without this the player is stuck, and so
+	/// is every reload of the save. A faulted Ancient is saved as finished and can't be retried, which costs its
+	/// reward but keeps the run. Called from catch blocks, so it logs its own failures instead of hiding the original.
+	/// </summary>
+	public void FinishAfterFault()
+	{
+		AssertMutable();
+		try
+		{
+			if (!_isFinished)
+			{
+				_currentOptions?.Clear();
+				_isFinished = true;
+				this.StateChanged?.Invoke(this);
+			}
+			EnsureCleanup();
+		}
+		catch (Exception value)
+		{
+			Log.Error($"Failed to finish faulted event {base.Id}: {value}");
 		}
 	}
 

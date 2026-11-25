@@ -1,5 +1,5 @@
+using System;
 using System.Threading.Tasks;
-using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Entities.Powers;
 using MegaCrit.Sts2.Core.ValueProps;
@@ -12,16 +12,20 @@ public sealed class HardToKillPower : PowerModel
 
 	public override PowerStackType StackType => PowerStackType.Counter;
 
-	public override decimal ModifyDamageCap(Creature? target, ValueProp props, Creature? dealer, CardModel? cardSource, CardPlay? cardPlay)
+	public override decimal ModifyHpLostBeforeOstyLate(Creature target, decimal amount, ValueProp props, Creature? dealer, CardModel? cardSource)
 	{
 		if (target != base.Owner)
 		{
-			return decimal.MaxValue;
+			return amount;
 		}
-		return base.Amount;
+		if (amount == 0m)
+		{
+			return amount;
+		}
+		return Math.Min(amount, base.Amount);
 	}
 
-	public override Task AfterModifyingDamageAmount(CardModel? cardSource)
+	public override Task AfterModifyingHpLostBeforeOsty()
 	{
 		Flash();
 		return Task.CompletedTask;

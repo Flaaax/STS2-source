@@ -27,6 +27,8 @@ public partial class NRestSiteFtue : NFtue
 
 	private Control _restSiteOptionContainer;
 
+	protected override string SeenOnShowId => "rest_site_ftue";
+
 	public override void _Ready()
 	{
 		_header = GetNode<MegaLabel>("FtuePopup/Header");

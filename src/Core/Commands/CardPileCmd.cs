@@ -1215,7 +1215,6 @@ public static class CardPileCmd
 		{
 			NShuffleFtue nShuffleFtue = NShuffleFtue.Create();
 			NModalContainer.Instance.Add(nShuffleFtue);
-			SaveManager.Instance.MarkFtueAsComplete("shuffle_ftue");
 			await nShuffleFtue.WaitForPlayerToConfirm();
 		}
 	}

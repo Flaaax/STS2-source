@@ -131,8 +131,8 @@ public partial class NInspectRelicScreen : Control, IScreenContext
 			.From(_popupPosition + new Vector2(0f, 200f));
 		ActiveScreenContext.Instance.Update();
 		NHotkeyManager.Instance.AddBlockingScreen(this);
-		NHotkeyManager.Instance.PushHotkeyPressedBinding(MegaInput.cancel, Close, 0L);
-		NHotkeyManager.Instance.PushHotkeyPressedBinding(MegaInput.pauseAndBack, Close, 0L);
+		NHotkeyManager.Instance.PushHotkeyPressedBinding(MegaInput.cancel, this, Close, 0L);
+		NHotkeyManager.Instance.PushHotkeyPressedBinding(MegaInput.pauseAndBack, this, Close, 0L);
 	}
 
 	public override void _Ready()
@@ -299,8 +299,8 @@ public partial class NInspectRelicScreen : Control, IScreenContext
 		if (base.Visible)
 		{
 			NHotkeyManager.Instance.RemoveBlockingScreen(this);
-			NHotkeyManager.Instance.RemoveHotkeyPressedBinding(MegaInput.cancel, Close);
-			NHotkeyManager.Instance.RemoveHotkeyPressedBinding(MegaInput.pauseAndBack, Close);
+			NHotkeyManager.Instance.RemoveHotkeyPressedBinding(MegaInput.cancel, this, Close);
+			NHotkeyManager.Instance.RemoveHotkeyPressedBinding(MegaInput.pauseAndBack, this, Close);
 			_backstop.MouseFilter = MouseFilterEnum.Ignore;
 			_leftButton.MouseFilter = MouseFilterEnum.Ignore;
 			_rightButton.MouseFilter = MouseFilterEnum.Ignore;

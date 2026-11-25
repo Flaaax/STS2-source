@@ -1463,7 +1463,12 @@ public class RunManager : IRunLobbyListener
 			ClearScreens();
 			await ExitCurrentRooms();
 			await SetActInternal(currentActIndex);
-			if ((currentActIndex == 0 && State.ExtraFields.StartedWithNeow) || State.GameMode == GameMode.Blitz)
+			await Hook.BeforeActEntered(State);
+			if ((currentActIndex != 0 || !State.ExtraFields.StartedWithNeow) && State.GameMode != GameMode.Blitz)
+			{
+				await EnterRoomInternal(new MapRoom());
+			}
+			else
 			{
 				if (NRun.Instance != null)
 				{
@@ -1472,11 +1477,7 @@ public class RunManager : IRunLobbyListener
 				await EnterMapCoord(State.Map.StartingMapPoint.coord);
 				NMapScreen.Instance?.RefreshAllMapPointVotes();
 			}
-			else
-			{
-				await EnterRoomInternal(new MapRoom());
-				this.ActEntered?.Invoke();
-			}
+			this.ActEntered?.Invoke();
 			await FadeIn(doTransition);
 			await Hook.AfterActEntered(State);
 		}
@@ -1789,7 +1790,6 @@ public class RunManager : IRunLobbyListener
 		}
 		finally
 		{
-			NHotkeyManager.Instance?.ClearHotkeys();
 			IsCleaningUp = false;
 			LocalContext.NetId = null;
 			State = null;

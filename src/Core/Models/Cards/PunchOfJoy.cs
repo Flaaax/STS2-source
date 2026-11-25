@@ -14,7 +14,11 @@ namespace MegaCrit.Sts2.Core.Models.Cards;
 
 public sealed class PunchOfJoy : CardModel
 {
-	protected override IEnumerable<DynamicVar> CanonicalVars => new global::_003C_003Ez__ReadOnlySingleElementList<DynamicVar>(new DamageVar(13m, ValueProp.Move));
+	protected override IEnumerable<DynamicVar> CanonicalVars => new global::_003C_003Ez__ReadOnlyArray<DynamicVar>(new DynamicVar[2]
+	{
+		new DamageVar(14m, ValueProp.Move),
+		new CardsVar(1)
+	});
 
 	protected override IEnumerable<IHoverTip> ExtraHoverTips => new global::_003C_003Ez__ReadOnlyArray<IHoverTip>(new IHoverTip[2]
 	{
@@ -35,16 +39,23 @@ public sealed class PunchOfJoy : CardModel
 			.WithHitFx("vfx/vfx_attack_blunt", null, "blunt_attack.mp3")
 			.Execute(choiceContext);
 		List<Sadness> list = PileType.Hand.GetPile(base.Owner).Cards.OfType<Sadness>().ToList();
-		if (list.Count != 0)
+		if (list.Count == 0)
 		{
-			list.StableShuffle(base.Owner.RunState.Rng.CombatCardSelection);
-			CardModel replacement = base.CombatState.CreateCard<Joy>(base.Owner);
-			await CardCmd.Transform(list[0], replacement);
+			return;
 		}
+		list.StableShuffle(base.Owner.RunState.Rng.CombatCardSelection);
+		List<CardTransformation> list2 = new List<CardTransformation>();
+		foreach (Sadness item in list.Take(base.DynamicVars.Cards.IntValue))
+		{
+			CardModel replacement = base.CombatState.CreateCard<Joy>(base.Owner);
+			list2.Add(new CardTransformation(item, replacement));
+		}
+		await CardCmd.Transform(list2, null);
 	}
 
 	protected override void OnUpgrade()
 	{
-		base.DynamicVars.Damage.UpgradeValueBy(4m);
+		base.DynamicVars.Damage.UpgradeValueBy(2m);
+		base.DynamicVars.Cards.UpgradeValueBy(1m);
 	}
 }

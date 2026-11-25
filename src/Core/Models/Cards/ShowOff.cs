@@ -61,7 +61,7 @@ public sealed class ShowOff : CardModel
 	});
 
 	public ShowOff()
-		: base(1, CardType.Skill, CardRarity.Rare, TargetType.Self)
+		: base(0, CardType.Skill, CardRarity.Rare, TargetType.Self)
 	{
 	}
 
@@ -79,7 +79,6 @@ public sealed class ShowOff : CardModel
 	{
 		base.DynamicVars["ShowOffPower"].UpgradeValueBy(1m);
 		UpdateAim();
-		base.DynamicVars["AimPower"].UpgradeValueBy(0m);
 	}
 
 	public void IncreaseAim(int amount)

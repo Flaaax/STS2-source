@@ -48,7 +48,6 @@ public partial class NFoolArrowUi : NClickableControl
 		_visual = GetNode<TextureRect>("%Visual");
 		_outline = GetNode<TextureRect>("%Stroke");
 		bool flag = _arrowSlot.Status == ArrowStatus.Retrieved;
-		base.Visible = _arrowSlot.Status != ArrowStatus.Destroyed;
 		_visual.Modulate = (flag ? Colors.White : StsColors.transparentBlack);
 		_visual.Scale = (flag ? Vector2.One : _shotArrowScale);
 		ConnectSignals();
@@ -91,19 +90,15 @@ public partial class NFoolArrowUi : NClickableControl
 	private void UpdateVisuals()
 	{
 		_shootTween?.Kill();
-		base.Visible = _arrowSlot.Status != ArrowStatus.Destroyed;
-		if (base.Visible)
+		_shootTween = CreateTween().SetParallel();
+		_shootTween.TweenProperty(_visual, "modulate", (_arrowSlot.Status == ArrowStatus.Retrieved) ? Colors.White : StsColors.transparentBlack, 0.25);
+		if (_arrowSlot.Status != ArrowStatus.Retrieved)
 		{
-			_shootTween = CreateTween().SetParallel();
-			_shootTween.TweenProperty(_visual, "modulate", (_arrowSlot.Status == ArrowStatus.Retrieved) ? Colors.White : StsColors.transparentBlack, 0.25);
-			if (_arrowSlot.Status != ArrowStatus.Retrieved)
-			{
-				_shootTween.TweenProperty(_visual, "scale", _shotArrowScale, 0.5).SetEase(Tween.EaseType.Out).SetTrans(Tween.TransitionType.Expo);
-			}
-			else
-			{
-				_shootTween.TweenProperty(_visual, "scale", Vector2.One, 0.5).SetEase(Tween.EaseType.Out).SetTrans(Tween.TransitionType.Back);
-			}
+			_shootTween.TweenProperty(_visual, "scale", _shotArrowScale, 0.5).SetEase(Tween.EaseType.Out).SetTrans(Tween.TransitionType.Expo);
+		}
+		else
+		{
+			_shootTween.TweenProperty(_visual, "scale", Vector2.One, 0.5).SetEase(Tween.EaseType.Out).SetTrans(Tween.TransitionType.Back);
 		}
 	}
 

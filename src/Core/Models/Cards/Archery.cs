@@ -13,10 +13,10 @@ public sealed class Archery : CardModel
 {
 	protected override IEnumerable<IHoverTip> ExtraHoverTips => new global::_003C_003Ez__ReadOnlySingleElementList<IHoverTip>(HoverTipFactory.FromPower<AimPower>());
 
-	protected override IEnumerable<DynamicVar> CanonicalVars => new global::_003C_003Ez__ReadOnlySingleElementList<DynamicVar>(new PowerVar<AimPower>(4m));
+	protected override IEnumerable<DynamicVar> CanonicalVars => new global::_003C_003Ez__ReadOnlySingleElementList<DynamicVar>(new PowerVar<AimPower>(6m));
 
 	public Archery()
-		: base(1, CardType.Power, CardRarity.Uncommon, TargetType.Self)
+		: base(1, CardType.Power, CardRarity.Rare, TargetType.Self)
 	{
 	}
 
@@ -28,6 +28,6 @@ public sealed class Archery : CardModel
 
 	protected override void OnUpgrade()
 	{
-		base.DynamicVars["AimPower"].UpgradeValueBy(1m);
+		base.DynamicVars["AimPower"].UpgradeValueBy(2m);
 	}
 }

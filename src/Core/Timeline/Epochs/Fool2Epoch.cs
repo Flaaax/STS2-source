@@ -31,7 +31,7 @@ public class Fool2Epoch : EpochModel
 			int num2 = 0;
 			span[num2] = ModelDb.Card<ArrowStab>();
 			num2++;
-			span[num2] = ModelDb.Card<Quiver>();
+			span[num2] = ModelDb.Card<Honing>();
 			num2++;
 			span[num2] = ModelDb.Card<BlossomShot>();
 			return list;

@@ -16,7 +16,7 @@ public sealed class ChoChorus : CardModel
 
 	protected override HashSet<CardTag> CanonicalTags => new HashSet<CardTag> { CardTag.Cho };
 
-	protected override IEnumerable<DynamicVar> CanonicalVars => new global::_003C_003Ez__ReadOnlySingleElementList<DynamicVar>(new BlockVar(12m, ValueProp.Move));
+	protected override IEnumerable<DynamicVar> CanonicalVars => new global::_003C_003Ez__ReadOnlySingleElementList<DynamicVar>(new BlockVar(14m, ValueProp.Move));
 
 	protected override IEnumerable<string> ExtraRunAssetPaths => NChoVfx.AssetPaths;
 
@@ -40,6 +40,6 @@ public sealed class ChoChorus : CardModel
 
 	protected override void OnUpgrade()
 	{
-		base.DynamicVars.Block.UpgradeValueBy(3m);
+		base.DynamicVars.Block.UpgradeValueBy(4m);
 	}
 }

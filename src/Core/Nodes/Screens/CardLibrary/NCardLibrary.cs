@@ -491,7 +491,7 @@ public sealed partial class NCardLibrary : NSubmenu
 		_alphabetSorter.IsDescending = true;
 		_viewUpgrades.IsTicked = false;
 		_viewStats.IsTicked = false;
-		_viewMultiplayerCards.IsTicked = true;
+		_viewMultiplayerCards.IsTicked = _runState == null || _runState.Players.Count > 1;
 		ToggleShowStats(_viewStats);
 		ToggleShowUpgrades(_viewUpgrades);
 		UpdateFilter();

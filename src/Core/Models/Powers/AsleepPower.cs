@@ -8,6 +8,7 @@ using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Entities.Powers;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Models.Monsters;
+using MegaCrit.Sts2.Core.Nodes.Audio;
 using MegaCrit.Sts2.Core.ValueProps;
 
 namespace MegaCrit.Sts2.Core.Models.Powers;
@@ -27,6 +28,7 @@ public sealed class AsleepPower : PowerModel
 				await PowerCmd.Remove(base.Owner.GetPower<PlatingPower>());
 			}
 			LagavulinMatriarch monster = (LagavulinMatriarch)base.Owner.Monster;
+			NRunMusicController.Instance?.UpdateMusicParameter("lagavulin_progress", 1f);
 			SfxCmd.Play("event:/sfx/enemy/enemy_attacks/lagavulin_matriarch/lagavulin_matriarch_awaken");
 			await CreatureCmd.TriggerAnim(base.Owner, "Wake", 0.6f);
 			monster.IsAwake = true;
@@ -50,6 +52,7 @@ public sealed class AsleepPower : PowerModel
 			await PowerCmd.Decrement(this);
 			if (base.Amount <= 0)
 			{
+				NRunMusicController.Instance?.UpdateMusicParameter("lagavulin_progress", 1f);
 				LagavulinMatriarch lagavulinMatriarch = (LagavulinMatriarch)base.Owner.Monster;
 				await lagavulinMatriarch.WakeUpMove(Array.Empty<Creature>());
 			}

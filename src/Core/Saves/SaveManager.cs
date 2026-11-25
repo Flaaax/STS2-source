@@ -47,6 +47,43 @@ namespace MegaCrit.Sts2.Core.Saves;
 /// </remarks>
 public class SaveManager : IProfileIdProvider
 {
+	/// <summary>
+	/// The unique_id of a profile's progress.save in the cloud and on this machine. It is the same profile only when both
+	/// are readable and equal; a missing or unreadable id on either side counts as a different profile, which keeps the
+	/// delete-on-sync behaviour for its local-only history.
+	/// </summary>
+	private readonly record struct CloudProfileMatch(string? CloudId, string? LocalId)
+	{
+		public bool IsSameProfile
+		{
+			get
+			{
+				if (CloudId != null)
+				{
+					return CloudId == LocalId;
+				}
+				return false;
+			}
+		}
+
+		public string Describe()
+		{
+			if (IsSameProfile)
+			{
+				return "same profile in the cloud";
+			}
+			if (CloudId == null)
+			{
+				return "no readable unique_id in the cloud progress";
+			}
+			if (LocalId == null)
+			{
+				return "no readable unique_id in the local progress";
+			}
+			return $"profile replaced in the cloud (unique_id {CloudId} vs {LocalId})";
+		}
+	}
+
 	private static SaveManager? _mockInstance;
 
 	private static SaveManager? _instance;
@@ -527,14 +564,71 @@ public class SaveManager : IProfileIdProvider
 		yield return cloudStore.SyncCloudToLocal(ProfileSaveManager.GetProfileSavePath());
 		for (int i = 1; i <= 3; i++)
 		{
-			yield return cloudStore.SyncCloudToLocal(ProgressSaveManager.GetProgressPathForProfile(i));
-			yield return cloudStore.SyncCloudToLocal(RunSaveManager.GetRunSavePath(i, "current_run.save"));
-			yield return cloudStore.SyncCloudToLocal(RunSaveManager.GetRunSavePath(i, "current_run_mp.save"));
-			yield return cloudStore.SyncCloudToLocal(PrefsSaveManager.GetPrefsPath(i));
-			foreach (Task item in cloudStore.SyncCloudToLocalDirectory(RunHistorySaveManager.GetHistoryPath(i)))
+			string progressPath = ProgressSaveManager.GetProgressPathForProfile(i);
+			CloudProfileMatch match = new CloudProfileMatch(TryReadProgressUniqueId(cloudStore.CloudStore, progressPath), TryReadProgressUniqueId(cloudStore.LocalStore, progressPath) ?? TryReadProgressUniqueId(cloudStore.LocalStore, progressPath + ".backup"));
+			string historyPath = RunHistorySaveManager.GetHistoryPath(i);
+			int? localOnlyBefore = cloudStore.CountLocalOnlyFiles(historyPath);
+			foreach (Task item in cloudStore.SyncCloudToLocalDirectory(historyPath, match.IsSameProfile))
 			{
 				yield return item;
 			}
+			if (localOnlyBefore.HasValue && localOnlyBefore.GetValueOrDefault() > 0)
+			{
+				int? num = cloudStore.CountLocalOnlyFiles(historyPath);
+				if (num.HasValue)
+				{
+					int valueOrDefault = num.GetValueOrDefault();
+					if (match.IsSameProfile)
+					{
+						Log.Info($"Profile {i} history: {match.Describe()}, kept {valueOrDefault} local-only files");
+					}
+					else
+					{
+						LogLevel level = ((valueOrDefault == 0) ? LogLevel.Info : LogLevel.Warn);
+						Log.LogMessage(level, LogType.Generic, $"Profile {i} history: {match.Describe()}, deleted {localOnlyBefore - valueOrDefault} of {localOnlyBefore} local-only files");
+					}
+				}
+			}
+			yield return cloudStore.SyncCloudToLocal(progressPath);
+			yield return cloudStore.SyncCloudToLocal(RunSaveManager.GetRunSavePath(i, "current_run.save"));
+			yield return cloudStore.SyncCloudToLocal(RunSaveManager.GetRunSavePath(i, "current_run_mp.save"));
+			yield return cloudStore.SyncCloudToLocal(PrefsSaveManager.GetPrefsPath(i));
+		}
+	}
+
+	private static string? TryReadProgressUniqueId(ISaveStore store, string path)
+	{
+		try
+		{
+			if (!store.FileExists(path))
+			{
+				return null;
+			}
+			string text = store.ReadFile(path);
+			if (string.IsNullOrWhiteSpace(text))
+			{
+				return null;
+			}
+			using JsonDocument jsonDocument = JsonDocument.Parse(text);
+			if (jsonDocument.RootElement.ValueKind != JsonValueKind.Object)
+			{
+				return null;
+			}
+			if (!jsonDocument.RootElement.TryGetProperty("unique_id", out var value))
+			{
+				return null;
+			}
+			if (value.ValueKind != JsonValueKind.String)
+			{
+				return null;
+			}
+			string text2 = value.GetString();
+			return string.IsNullOrEmpty(text2) ? null : text2;
+		}
+		catch (Exception ex)
+		{
+			Log.Warn("Could not read unique_id from " + path + ": " + ex.Message);
+			return null;
 		}
 	}
 
@@ -836,6 +930,12 @@ public class SaveManager : IProfileIdProvider
 	public void MarkFtueAsComplete(string ftueId)
 	{
 		_progressSaveManager.MarkFtueAsComplete(ftueId);
+	}
+
+	/// <inheritdoc cref="M:MegaCrit.Sts2.Core.Saves.Managers.ProgressSaveManager.UnmarkFtueAsComplete(System.String)" />
+	public void UnmarkFtueAsComplete(string ftueId)
+	{
+		_progressSaveManager.UnmarkFtueAsComplete(ftueId);
 	}
 
 	public void SetFtuesEnabled(bool enabled)

@@ -57,7 +57,6 @@ public sealed class MelodicShot : CardModel
 
 	protected override void OnUpgrade()
 	{
-		base.EnergyCost.UpgradeBy(-1);
-		base.DynamicVars.Damage.UpgradeValueBy(1m);
+		base.DynamicVars.Damage.UpgradeValueBy(2m);
 	}
 }

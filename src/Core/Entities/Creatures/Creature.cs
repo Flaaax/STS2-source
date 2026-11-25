@@ -321,6 +321,13 @@ public class Creature
 		}
 	}
 
+	/// <summary>
+	/// Is the creature currently in the process of doing an attack?
+	/// If it is, then it cannot be immediately killed by thorns, nor can its powers be removed, before they have a
+	/// chance to react to the damage. The creature will be killed post-attack.
+	/// </summary>
+	public bool IsAttacking { get; set; }
+
 	public bool IsStunned => Monster?.NextMove.Id == "STUNNED";
 
 	public IReadOnlyList<PowerModel> Powers => _powers;
@@ -426,11 +433,16 @@ public class Creature
 	/// </summary>
 	/// <param name="amount">Amount of damage to be dealt to this creature's block.</param>
 	/// <param name="props">Damage props</param>
+	/// <param name="dryRun">If set to true, block will not actually be damaged. The return value will still act as if
+	/// block was damaged.</param>
 	/// <returns>How much damage was blocked.</returns>
-	public decimal DamageBlockInternal(decimal amount, ValueProp props)
+	public decimal DamageBlockInternal(decimal amount, ValueProp props, bool dryRun = false)
 	{
 		decimal num = (props.HasFlag(ValueProp.Unblockable) ? 0m : Math.Min(Block, amount));
-		Block -= (int)num;
+		if (!dryRun)
+		{
+			Block -= (int)num;
+		}
 		return num;
 	}
 
@@ -440,19 +452,24 @@ public class Creature
 	/// avoid them.
 	/// </summary>
 	/// <param name="amount">Amount of damage to be dealt to this creature's HP.</param>
-	/// <param name="props">Value props for the damage.</param>
+	/// <param name="dryRun">If this is set to true, then the creature doesn't actually lose HP, but returns a
+	/// damage result as if it lost HP.</param>
 	/// <returns>Result of the damage.</returns>
-	public DamageResult LoseHpInternal(decimal amount, ValueProp props)
+	public HpLossResult LoseHpInternal(decimal amount, bool dryRun = false)
 	{
-		bool flag = CurrentHp > 0 && amount >= (decimal)CurrentHp;
 		int currentHp = CurrentHp;
+		bool flag = currentHp > 0 && amount >= (decimal)currentHp;
 		int num = (int)Math.Clamp(amount, 0m, 999999999m);
-		CurrentHp = Math.Max(CurrentHp - num, 0);
-		return new DamageResult(this, props)
+		int num2 = Math.Max(currentHp - num, 0);
+		if (!dryRun)
 		{
-			UnblockedDamage = currentHp - CurrentHp,
-			WasTargetKilled = flag,
-			OverkillDamage = (flag ? Math.Max(num - currentHp, 0) : 0)
+			CurrentHp = num2;
+		}
+		return new HpLossResult
+		{
+			hpLost = currentHp - num2,
+			killed = flag,
+			overkillAmount = (flag ? Math.Max(num - currentHp, 0) : 0)
 		};
 	}
 

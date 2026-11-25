@@ -531,6 +531,43 @@ public class AttackCommand
 	/// </param>
 	public async Task<AttackCommand> Execute(PlayerChoiceContext? choiceContext)
 	{
+		Creature attacker = Attacker;
+		bool wasAttacking = attacker?.IsAttacking ?? false;
+		bool attackerWasDead = attacker?.IsDead ?? false;
+		if (attacker != null)
+		{
+			attacker.IsAttacking = true;
+		}
+		try
+		{
+			await ExecuteInternal(choiceContext);
+		}
+		finally
+		{
+			if (attacker != null)
+			{
+				attacker.IsAttacking = wasAttacking;
+			}
+		}
+		if (attacker != null && attacker.IsDead && !attackerWasDead && !(attacker.Monster?.IsPerformingMove ?? false))
+		{
+			ICombatState combatState = attacker.CombatState;
+			if (combatState != null && Hook.ShouldCreatureBeRemovedFromCombatAfterDeath(combatState, attacker) && attacker.Side == CombatSide.Enemy && combatState != null && combatState.Enemies.Contains(attacker))
+			{
+				attacker.CombatState?.RemoveCreature(attacker);
+			}
+			IEnumerable<PowerModel> enumerable = attacker.RemoveAllPowersAfterDeath();
+			foreach (PowerModel item in enumerable)
+			{
+				await item.AfterRemoved(attacker);
+			}
+			attacker.Player?.DeactivateHooks();
+		}
+		return this;
+	}
+
+	private async Task ExecuteInternal(PlayerChoiceContext? choiceContext)
+	{
 		ICombatState combatState = Attacker?.CombatState;
 		if (Attacker == null)
 		{
@@ -538,7 +575,7 @@ public class AttackCommand
 		}
 		if (CombatManager.Instance.IsOverOrEnding && (combatState == null || combatState.IsLiveCombat()))
 		{
-			return this;
+			return;
 		}
 		if (combatState == null)
 		{
@@ -546,7 +583,7 @@ public class AttackCommand
 		}
 		if (Attacker.IsDead)
 		{
-			return this;
+			return;
 		}
 		if (!IsSingleTargeted && !IsMultiTargeted)
 		{
@@ -664,7 +701,6 @@ public class AttackCommand
 		}
 		CombatManager.Instance.History.CreatureAttacked(combatState, Attacker, _results.SelectMany((List<DamageResult> r) => r).ToList());
 		await Hook.AfterAttack(combatState, choiceContext ?? new BlockingPlayerChoiceContext(), this);
-		return this;
 	}
 
 	/// <summary>

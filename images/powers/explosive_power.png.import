@@ -2,21 +2,20 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dlvdtabu7nu10"
-path.s3tc="res://.godot/imported/defect2_epoch.png-f90243bba36209935a1a3557e39ed45a.s3tc.ctex"
+uid="uid://2g5lb0esbrqn"
+path="res://.godot/imported/explosive_power.png-db3d745666a6c0cf553b9ddc47e07da7.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
-"vram_texture": true
+"vram_texture": false
 }
 
 [deps]
 
-source_file="res://images/timeline/epoch_portraits/placeholder/defect2_epoch.png"
-dest_files=["res://.godot/imported/defect2_epoch.png-f90243bba36209935a1a3557e39ed45a.s3tc.ctex"]
+source_file="res://images/powers/explosive_power.png"
+dest_files=["res://.godot/imported/explosive_power.png-db3d745666a6c0cf553b9ddc47e07da7.ctex"]
 
 [params]
 
-compress/mode=2
+compress/mode=0
 compress/high_quality=false
 compress/lossy_quality=1.0
 compress/uastc_level=2
@@ -34,4 +33,4 @@ process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
-detect_3d/compress_to=1
+detect_3d/compress_to=0

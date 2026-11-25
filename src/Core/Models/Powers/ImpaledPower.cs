@@ -94,7 +94,7 @@ public sealed class ImpaledPower : PowerModel
 
 	public override async Task AfterDamageReceived(PlayerChoiceContext choiceContext, Creature target, DamageResult _, ValueProp props, Creature? dealer, CardModel? source)
 	{
-		if (target == base.Owner && dealer != null && dealer == base.Applier && props.IsPoweredAttack())
+		if (target == base.Owner && dealer != null && source != null && source.Owner.Creature == base.Applier && props.IsPoweredAttack())
 		{
 			HitCounter--;
 			InvokeDisplayAmountChanged();
@@ -123,11 +123,5 @@ public sealed class ImpaledPower : PowerModel
 		{
 			await ArrowCmd.DislodgeArrow(base.CombatState, this, choiceContext, source);
 		}
-	}
-
-	public async Task ForceRemoveArrow(ArrowSlot arrow)
-	{
-		GetInternalData<Data>().arrowSources.Remove(arrow);
-		await RemoveIfNoArrows();
 	}
 }

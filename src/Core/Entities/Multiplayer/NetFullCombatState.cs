@@ -133,26 +133,21 @@ public class NetFullCombatState : IPacketSerializable
 	{
 		public int arrowStatus;
 
-		public bool destroyAfterImpaled;
-
 		public void Serialize(PacketWriter writer)
 		{
 			writer.WriteInt(arrowStatus);
-			writer.WriteBool(destroyAfterImpaled);
 		}
 
 		public void Deserialize(PacketReader reader)
 		{
 			arrowStatus = reader.ReadInt();
-			destroyAfterImpaled = reader.ReadBool();
 		}
 
 		public static ArrowSlotState From(ArrowSlot arrowSlot)
 		{
 			return new ArrowSlotState
 			{
-				arrowStatus = (int)arrowSlot.Status,
-				destroyAfterImpaled = arrowSlot.DestroyAfterImpaled
+				arrowStatus = (int)arrowSlot.Status
 			};
 		}
 	}
@@ -761,11 +756,9 @@ public class NetFullCombatState : IPacketSerializable
 			{
 				stringBuilder2 = stringBuilder;
 				StringBuilder stringBuilder22 = stringBuilder2;
-				handler = new StringBuilder.AppendInterpolatedStringHandler(44, 2, stringBuilder2);
+				handler = new StringBuilder.AppendInterpolatedStringHandler(21, 1, stringBuilder2);
 				handler.AppendLiteral("\tArrow, arrowStatus: ");
 				handler.AppendFormatted((ArrowStatus)arrow.arrowStatus);
-				handler.AppendLiteral(", destroyAfterImpaled: ");
-				handler.AppendFormatted(arrow.destroyAfterImpaled);
 				stringBuilder22.AppendLine(ref handler);
 			}
 			stringBuilder2 = stringBuilder;

@@ -26,10 +26,6 @@ public sealed class TheFool : CardModel
 		{
 			CardModel cardModel = PileType.Hand.GetPile(base.Owner).Cards.Where((CardModel c) => !c.Keywords.Contains(CardKeyword.Unplayable)).ToList().StableShuffle(base.Owner.RunState.Rng.CombatCardSelection)
 				.FirstOrDefault();
-			if (cardModel == null)
-			{
-				cardModel = PileType.Hand.GetPile(base.Owner).Cards.ToList().StableShuffle(base.Owner.RunState.Rng.CombatCardSelection).FirstOrDefault();
-			}
 			if (cardModel != null)
 			{
 				await CardCmd.AutoPlay(choiceContext, cardModel, null);

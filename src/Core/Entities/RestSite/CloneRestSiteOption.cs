@@ -34,6 +34,8 @@ public class CloneRestSiteOption : RestSiteOption
 		}
 	}
 
+	public override bool IsEnabled => base.Owner.Deck.Cards.Any((CardModel c) => c.Enchantment is Clone);
+
 	public CloneRestSiteOption(Player owner)
 		: base(owner)
 	{

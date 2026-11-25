@@ -38,7 +38,7 @@ public sealed class Rocket : MonsterModel
 
 	public override float DeathAnimLengthOverride => 2.5f;
 
-	private NKaiserCrabBossBackground? Background
+	public NKaiserCrabBossBackground? Background
 	{
 		get
 		{

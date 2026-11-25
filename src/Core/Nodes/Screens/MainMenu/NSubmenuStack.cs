@@ -57,6 +57,7 @@ public abstract partial class NSubmenuStack : Control
 		nSubmenu.Visible = false;
 		nSubmenu.MouseFilter = MouseFilterEnum.Ignore;
 		nSubmenu.OnSubmenuClosed();
+		nSubmenu.EmitSignal(NSubmenu.SignalName.SubmenuClosed);
 		if (_submenus.Count > 0)
 		{
 			NSubmenu nSubmenu2 = _submenus.Peek();

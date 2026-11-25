@@ -89,14 +89,14 @@ public partial class NSettingsTabManager : Control
 
 	public void Enable()
 	{
-		NHotkeyManager.Instance.PushHotkeyPressedBinding(_tabLeftHotkey, TabLeft, 0L);
-		NHotkeyManager.Instance.PushHotkeyPressedBinding(_tabRightHotkey, TabRight, 0L);
+		NHotkeyManager.Instance.PushHotkeyPressedBinding(_tabLeftHotkey, this, TabLeft, 0L);
+		NHotkeyManager.Instance.PushHotkeyPressedBinding(_tabRightHotkey, this, TabRight, 0L);
 	}
 
 	public void Disable()
 	{
-		NHotkeyManager.Instance.RemoveHotkeyPressedBinding(_tabLeftHotkey, TabLeft);
-		NHotkeyManager.Instance.RemoveHotkeyPressedBinding(_tabRightHotkey, TabRight);
+		NHotkeyManager.Instance.RemoveHotkeyPressedBinding(_tabLeftHotkey, this, TabLeft);
+		NHotkeyManager.Instance.RemoveHotkeyPressedBinding(_tabRightHotkey, this, TabRight);
 	}
 
 	private void TabLeft()

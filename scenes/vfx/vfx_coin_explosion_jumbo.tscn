@@ -1,6 +1,7 @@
 [gd_scene load_steps=24 format=3 uid="uid://qxgb7lix33e3"]
 
 [ext_resource type="Script" uid="uid://cx71ev3yexjaf" path="res://src/Core/Nodes/Vfx/Utilities/NVfxParticleSystem.cs" id="1_cf50r"]
+[ext_resource type="Shader" uid="uid://lw5xygnodmcb" path="res://shaders/vfx/particles_floor_collision.gdshader" id="floor_collision_shader"]
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_donn7"]
 particles_animation = true
@@ -102,29 +103,71 @@ point_count = 2
 [sub_resource type="CurveTexture" id="CurveTexture_l6pnl"]
 curve = SubResource("Curve_1bbsa")
 
-[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_jkwgt"]
-lifetime_randomness = 0.5
-particle_flag_rotate_y = true
-particle_flag_disable_z = true
-direction = Vector3(0, -150, 0)
-spread = 15.0
-initial_velocity_min = 250.0
-initial_velocity_max = 500.0
-angular_velocity_max = 180.0
-gravity = Vector3(0, 500, 0)
-scale_min = 0.6
-scale_curve = SubResource("CurveTexture_l6pnl")
-color_ramp = SubResource("GradientTexture1D_vrggn")
-alpha_curve = SubResource("CurveTexture_alpha_ParticleProcessMaterial_uovs8")
-anim_offset_max = 1.0
-turbulence_noise_strength = 0.0
-turbulence_noise_scale = 1.5
-collision_mode = 1
-collision_friction = 0.1
-collision_bounce = 0.6
-
-[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_l6m0a"]
-polygon = PackedVector2Array(-42.6453, 1.67545, 53.3067, 1.93999, 53.0644, 3.7918, -42.403, 3.61544)
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_jkwgt"]
+shader = ExtResource("floor_collision_shader")
+shader_parameter/use_color_ramp = true
+shader_parameter/emission_shape = 0
+shader_parameter/attractor_enabled = true
+shader_parameter/turbulence_enabled = false
+shader_parameter/use_alpha_curve = true
+shader_parameter/use_tex_param = [false, false, false, false, false, false, false, false, true, false, false, false, false, false, false, false, false, false]
+shader_parameter/particle_flags = [false, true, true, false]
+shader_parameter/direction = Vector3(0, -150, 0)
+shader_parameter/spread = 15.0
+shader_parameter/flatness = 0.0
+shader_parameter/initial_linear_velocity_min = 250.0
+shader_parameter/initial_linear_velocity_max = 500.0
+shader_parameter/directional_velocity_min = 1.0
+shader_parameter/directional_velocity_max = 1.0
+shader_parameter/angular_velocity_min = 0.0
+shader_parameter/angular_velocity_max = 180.0
+shader_parameter/orbit_velocity_min = 0.0
+shader_parameter/orbit_velocity_max = 0.0
+shader_parameter/linear_accel_min = 0.0
+shader_parameter/linear_accel_max = 0.0
+shader_parameter/radial_accel_min = 0.0
+shader_parameter/radial_accel_max = 0.0
+shader_parameter/tangent_accel_min = 0.0
+shader_parameter/tangent_accel_max = 0.0
+shader_parameter/damping_min = 0.0
+shader_parameter/damping_max = 0.0
+shader_parameter/initial_angle_min = 0.0
+shader_parameter/initial_angle_max = 0.0
+shader_parameter/scale_min = 0.6
+shader_parameter/scale_max = 1.0
+shader_parameter/hue_variation_min = 0.0
+shader_parameter/hue_variation_max = 0.0
+shader_parameter/anim_speed_min = 0.0
+shader_parameter/anim_speed_max = 0.0
+shader_parameter/anim_offset_min = 0.0
+shader_parameter/anim_offset_max = 1.0
+shader_parameter/lifetime_randomness = 0.5
+shader_parameter/emission_shape_offset = Vector3(0, 0, 0)
+shader_parameter/emission_shape_scale = Vector3(1, 1, 1)
+shader_parameter/emission_sphere_radius = 1.0
+shader_parameter/emission_box_extents = Vector3(1, 1, 1)
+shader_parameter/emission_ring_axis = Vector3(0, 0, 1)
+shader_parameter/emission_ring_height = 1.0
+shader_parameter/emission_ring_radius = 1.0
+shader_parameter/emission_ring_inner_radius = 0.0
+shader_parameter/emission_ring_cone_angle = 90.0
+shader_parameter/color_value = Color(1, 1, 1, 1)
+shader_parameter/gravity = Vector3(0, 500, 0)
+shader_parameter/color_ramp = SubResource("GradientTexture1D_vrggn")
+shader_parameter/alpha_curve = SubResource("CurveTexture_alpha_ParticleProcessMaterial_uovs8")
+shader_parameter/scale_curve = SubResource("CurveTexture_l6pnl")
+shader_parameter/collision_friction = 0.1
+shader_parameter/collision_bounce = 0.6
+shader_parameter/turbulence_noise_strength = 0.0
+shader_parameter/turbulence_noise_scale = -1.510668
+shader_parameter/turbulence_influence_min = 0.1
+shader_parameter/turbulence_influence_max = 0.1
+shader_parameter/turbulence_initial_displacement_min = 0.0
+shader_parameter/turbulence_initial_displacement_max = 0.0
+shader_parameter/turbulence_noise_speed_random = 0.2
+shader_parameter/turbulence_noise_speed = Vector3(0, 0, 0)
+shader_parameter/floor_rect = Vector4(-441.6965, 194.0001, 545.3714, 218.0001)
+shader_parameter/floor_particle_size = 0.7
 
 [node name="vfx_coin_explosion_jumbo" type="Node2D"]
 position = Vector2(-6, -20)
@@ -158,15 +201,8 @@ explosiveness = 1.0
 material = SubResource("CanvasItemMaterial_opus6")
 emitting = false
 amount = 30
-process_material = SubResource("ParticleProcessMaterial_jkwgt")
+process_material = SubResource("ShaderMaterial_jkwgt")
 lifetime = 3.0
 one_shot = true
 speed_scale = 2.5
 explosiveness = 1.0
-collision_base_size = 0.7
-
-[node name="LightOccluder2D" type="LightOccluder2D" parent="Coins"]
-visibility_layer = 0
-position = Vector2(-3, 175)
-scale = Vector2(10.2871, 11.3403)
-occluder = SubResource("OccluderPolygon2D_l6m0a")

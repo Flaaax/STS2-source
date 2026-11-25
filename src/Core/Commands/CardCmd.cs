@@ -206,7 +206,25 @@ public static class CardCmd
 	}
 
 	/// <summary>
-	/// Downgrades a card to its base form.
+	/// Removes all upgrades from a card, reverting it to its base form.
+	/// Keeps things like enchantments and conditions.
+	/// </summary>
+	/// <param name="card">Card that loses all upgrades.</param>
+	public static void RemoveAllUpgrades(CardModel card)
+	{
+		if (!CombatManager.Instance.IsEnding)
+		{
+			CardPile pile = card.Pile;
+			if (pile != null && pile.Type == PileType.Deck)
+			{
+				Log.Warn("Deck cards that have all upgrades removed are not currently logged to map point history!");
+			}
+			card.RemoveAllUpgradesInternal();
+		}
+	}
+
+	/// <summary>
+	/// Downgrades a card by one level.
 	/// Keeps things like enchantments and conditions.
 	/// </summary>
 	/// <param name="card">Card to downgrade.</param>

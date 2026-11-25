@@ -14,18 +14,24 @@ namespace MegaCrit.Sts2.Core.Models.Dread;
 /// </summary>
 public sealed class DreadRunModel : RunModel
 {
-	public override async Task AfterActEntered()
+	public override Task BeforeActEntered()
 	{
-		if (base.RunState.CurrentActIndex > 0)
-		{
-			Log.Info($"Giving ascender's bane after act {base.RunState.CurrentActIndex} entered");
-			foreach (Player player in base.RunState.Players)
-			{
-				await CardPileCmd.AddCursesToDeck(new global::_003C_003Ez__ReadOnlySingleElementList<CardModel>(ModelDb.Card<AscendersBane>()), player);
-			}
-		}
 		Log.Info($"Applying dominion because act {base.RunState.CurrentActIndex} entered");
 		ApplyCurrentDominion();
+		return Task.CompletedTask;
+	}
+
+	public override async Task AfterActEntered()
+	{
+		if (base.RunState.CurrentActIndex <= 0)
+		{
+			return;
+		}
+		Log.Info($"Giving ascender's bane after act {base.RunState.CurrentActIndex} entered");
+		foreach (Player player in base.RunState.Players)
+		{
+			await CardPileCmd.AddCursesToDeck(new global::_003C_003Ez__ReadOnlySingleElementList<CardModel>(ModelDb.Card<AscendersBane>()), player);
+		}
 	}
 
 	public override void AfterRunLoaded()

@@ -100,6 +100,7 @@ public partial class NMerchantRelic : NMerchantSlot
 		{
 			bool flag = base.GlobalPosition.X > GetViewport().GetVisibleRect().Size.X * 0.5f;
 			nHoverTipSet.SetAlignment(GetHoveredHitboxGlobalRect(), flag ? HoverTipAlignment.Left : HoverTipAlignment.Right);
+			nHoverTipSet.SetFollowOwner();
 		}
 	}
 

@@ -21,7 +21,7 @@ public sealed class RepeatShot : CardModel
 
 	protected override bool ShouldGlowRedInternal => !ArrowCmd.PlayerHasAnyArrows(base.Owner);
 
-	protected override IEnumerable<DynamicVar> CanonicalVars => new global::_003C_003Ez__ReadOnlySingleElementList<DynamicVar>(new DamageVar(15m, ValueProp.Move | ValueProp.FromArrow));
+	protected override IEnumerable<DynamicVar> CanonicalVars => new global::_003C_003Ez__ReadOnlySingleElementList<DynamicVar>(new DamageVar(13m, ValueProp.Move | ValueProp.FromArrow));
 
 	public RepeatShot()
 		: base(0, CardType.Attack, CardRarity.Rare, TargetType.AnyEnemy)
@@ -46,6 +46,6 @@ public sealed class RepeatShot : CardModel
 
 	protected override void OnUpgrade()
 	{
-		base.DynamicVars.Damage.UpgradeValueBy(5m);
+		base.DynamicVars.Damage.UpgradeValueBy(3m);
 	}
 }

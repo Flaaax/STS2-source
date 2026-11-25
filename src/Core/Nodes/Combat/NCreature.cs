@@ -615,7 +615,12 @@ public partial class NCreature : Control
 	public void SetIsInteractable(bool on, bool changeVisibilityImmediately)
 	{
 		_interactionAllowed = on;
+		bool flag = !on && GetViewport().GuiGetFocusOwner() == Hitbox;
 		UpdateInteractability(changeVisibilityImmediately);
+		if (flag)
+		{
+			NCombatRoom.Instance?.ForceFocusOnFirstAvailableCreature();
+		}
 	}
 
 	/// <summary>

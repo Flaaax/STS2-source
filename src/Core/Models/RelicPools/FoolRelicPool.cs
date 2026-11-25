@@ -12,7 +12,7 @@ public sealed class FoolRelicPool : RelicPoolModel
 {
 	public override string EnergyColorName => "fool";
 
-	public override Color LabOutlineColor => StsColors.red;
+	public override Color LabOutlineColor => StsColors.yellow;
 
 	protected override IEnumerable<RelicModel> GenerateAllRelics()
 	{

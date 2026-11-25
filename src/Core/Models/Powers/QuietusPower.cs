@@ -6,8 +6,6 @@ using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Commands.Builders;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
-using MegaCrit.Sts2.Core.Entities.FoolArrows;
-using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.Entities.Powers;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.ValueProps;
@@ -28,24 +26,6 @@ public sealed class QuietusPower : PowerModel
 	protected override object InitInternalData()
 	{
 		return new Data();
-	}
-
-	public override Task AfterArrowShot(Player owner, ArrowSlot? arrow, PlayerChoiceContext context, CardModel? source)
-	{
-		if (arrow == null)
-		{
-			return Task.CompletedTask;
-		}
-		if (source == null)
-		{
-			return Task.CompletedTask;
-		}
-		if (owner.Creature != base.Owner)
-		{
-			return Task.CompletedTask;
-		}
-		arrow.DestroyAfterImpaled = true;
-		return Task.CompletedTask;
 	}
 
 	public override Task BeforeAttack(AttackCommand command)

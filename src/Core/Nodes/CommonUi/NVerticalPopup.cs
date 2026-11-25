@@ -103,7 +103,7 @@ public partial class NVerticalPopup : Control
 
 	private void Close(NButton _)
 	{
-		NModalContainer.Instance.Clear();
+		NModalContainer.Instance.ClearIfOpen(this);
 	}
 
 	public void HideNoButton()

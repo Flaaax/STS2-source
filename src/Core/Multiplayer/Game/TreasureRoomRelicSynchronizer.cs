@@ -42,6 +42,15 @@ public class TreasureRoomRelicSynchronizer
 		public bool voteReceived;
 	}
 
+	private class BufferedVote
+	{
+		public required Player player;
+
+		public int? index;
+
+		public int round;
+	}
+
 	private readonly IRunState _runState;
 
 	private readonly ulong _localPlayerId;
@@ -66,11 +75,19 @@ public class TreasureRoomRelicSynchronizer
 	private bool _singleplayerSkipped;
 
 	/// <summary>
-	/// How many more rounds there are of relic picking.
-	/// This is currently only intended to be used in singleplayer.
-	/// Multiple rounds are completely untested in multiplayer.
+	/// The total amount of relic picking rounds there will be.
 	/// </summary>
-	private int _roundsLeft;
+	private int _rounds;
+
+	/// <summary>
+	/// The index of the current relic pick round.
+	/// </summary>
+	private int _currentRound;
+
+	/// <summary>
+	/// Buffered votes for future rounds.
+	/// </summary>
+	private List<BufferedVote> _bufferedVotes = new List<BufferedVote>();
 
 	public IReadOnlyList<RelicModel>? CurrentRelics => _currentRelics;
 
@@ -101,6 +118,7 @@ public class TreasureRoomRelicSynchronizer
 		}
 		_currentRelics = new List<RelicModel>();
 		_votes.Clear();
+		_bufferedVotes.Clear();
 		_predictedVote = null;
 		foreach (Player player in _runState.Players)
 		{
@@ -115,45 +133,50 @@ public class TreasureRoomRelicSynchronizer
 				_currentRelics.Add(item);
 			}
 		}
-		_roundsLeft = 1;
 		if (_runState.GameMode == GameMode.Blitz)
 		{
-			int num;
-			if (_runState.Players.Count > 1)
-			{
-				num = 2;
-			}
-			else
-			{
-				num = 1;
-				_roundsLeft = 2;
-			}
-			for (int i = 0; i < num; i++)
+			_rounds = 2;
+			for (int i = 0; i < _runState.Players.Count; i++)
 			{
 				RelicRarity rarity2 = RelicFactory.RollRarity(_rng);
 				RelicModel item2 = _sharedGrabBag.PullFromFront(rarity2, _runState) ?? RelicFactory.FallbackRelic;
 				_currentRelics.Add(item2);
 			}
 		}
+		else
+		{
+			_rounds = 1;
+		}
+		_currentRound = 0;
 		if (_currentRelics.Count > 0)
 		{
-			if (RunManager.Instance.IsSingleplayerOrFakeMultiplayer && _runState.Players.Count > 1)
-			{
-				foreach (Player player2 in _runState.Players)
-				{
-					if (player2 != LocalPlayer)
-					{
-						PlayerVote playerVote = _votes[_runState.GetPlayerSlotIndex(player2)];
-						playerVote.index = _rng.NextInt(_currentRelics.Count);
-						playerVote.voteReceived = true;
-					}
-				}
-			}
+			VoteForDummyPlayers();
 			this.VotesChanged?.Invoke();
 		}
 		else
 		{
 			EndRelicVoting();
+		}
+	}
+
+	/// <summary>
+	/// Casts a random vote for every player except the local one when they are dummy players added through the
+	/// bootstrapper. This is just here to facilitate testing, doesn't happen in any real scenario.
+	/// </summary>
+	private void VoteForDummyPlayers()
+	{
+		if (!RunManager.Instance.IsSingleplayerOrFakeMultiplayer || _runState.Players.Count <= 1)
+		{
+			return;
+		}
+		foreach (Player player in _runState.Players)
+		{
+			if (player != LocalPlayer)
+			{
+				PlayerVote playerVote = _votes[_runState.GetPlayerSlotIndex(player)];
+				playerVote.index = _rng.NextInt(_currentRelics.Count);
+				playerVote.voteReceived = true;
+			}
 		}
 	}
 
@@ -192,7 +215,7 @@ public class TreasureRoomRelicSynchronizer
 			index = index,
 			voteReceived = true
 		};
-		_actionQueueSynchronizer.RequestEnqueue(new PickRelicAction(LocalPlayer, index));
+		_actionQueueSynchronizer.RequestEnqueue(new PickRelicAction(LocalPlayer, index, _currentRound));
 		this.VotesChanged?.Invoke();
 	}
 
@@ -201,8 +224,26 @@ public class TreasureRoomRelicSynchronizer
 	/// </summary>
 	/// <param name="player">The player that voted.</param>
 	/// <param name="index">The index of the relic in CurrentRelics that the player voted for.</param>
-	public void OnPicked(Player player, int? index)
+	/// <param name="roundIndex">The round when the relic was picked. If this doesn't match the current round, then the
+	/// vote is discarded.</param>
+	public void OnPicked(Player player, int? index, int roundIndex)
 	{
+		if (roundIndex < _currentRound)
+		{
+			_logger.Warn($"Discarding vote from player {player.NetId} for relic {index} because it was cast on round {roundIndex}, but it's currently round {_currentRound}");
+			return;
+		}
+		if (roundIndex > _currentRound)
+		{
+			_logger.Debug($"Received vote from player {player.NetId} for relic {index} for future round {roundIndex}. Buffering it");
+			_bufferedVotes.Add(new BufferedVote
+			{
+				player = player,
+				index = index,
+				round = roundIndex
+			});
+			return;
+		}
 		if (index.HasValue)
 		{
 			_logger.Debug($"Player {player} picked relic at index {index}: {_currentRelics?[index.Value]}");
@@ -243,10 +284,36 @@ public class TreasureRoomRelicSynchronizer
 			}
 		}
 		AwardRelics();
-		_roundsLeft--;
-		if (_roundsLeft <= 0)
+		_currentRound++;
+		if (_currentRound >= _rounds)
 		{
 			EndRelicVoting();
+			return;
+		}
+		foreach (PlayerVote vote in _votes)
+		{
+			vote.voteReceived = false;
+		}
+		VoteForDummyPlayers();
+		FlushBufferedVotes();
+	}
+
+	private void FlushBufferedVotes()
+	{
+		int currentRound = _currentRound;
+		for (int i = 0; i < _bufferedVotes.Count; i++)
+		{
+			BufferedVote bufferedVote = _bufferedVotes[i];
+			if (bufferedVote.round == currentRound)
+			{
+				OnPicked(bufferedVote.player, bufferedVote.index, bufferedVote.round);
+				if (_currentRound != currentRound)
+				{
+					break;
+				}
+				_bufferedVotes.RemoveAt(i);
+				i--;
+			}
 		}
 	}
 
@@ -315,7 +382,7 @@ public class TreasureRoomRelicSynchronizer
 					relic = relic2
 				});
 			}
-			else if (_roundsLeft <= 1)
+			else if (_currentRound >= _rounds - 1)
 			{
 				results.Add(new RelicPickingResult
 				{
@@ -330,7 +397,7 @@ public class TreasureRoomRelicSynchronizer
 		{
 			_currentRelics.Remove(item3.relic);
 		}
-		this.RelicsAwarded?.Invoke(results, _roundsLeft == 1);
+		this.RelicsAwarded?.Invoke(results, _currentRound >= _rounds - 1);
 	}
 
 	/// <summary>

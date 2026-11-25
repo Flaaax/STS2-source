@@ -36,7 +36,7 @@ public static class MelodyCmd
 		{
 			throw new InvalidOperationException($"{cardTag} is not a valid song tag");
 		}
-		return CombatManager.Instance.History.CardPlaysFinished.Any((CardPlayFinishedEntry e) => e.HappenedThisTurn(player.Creature.CombatState) && e.CardPlay.Card.Tags.Contains(cardTag) && e.CardPlay.Player == player);
+		return CombatManager.Instance.History.CardPlaysStarted.Any((CardPlayStartedEntry e) => e.HappenedThisTurn(player.Creature.CombatState) && e.CardPlay.Card.Tags.Contains(cardTag) && e.CardPlay.Player == player);
 	}
 
 	/// <summary>
@@ -61,17 +61,6 @@ public static class MelodyCmd
 		num += (PlayedWahThisTurn(player) ? 1 : 0);
 		num += (PlayedChoThisTurn(player) ? 1 : 0);
 		return num + (PlayedKiThisTurn(player) ? 1 : 0);
-	}
-
-	/// <summary>
-	/// Returns the number of melody cards the player has played this turn.
-	/// Unlike played this turn, this does not double count cards with multiple melody tags.
-	/// </summary>
-	/// <param name="player">Player who we are counting melody cards for</param>
-	/// <returns></returns>
-	public static int MelodyCardsPlayedThisTurn(Player player)
-	{
-		return CombatManager.Instance.History.CardPlaysFinished.Count((CardPlayFinishedEntry e) => e.HappenedThisTurn(player.Creature.CombatState) && (e.CardPlay.Card.Tags.Contains(CardTag.Wah) || e.CardPlay.Card.Tags.Contains(CardTag.Cho) || e.CardPlay.Card.Tags.Contains(CardTag.Ki)) && e.CardPlay.Player == player);
 	}
 
 	public static async Task PlayMelodyVfx(Creature creature, CardTag cardTag)

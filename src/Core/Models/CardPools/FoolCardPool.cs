@@ -23,7 +23,7 @@ public sealed class FoolCardPool : CardPoolModel
 
 	protected override CardModel[] GenerateAllCards()
 	{
-		return new CardModel[90]
+		return new CardModel[91]
 		{
 			ModelDb.Card<AllIsWell>(),
 			ModelDb.Card<Anguish>(),
@@ -78,12 +78,13 @@ public sealed class FoolCardPool : CardPoolModel
 			ModelDb.Card<MythicForm>(),
 			ModelDb.Card<Nail>(),
 			ModelDb.Card<Nock>(),
+			ModelDb.Card<Optimism>(),
 			ModelDb.Card<PunchOfJoy>(),
 			ModelDb.Card<QuickShot>(),
 			ModelDb.Card<Quietus>(),
 			ModelDb.Card<Quiver>(),
 			ModelDb.Card<RainShot>(),
-			ModelDb.Card<RapidShot>(),
+			ModelDb.Card<TwinShot>(),
 			ModelDb.Card<Recall>(),
 			ModelDb.Card<RepeatShot>(),
 			ModelDb.Card<RhythmStrike>(),

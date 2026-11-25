@@ -25,9 +25,17 @@ public sealed class ScenarioScript
 	/// </summary>
 	public IReadOnlyList<ScenarioStatement> Statements { get; }
 
-	private ScenarioScript(IReadOnlyList<ScenarioStatement> statements)
+	/// <summary>
+	/// True when the script opened with `menu`: the runner boots to the main menu, and the statements up to a
+	/// `start-run` (or all of them, if there is none) run there. False keeps the original behaviour, a run started
+	/// before the first statement.
+	/// </summary>
+	public bool StartsOnMenu { get; }
+
+	private ScenarioScript(IReadOnlyList<ScenarioStatement> statements, bool startsOnMenu)
 	{
 		Statements = statements;
+		StartsOnMenu = startsOnMenu;
 	}
 
 	/// <summary>
@@ -62,6 +70,8 @@ public sealed class ScenarioScript
 		}
 		List<ScenarioStatement> list = new List<ScenarioStatement>();
 		int num = 0;
+		bool flag = false;
+		bool flag2 = false;
 		foreach (string line in lines)
 		{
 			num++;
@@ -84,6 +94,10 @@ public sealed class ScenarioScript
 				}
 				if (ScenarioDirectives.waitConditions.TryGetValue(array[1], out var value))
 				{
+					if (flag2)
+					{
+						return NeedsRunError(num, "wait " + array[1]);
+					}
 					list.Add(new ScenarioStatement.WaitForCondition(num, value));
 					continue;
 				}
@@ -97,20 +111,68 @@ public sealed class ScenarioScript
 				}
 				list.Add(new ScenarioStatement.WaitForDuration(num, result));
 			}
-			else
+			else if (text2.Equals("endturn", StringComparison.OrdinalIgnoreCase))
 			{
-				if (!text2.Equals("endturn", StringComparison.OrdinalIgnoreCase))
-				{
-					return new ScenarioParseResult.ConfigurationError("Directive '" + text2 + "' is in ScenarioDirectives.all but has no parse branch.");
-				}
 				if (array.Length != 1)
 				{
 					return ArgumentCountError(num, "endturn", "no arguments");
 				}
+				if (flag2)
+				{
+					return NeedsRunError(num, "endturn");
+				}
 				list.Add(new ScenarioStatement.EndTurn(num));
 			}
+			else if (text2.Equals("menu", StringComparison.OrdinalIgnoreCase))
+			{
+				if (array.Length != 1)
+				{
+					return ArgumentCountError(num, "menu", "no arguments");
+				}
+				if (flag || list.Count > 0)
+				{
+					return new ScenarioParseResult.LineError(num, "'menu' must be the first statement. It decides whether the script starts on the main menu or in a run.");
+				}
+				flag = true;
+				flag2 = true;
+			}
+			else if (text2.Equals("start-run", StringComparison.OrdinalIgnoreCase))
+			{
+				if (array.Length != 1)
+				{
+					return ArgumentCountError(num, "start-run", "no arguments");
+				}
+				if (!flag2)
+				{
+					return new ScenarioParseResult.LineError(num, flag ? "'start-run' appears twice. A scenario has one run." : "'start-run' needs 'menu' as the first statement. Without it the run starts before the first line.");
+				}
+				flag2 = false;
+				list.Add(new ScenarioStatement.StartRun(num));
+			}
+			else if (text2.Equals("press", StringComparison.OrdinalIgnoreCase))
+			{
+				if (array.Length != 2)
+				{
+					return ArgumentCountError(num, "press", "exactly one input action name, such as ui_confirm");
+				}
+				list.Add(new ScenarioStatement.Press(num, array[1]));
+			}
+			else
+			{
+				if (!text2.Equals("expect", StringComparison.OrdinalIgnoreCase))
+				{
+					return new ScenarioParseResult.ConfigurationError("Directive '" + text2 + "' is in ScenarioDirectives.all but has no parse branch.");
+				}
+				ScenarioStatement expectation;
+				ScenarioParseResult.LineError lineError = ParseExpect(num, array, out expectation);
+				if (lineError != null)
+				{
+					return lineError;
+				}
+				list.Add(expectation);
+			}
 		}
-		return new ScenarioParseResult.Success(new ScenarioScript(list));
+		return new ScenarioParseResult.Success(new ScenarioScript(list, flag));
 	}
 
 	/// <summary>
@@ -128,6 +190,41 @@ public sealed class ScenarioScript
 			}
 		}
 		return line;
+	}
+
+	private static ScenarioParseResult.LineError? ParseExpect(int lineNumber, string[] tokens, out ScenarioStatement? expectation)
+	{
+		expectation = null;
+		if (tokens.Length < 2)
+		{
+			return new ScenarioParseResult.LineError(lineNumber, "'expect' takes a subject: 'expect modal <TypeName|none>' or 'expect hotkeys-free'.");
+		}
+		string text = tokens[1];
+		if (text.Equals("modal", StringComparison.OrdinalIgnoreCase))
+		{
+			if (tokens.Length != 3)
+			{
+				return ArgumentCountError(lineNumber, "expect modal", "exactly one modal type name, or 'none'");
+			}
+			string typeName = (tokens[2].Equals("none", StringComparison.OrdinalIgnoreCase) ? null : tokens[2]);
+			expectation = new ScenarioStatement.ExpectModal(lineNumber, typeName);
+			return null;
+		}
+		if (text.Equals("hotkeys-free", StringComparison.OrdinalIgnoreCase))
+		{
+			if (tokens.Length != 2)
+			{
+				return ArgumentCountError(lineNumber, "expect hotkeys-free", "no arguments");
+			}
+			expectation = new ScenarioStatement.ExpectHotkeysFree(lineNumber);
+			return null;
+		}
+		return new ScenarioParseResult.LineError(lineNumber, $"'{text}' is not something '{"expect"}' can check. Use {"'expect modal <TypeName|none>' or 'expect hotkeys-free'"}.");
+	}
+
+	private static ScenarioParseResult.LineError NeedsRunError(int lineNumber, string statement)
+	{
+		return new ScenarioParseResult.LineError(lineNumber, $"'{statement}' needs a run, and this line runs on the main menu. Put '{"start-run"}' before it.");
 	}
 
 	private static ScenarioParseResult.LineError ArgumentCountError(int lineNumber, string directive, string expected)

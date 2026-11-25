@@ -14,9 +14,9 @@
 [ext_resource type="Texture2D" uid="uid://b47r2blhe2i3" path="res://images/vfx/fire/cinder_particle.png" id="6_4wku2"]
 [ext_resource type="Texture2D" uid="uid://c65hcljas0pyo" path="res://images/vfx/fire/triangle_noise_tile.png" id="6_j3sgb"]
 [ext_resource type="Texture2D" uid="uid://bid56elmy6fr6" path="res://images/vfx/tileable_noise_4.png" id="7_l5f6v"]
-[ext_resource type="SpineSkeletonDataResource" path="res://animations/monsters/test_subject/test_subject_burn_back_skel_data.tres" id="7_rbojw"]
+[ext_resource type="SpineSkeletonDataResource" uid="uid://dgjojwhlxv3q" path="res://animations/monsters/test_subject/test_subject_burn_back_skel_data.tres" id="7_rbojw"]
 [ext_resource type="Texture2D" uid="uid://cacyidavgkt5i" path="res://images/vfx/monsters/test_subject/test_subject_ground_fire_base.png" id="8_epnne"]
-[ext_resource type="SpineSkeletonDataResource" path="res://animations/monsters/test_subject/test_subject_burn_front_skel_data.tres" id="13_kqbot"]
+[ext_resource type="SpineSkeletonDataResource" uid="uid://y2y2su1j65n1" path="res://animations/monsters/test_subject/test_subject_burn_front_skel_data.tres" id="13_kqbot"]
 [ext_resource type="Texture2D" uid="uid://qinrp8kdcart" path="res://images/vfx/tiny_glow_dot.png" id="15_cbevi"]
 [ext_resource type="Material" uid="uid://c4ycqv0gdxvmr" path="res://themes/canvas_item_material_additive_shared.tres" id="shared_additive_mat"]
 
@@ -2028,7 +2028,6 @@ metadata/_edit_lock_ = true
 unique_name_in_owner = true
 show_behind_parent = true
 position = Vector2(5.977295, -44.400024)
-scale = Vector2(0.15, 0.15)
 metadata/_edit_lock_ = true
 
 [node name="Visuals" type="SpineSprite" parent="CanvasGroup"]
@@ -2038,7 +2037,7 @@ preview_animation = "burn"
 preview_frame = true
 preview_time = 0.66
 unique_name_in_owner = true
-scale = Vector2(0.90000004, 0.90000004)
+scale = Vector2(0.135, 0.135)
 metadata/_edit_lock_ = true
 
 [node name="BackBurnVfxSlot" type="SpineSlotNode" parent="CanvasGroup/Visuals"]
@@ -2056,9 +2055,9 @@ preview_time = 0.0
 slot_name = "particle_attach_slot"
 show_behind_parent = true
 position = Vector2(-4653.3936, 1494.5828)
-rotation = -0.34568205
-scale = Vector2(1.0148114, 0.98962873)
-skew = -0.021725774
+rotation = -0.3456821
+scale = Vector2(1.0148113, 0.98962873)
+skew = -0.021725655
 
 [node name="NeckParticles" type="GPUParticles2D" parent="CanvasGroup/Visuals/NeckParticlesSlot"]
 material = SubResource("CanvasItemMaterial_k146s")

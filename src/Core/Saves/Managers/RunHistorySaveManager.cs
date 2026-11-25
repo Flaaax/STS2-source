@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using System.Text;
 using Godot;
 using MegaCrit.Sts2.Core.Logging;
@@ -69,13 +70,18 @@ public class RunHistorySaveManager
 		_saveStore.WriteFile(path, content);
 	}
 
+	private static bool IsRunHistoryFile(string fileName)
+	{
+		return fileName.EndsWith(".run");
+	}
+
 	public int GetHistoryCount()
 	{
 		if (!_saveStore.DirectoryExists(HistoryPath))
 		{
 			return 0;
 		}
-		return _saveStore.GetFilesInDirectory(HistoryPath).Length;
+		return _saveStore.GetFilesInDirectory(HistoryPath).Count(IsRunHistoryFile);
 	}
 
 	/// <summary>
@@ -114,7 +120,7 @@ public class RunHistorySaveManager
 			{
 				num++;
 			}
-			else if (!text.EndsWith(".backup"))
+			else if (IsRunHistoryFile(text))
 			{
 				list.Add(text);
 			}

@@ -2,7 +2,10 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
+using MegaCrit.Sts2.Core.Audio.Debug;
+using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
+using MegaCrit.Sts2.Core.Commands.Builders;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
@@ -29,13 +32,20 @@ public class Timber : CardModel
 	protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
 	{
 		ArgumentNullException.ThrowIfNull(cardPlay.Target, "cardPlay.Target");
-		if ((await DamageCmd.Attack(base.DynamicVars.Damage.BaseValue).FromCard(this, cardPlay).Targeting(cardPlay.Target)
-			.WithHitFx("vfx/vfx_heavy_blunt", null, "heavy_attack.mp3")
-			.Execute(choiceContext)).Results.SelectMany((List<DamageResult> r) => r).Any((DamageResult r) => r.WasTargetKilled))
+		await CreatureCmd.TriggerAnim(base.Owner.Creature, "Attack", base.Owner.Character.AttackAnimDelay);
+		VfxCmd.PlayOnCreatureCenter(cardPlay.Target, "vfx/vfx_heavy_blunt");
+		NDebugAudioManager.Instance?.Play("heavy_attack.mp3");
+		await using AttackContext context = await AttackCommand.CreateContextAsync(base.CombatState, choiceContext, cardPlay);
+		List<DamageResult> list = (await CreatureCmd.Damage(choiceContext, cardPlay.Target, base.DynamicVars.Damage.BaseValue, ValueProp.Move, this, cardPlay)).ToList();
+		context.AddHit(list);
+		if (list.Any((DamageResult r) => r.WasTargetKilled))
 		{
-			await DamageCmd.Attack(base.DynamicVars["OnKillDamage"].BaseValue).FromCard(this, cardPlay).TargetingAllOpponents(base.CombatState)
-				.WithHitFx("vfx/vfx_giant_horizontal_slash", null, "slash_attack.mp3")
-				.Execute(choiceContext);
+			List<Creature> targets = (from e in base.CombatState.GetOpponentsOf(base.Owner.Creature)
+				where e.IsHittable
+				select e).ToList();
+			VfxCmd.PlayOnSide(base.Owner.Creature.Side.GetOppositeSide(), "vfx/vfx_giant_horizontal_slash", base.CombatState);
+			NDebugAudioManager.Instance?.Play("slash_attack.mp3");
+			context.AddHit(await CreatureCmd.Damage(choiceContext, targets, base.DynamicVars["OnKillDamage"].BaseValue, ValueProp.Move, base.Owner.Creature, this, cardPlay));
 		}
 	}
 

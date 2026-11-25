@@ -160,14 +160,20 @@ public partial class NTopBarBossIcon : NClickableControl
 			}
 			return;
 		}
-		EncounterModel encounterModel2 = secondBossEncounter ?? bossEncounter;
-		DominionModel dominion = encounterModel2.GetDominion();
+		DominionModel dominion = _runState.Dominion;
 		if (dominion != null)
 		{
 			LocString locString = new LocString("ascension", "DREAD.title");
+			EncounterModel encounterModel2 = _runState.Act.SecondBossEncounter ?? _runState.Act.BossEncounter;
 			locString.Add("BossName", encounterModel2.Title);
 			_hoverTips.Add(new HoverTip(locString, dominion.Description));
 			_hoverTips.AddRange(dominion.ExtraHoverTips);
+		}
+		else if (!flag)
+		{
+			_bossHoverTipTitle.Add("BossName", ShouldOnlyShowSecondBossIcon ? secondBossEncounter.Title : bossEncounter.Title);
+			_bossHoverTipDescription.Add("BossName", ShouldOnlyShowSecondBossIcon ? secondBossEncounter.Title : bossEncounter.Title);
+			_hoverTips.Add(new HoverTip(_bossHoverTipTitle, _bossHoverTipDescription));
 		}
 	}
 
@@ -187,7 +193,7 @@ public partial class NTopBarBossIcon : NClickableControl
 
 	protected override void OnFocus()
 	{
-		NHoverTipSet.CreateAndShow(this, _hoverTips, HoverTipAlignment.Center)?.SetGlobalPosition(_bossIcon.GlobalPosition + new Vector2(0f, base.Size.Y + 20f));
+		NHoverTipSet.CreateAndShow(this, _hoverTips)?.SetAlignmentBelow(_bossIcon.GlobalPosition + new Vector2(0f, base.Size.Y + 20f));
 	}
 
 	protected override void OnUnfocus()

@@ -71,7 +71,7 @@ public abstract class CardModel : AbstractModel
 
 	/// <summary>
 	/// Keywords added to this card by something other than its own upgrade (Ethereal from Ghost Seed, Retain from
-	/// Snap), and keywords removed the same way. <see cref="M:MegaCrit.Sts2.Core.Models.CardModel.DowngradeInternal" /> resets to the base
+	/// Snap), and keywords removed the same way. <see cref="M:MegaCrit.Sts2.Core.Models.CardModel.DowngradeInternal(System.Int32)" /> resets to the base
 	/// keywords and replays these. The keyword set alone cannot say which source asked for a keyword, which matters
 	/// when an upgrade and an outside effect both grant the same one.
 	///
@@ -2305,7 +2305,7 @@ public abstract class CardModel : AbstractModel
 	///
 	/// Upgrade this card. This does not run any hooks.
 	/// </summary>
-	public void UpgradeInternal()
+	public void UpgradeInternal(bool silent = false)
 	{
 		AssertMutable();
 		CurrentUpgradeLevel++;
@@ -2319,7 +2319,10 @@ public abstract class CardModel : AbstractModel
 			_isUpgrading = false;
 		}
 		DynamicVars.RecalculateForUpgradeOrEnchant();
-		this.Upgraded?.Invoke();
+		if (!silent)
+		{
+			this.Upgraded?.Invoke();
+		}
 	}
 
 	/// <summary>
@@ -2333,9 +2336,15 @@ public abstract class CardModel : AbstractModel
 		_wasStarCostJustUpgraded = false;
 	}
 
-	public void DowngradeInternal()
+	public void RemoveAllUpgradesInternal()
+	{
+		DowngradeInternal(CurrentUpgradeLevel);
+	}
+
+	public void DowngradeInternal(int downgradeAmount = 1)
 	{
 		AssertMutable();
+		int num = CurrentUpgradeLevel - downgradeAmount;
 		CurrentUpgradeLevel = 0;
 		CardModel cardModel = ModelDb.GetById<CardModel>(base.Id).ToMutable();
 		_dynamicVars = cardModel.DynamicVars.Clone(this);
@@ -2351,6 +2360,15 @@ public abstract class CardModel : AbstractModel
 		hashSet2.UnionWith(_keywordsAddedFromOutside);
 		hashSet2.ExceptWith(_keywordsRemovedFromOutside);
 		_keywords = hashSet2;
+		if (num != CurrentUpgradeLevel)
+		{
+			int num2 = num - CurrentUpgradeLevel;
+			for (int i = 0; i < num2; i++)
+			{
+				UpgradeInternal(silent: true);
+			}
+			FinalizeUpgradeInternal();
+		}
 		AfterDowngraded();
 		Enchantment?.ModifyCard();
 		Affliction?.AfterApplied();

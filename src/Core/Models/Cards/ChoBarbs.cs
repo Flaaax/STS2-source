@@ -21,8 +21,8 @@ public sealed class ChoBarbs : CardModel
 
 	protected override IEnumerable<DynamicVar> CanonicalVars => new global::_003C_003Ez__ReadOnlyArray<DynamicVar>(new DynamicVar[2]
 	{
-		new BlockVar(7m, ValueProp.Move),
-		new PowerVar<ChoBarbsPower>(3m)
+		new BlockVar(8m, ValueProp.Move),
+		new PowerVar<ChoBarbsPower>(2m)
 	});
 
 	protected override IEnumerable<string> ExtraRunAssetPaths => NChoVfx.AssetPaths;

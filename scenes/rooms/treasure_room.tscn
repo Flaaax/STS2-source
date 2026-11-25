@@ -13,6 +13,7 @@
 [ext_resource type="Script" uid="uid://dtfio45agppyj" path="res://addons/mega_text/MegaLabel.cs" id="10_y7qma"]
 [ext_resource type="Texture2D" uid="uid://bukbniuqsck3i" path="res://images/packed/vfx/coin_flip_anim.png" id="13_gfpvi"]
 [ext_resource type="PackedScene" uid="uid://dk7qbpbg2o0ea" path="res://scenes/ui/proceed_button.tscn" id="42_byu4k"]
+[ext_resource type="Shader" uid="uid://lw5xygnodmcb" path="res://shaders/vfx/particles_floor_collision.gdshader" id="floor_collision_shader"]
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_7q8g3"]
 particles_animation = true
@@ -76,37 +77,84 @@ colors = PackedColorArray(0.342581, 0.342581, 0.342581, 1, 1, 1, 1, 1)
 gradient = SubResource("Gradient_gfpvi")
 width = 64
 
-[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_y6pmb"]
-lifetime_randomness = 0.2
-particle_flag_disable_z = true
-emission_shape_scale = Vector3(2, 1, 1)
-emission_shape = 1
-emission_sphere_radius = 150.0
-angle_min = -180.0
-angle_max = 180.0
-direction = Vector3(0, -1, 0)
-spread = 40.0
-initial_velocity_min = 150.0
-initial_velocity_max = 600.0
-angular_velocity_min = -720.0
-angular_velocity_max = 720.0
-gravity = Vector3(0, 800, 0)
-attractor_interaction_enabled = false
-scale_min = 0.8
-scale_max = 1.2
-color_ramp = SubResource("GradientTexture1D_0okix")
-alpha_curve = SubResource("CurveTexture_qvk5y")
-hue_variation_min = -0.01
-hue_variation_max = 0.00999998
-anim_speed_max = 0.56
-anim_offset_max = 1.0
-collision_mode = 1
-collision_friction = 0.5
-collision_bounce = 0.75
-collision_use_scale = true
-
-[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_fc3o3"]
-polygon = PackedVector2Array(982, 3, 925, 262, -988, 257, -1071, 1)
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_y6pmb"]
+shader = ExtResource("floor_collision_shader")
+shader_parameter/use_color_ramp = true
+shader_parameter/emission_shape = 1
+shader_parameter/has_emission_color = false
+shader_parameter/attractor_enabled = false
+shader_parameter/turbulence_enabled = false
+shader_parameter/use_limiter_curve = false
+shader_parameter/use_alpha_curve = true
+shader_parameter/use_emission_curve = false
+shader_parameter/has_initial_ramp = false
+shader_parameter/orbit_uses_curve_xyz = false
+shader_parameter/use_tex_param = [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false]
+shader_parameter/particle_flags = [false, false, true, false]
+shader_parameter/direction = Vector3(0, -1, 0)
+shader_parameter/spread = 40.0
+shader_parameter/flatness = 0.0
+shader_parameter/inherit_emitter_velocity_ratio = 0.0
+shader_parameter/initial_linear_velocity_min = 150.0
+shader_parameter/initial_linear_velocity_max = 600.0
+shader_parameter/directional_velocity_min = 1.0
+shader_parameter/directional_velocity_max = 1.0
+shader_parameter/angular_velocity_min = -720.0
+shader_parameter/angular_velocity_max = 720.0
+shader_parameter/orbit_velocity_min = 0.0
+shader_parameter/orbit_velocity_max = 0.0
+shader_parameter/radial_velocity_min = 0.0
+shader_parameter/radial_velocity_max = 0.0
+shader_parameter/linear_accel_min = 0.0
+shader_parameter/linear_accel_max = 0.0
+shader_parameter/radial_accel_min = 0.0
+shader_parameter/radial_accel_max = 0.0
+shader_parameter/tangent_accel_min = 0.0
+shader_parameter/tangent_accel_max = 0.0
+shader_parameter/damping_min = 0.0
+shader_parameter/damping_max = 0.0
+shader_parameter/initial_angle_min = -180.0
+shader_parameter/initial_angle_max = 180.0
+shader_parameter/scale_min = 0.8
+shader_parameter/scale_max = 1.2
+shader_parameter/hue_variation_min = -0.01
+shader_parameter/hue_variation_max = 0.00999998
+shader_parameter/anim_speed_min = 0.0
+shader_parameter/anim_speed_max = 0.56
+shader_parameter/anim_offset_min = 0.0
+shader_parameter/anim_offset_max = 1.0
+shader_parameter/lifetime_randomness = 0.2
+shader_parameter/emission_shape_offset = Vector3(0, 0, 0)
+shader_parameter/emission_shape_scale = Vector3(2, 1, 1)
+shader_parameter/velocity_pivot = Vector3(0, 0, 0)
+shader_parameter/scale_over_velocity_min = 0.0
+shader_parameter/scale_over_velocity_max = 5.0
+shader_parameter/emission_sphere_radius = 150.0
+shader_parameter/emission_box_extents = Vector3(1, 1, 1)
+shader_parameter/emission_texture_point_count = 0
+shader_parameter/emission_ring_axis = Vector3(0, 0, 1)
+shader_parameter/emission_ring_height = 1.0
+shader_parameter/emission_ring_radius = 1.0
+shader_parameter/emission_ring_inner_radius = 0.0
+shader_parameter/emission_ring_cone_angle = 90.0
+shader_parameter/color_value = Color(1, 1, 1, 1)
+shader_parameter/gravity = Vector3(0, 800, 0)
+shader_parameter/color_ramp = SubResource("GradientTexture1D_0okix")
+shader_parameter/alpha_curve = SubResource("CurveTexture_qvk5y")
+shader_parameter/collision_friction = 0.5
+shader_parameter/collision_bounce = 0.75
+shader_parameter/turbulence_noise_strength = 1.0
+shader_parameter/turbulence_noise_scale = -0.10398507
+shader_parameter/turbulence_influence_min = 0.1
+shader_parameter/turbulence_influence_max = 0.1
+shader_parameter/turbulence_initial_displacement_min = 0.0
+shader_parameter/turbulence_initial_displacement_max = 0.0
+shader_parameter/turbulence_noise_speed_random = 0.2
+shader_parameter/turbulence_noise_speed = Vector3(0, 0, 0)
+shader_parameter/floor_rect = Vector4(-1011, 331, 1042, 592)
+shader_parameter/floor_particle_size = 1.01
+shader_parameter/floor_texture_size = Vector2(256, 192)
+shader_parameter/floor_use_scale = true
 
 [node name="TreasureRoom" type="Control"]
 layout_mode = 3
@@ -530,6 +578,232 @@ offset_bottom = 178.0
 grow_horizontal = 2
 grow_vertical = 2
 
+[node name="Layout7" type="Control" parent="RelicCollection/Container"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="1" parent="RelicCollection/Container/Layout7" instance=ExtResource("6_7qrnk")]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -171.0
+offset_top = -177.0
+offset_right = -35.0
+offset_bottom = -41.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="2" parent="RelicCollection/Container/Layout7" instance=ExtResource("6_7qrnk")]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 53.0
+offset_top = 43.0
+offset_right = 189.0
+offset_bottom = 179.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="3" parent="RelicCollection/Container/Layout7" instance=ExtResource("6_7qrnk")]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -388.86157
+offset_top = -174.0
+offset_right = -252.86157
+offset_bottom = -38.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="4" parent="RelicCollection/Container/Layout7" instance=ExtResource("6_7qrnk")]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 262.0
+offset_top = -67.0
+offset_right = 398.0
+offset_bottom = 69.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="5" parent="RelicCollection/Container/Layout7" instance=ExtResource("6_7qrnk")]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 53.0
+offset_top = -178.0
+offset_right = 189.0
+offset_bottom = -42.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="6" parent="RelicCollection/Container/Layout7" instance=ExtResource("6_7qrnk")]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -172.0
+offset_top = 42.0
+offset_right = -36.0
+offset_bottom = 178.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="7" parent="RelicCollection/Container/Layout7" instance=ExtResource("6_7qrnk")]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -391.86157
+offset_top = 42.0
+offset_right = -255.86157
+offset_bottom = 178.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Layout8" type="Control" parent="RelicCollection/Container"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="1" parent="RelicCollection/Container/Layout8" instance=ExtResource("6_7qrnk")]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -171.0
+offset_top = -177.0
+offset_right = -35.0
+offset_bottom = -41.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="2" parent="RelicCollection/Container/Layout8" instance=ExtResource("6_7qrnk")]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 53.0
+offset_top = 43.0
+offset_right = 189.0
+offset_bottom = 179.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="3" parent="RelicCollection/Container/Layout8" instance=ExtResource("6_7qrnk")]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -388.86157
+offset_top = -174.0
+offset_right = -252.86157
+offset_bottom = -38.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="4" parent="RelicCollection/Container/Layout8" instance=ExtResource("6_7qrnk")]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 262.0
+offset_top = -179.0
+offset_right = 398.0
+offset_bottom = -43.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="5" parent="RelicCollection/Container/Layout8" instance=ExtResource("6_7qrnk")]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 53.0
+offset_top = -178.0
+offset_right = 189.0
+offset_bottom = -42.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="6" parent="RelicCollection/Container/Layout8" instance=ExtResource("6_7qrnk")]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -172.0
+offset_top = 42.0
+offset_right = -36.0
+offset_bottom = 178.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="7" parent="RelicCollection/Container/Layout8" instance=ExtResource("6_7qrnk")]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -391.86157
+offset_top = 42.0
+offset_right = -255.86157
+offset_bottom = 178.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="8" parent="RelicCollection/Container/Layout8" instance=ExtResource("6_7qrnk")]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 260.0
+offset_top = 42.0
+offset_right = 396.0
+offset_bottom = 178.0
+grow_horizontal = 2
+grow_vertical = 2
+
 [node name="Banner" parent="." instance=ExtResource("5_2hmag")]
 unique_name_in_owner = true
 layout_mode = 1
@@ -631,8 +905,4 @@ one_shot = true
 speed_scale = 1.8
 explosiveness = 0.5
 fixed_fps = 60
-process_material = SubResource("ParticleProcessMaterial_y6pmb")
-
-[node name="GoldExplosionCollider" type="LightOccluder2D" parent="."]
-position = Vector2(997, 842)
-occluder = SubResource("OccluderPolygon2D_fc3o3")
+process_material = SubResource("ShaderMaterial_y6pmb")

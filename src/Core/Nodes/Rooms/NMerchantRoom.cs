@@ -147,7 +147,6 @@ public abstract partial class NMerchantRoom : Control, IScreenContext, IRoomWith
 		if (!SaveManager.Instance.SeenFtue("merchant_ftue"))
 		{
 			NModalContainer.Instance.Add(NMerchantFtue.Create(this));
-			SaveManager.Instance.MarkFtueAsComplete("merchant_ftue");
 			return true;
 		}
 		return false;

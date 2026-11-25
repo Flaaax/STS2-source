@@ -55,6 +55,8 @@ public partial class NCombatRulesFtue : NFtue
 
 	private static readonly Vector2 _imageAnimOffset = new Vector2(200f, 0f);
 
+	protected override string? SeenOnShowId => null;
+
 	public override void _Ready()
 	{
 		_image = GetNode<TextureRect>("Image");

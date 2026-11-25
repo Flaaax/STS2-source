@@ -1,81 +1,77 @@
 restsite_defect.png
-size:1476,343
+size:441,1035
 filter:Linear,Linear
-scale:0.5
+scale:0.48
 bottom foot
-bounds:1390,64,81,83
-offsets:1,1,85,84
+bounds:97,11,78,80
+offsets:1,1,82,81
+rotate:90
 bottom leg
-bounds:1177,85,123,114
-offsets:1,1,124,115
+bounds:329,914,119,110
 rotate:90
 cape
-bounds:718,35,234,131
-cape back
-bounds:1032,210,195,131
-cast shadow
-bounds:362,34,307,354
+bounds:299,464,224,126
 rotate:90
+cape back
+bounds:304,160,187,125
+rotate:90
+cast shadow
+bounds:2,348,295,340
 eye shine
-bounds:1461,290,13,51
-offsets:1,1,15,53
+bounds:423,412,13,50
+offsets:1,0,14,50
 glow1
-bounds:402,2,30,30
-offsets:2,2,34,34
+bounds:235,8,28,29
+offsets:2,2,32,33
+rotate:90
 glow2
-bounds:1229,210,27,34
-offsets:2,2,31,38
+bounds:266,10,26,32
+offsets:2,2,30,36
 rotate:90
 glow3
-bounds:1265,210,27,25
-offsets:2,2,31,29
-rotate:90
+bounds:300,12,25,24
+offsets:2,2,29,28
 glow4
-bounds:362,4,28,38
-offsets:2,2,32,42
+bounds:179,2,26,36
+offsets:2,2,30,40
 rotate:90
 head
-bounds:1293,140,97,95
-offsets:0,0,98,95
-rotate:90
+bounds:2,87,93,91
+offsets:0,0,94,91
 highlight
-bounds:2,2,339,358
-rotate:90
+bounds:2,690,325,343
 hips
-bounds:1173,22,89,61
+bounds:243,93,85,59
+rotate:90
 l arm 1
-bounds:1390,149,62,96
+bounds:364,2,60,92
 l arm 2
-bounds:1387,247,94,72
-offsets:1,1,96,74
-rotate:90
+bounds:2,14,91,71
+offsets:0,0,92,71
 l hand
-bounds:1389,5,57,61
-rotate:90
+bounds:179,30,54,59
+offsets:0,0,55,59
 neck
-bounds:954,16,150,91
-rotate:90
+bounds:97,91,144,87
 orb
-bounds:1047,90,128,118
-offsets:1,1,130,121
+bounds:299,349,122,113
+offsets:1,1,124,116
 r arm 1
-bounds:1264,6,72,64
-offsets:0,1,73,66
+bounds:304,96,69,62
+offsets:0,1,70,63
 r arm 2
-bounds:1293,72,66,90
-offsets:0,1,67,92
+bounds:329,697,63,87
+offsets:0,0,64,88
 rotate:90
 r hand
-bounds:1338,5,65,49
-offsets:1,0,67,50
-rotate:90
+bounds:375,111,62,47
+offsets:1,0,64,48
 shadow
-bounds:718,168,312,173
-offsets:0,1,312,174
+bounds:2,180,300,166
+offsets:0,1,300,167
 top foot
-bounds:1047,34,124,54
-offsets:0,1,125,55
+bounds:243,38,119,53
+offsets:0,0,120,53
 top leg
-bounds:1229,239,102,156
-offsets:2,0,104,156
-rotate:90
+bounds:329,762,97,150
+offsets:2,0,99,150

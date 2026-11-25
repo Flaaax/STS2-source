@@ -8,9 +8,11 @@ public struct NetPickRelicAction : INetAction, IPacketSerializable
 {
 	public int? relicIndex;
 
+	public int roundIndex;
+
 	public GameAction ToGameAction(Player player)
 	{
-		return new PickRelicAction(player, relicIndex);
+		return new PickRelicAction(player, relicIndex, roundIndex);
 	}
 
 	public void Serialize(PacketWriter writer)
@@ -20,6 +22,7 @@ public struct NetPickRelicAction : INetAction, IPacketSerializable
 		{
 			writer.WriteInt(relicIndex.Value, 8);
 		}
+		writer.WriteInt(roundIndex, 8);
 	}
 
 	public void Deserialize(PacketReader reader)
@@ -28,10 +31,11 @@ public struct NetPickRelicAction : INetAction, IPacketSerializable
 		{
 			relicIndex = reader.ReadInt(8);
 		}
+		roundIndex = reader.ReadInt(8);
 	}
 
 	public override string ToString()
 	{
-		return $"{"NetPickRelicAction"} index: {relicIndex}";
+		return $"{"NetPickRelicAction"} index: {relicIndex} rounds: {roundIndex}";
 	}
 }

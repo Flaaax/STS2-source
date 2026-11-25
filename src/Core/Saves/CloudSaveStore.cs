@@ -77,6 +77,10 @@ public class CloudSaveStore : ICloudSaveStore, ISaveStore
 	public void WriteFile(string path, string content)
 	{
 		LocalStore.WriteFile(path, content);
+		if (!ShouldSyncFileToCloud(path))
+		{
+			return;
+		}
 		try
 		{
 			CloudStore.WriteFile(path, content);
@@ -95,6 +99,10 @@ public class CloudSaveStore : ICloudSaveStore, ISaveStore
 	public void WriteFile(string path, byte[] bytes)
 	{
 		LocalStore.WriteFile(path, bytes);
+		if (!ShouldSyncFileToCloud(path))
+		{
+			return;
+		}
 		try
 		{
 			CloudStore.WriteFile(path, bytes);
@@ -113,6 +121,10 @@ public class CloudSaveStore : ICloudSaveStore, ISaveStore
 	public async Task WriteFileAsync(string path, string content)
 	{
 		await LocalStore.WriteFileAsync(path, content);
+		if (!ShouldSyncFileToCloud(path))
+		{
+			return;
+		}
 		try
 		{
 			await CloudStore.WriteFileAsync(path, content);
@@ -131,6 +143,10 @@ public class CloudSaveStore : ICloudSaveStore, ISaveStore
 	public async Task WriteFileAsync(string path, byte[] bytes)
 	{
 		await LocalStore.WriteFileAsync(path, bytes);
+		if (!ShouldSyncFileToCloud(path))
+		{
+			return;
+		}
 		try
 		{
 			await CloudStore.WriteFileAsync(path, bytes);
@@ -389,12 +405,36 @@ public class CloudSaveStore : ICloudSaveStore, ISaveStore
 	}
 
 	/// <summary>
-	/// Synchronizes an entire directory from cloud to local storage.
-	/// The rules for <see cref="M:MegaCrit.Sts2.Core.Saves.CloudSaveStore.SyncCloudToLocal(System.String)" /> are followed for every file found in the given directory, first for
-	/// those found on the cloud, then for those found on the local side (if any files existed locally but not in the
-	/// cloud).
+	/// Counts the files in a directory that exist locally but not in the cloud, the ones
+	/// <see cref="M:MegaCrit.Sts2.Core.Saves.CloudSaveStore.SyncCloudToLocalDirectory(System.String,System.Boolean)" /> deletes unless told to keep them. Returns null if the count fails.
 	/// </summary>
-	public IEnumerable<Task> SyncCloudToLocalDirectory(string directoryPath)
+	public int? CountLocalOnlyFiles(string directoryPath)
+	{
+		try
+		{
+			if (!LocalStore.DirectoryExists(directoryPath))
+			{
+				return 0;
+			}
+			return LocalStore.GetFilesInDirectory(directoryPath).Where(ShouldSyncFileToCloud).Count((string fileName) => !CloudStore.FileExists(directoryPath + "/" + fileName));
+		}
+		catch (Exception ex)
+		{
+			Log.Warn("Could not count local-only files in " + directoryPath + ": " + ex.Message);
+			return null;
+		}
+	}
+
+	/// <summary>
+	/// Synchronizes an entire directory from cloud to local storage.
+	/// The rules for <see cref="M:MegaCrit.Sts2.Core.Saves.CloudSaveStore.SyncCloudToLocal(System.String)" /> are followed for every file found in the cloud directory. Files that
+	/// exist only locally go through the same rules, which deletes them, unless <paramref name="keepLocalOnlyFiles" /> is
+	/// set.
+	/// </summary>
+	/// <param name="directoryPath">The relative path to the directory.</param>
+	/// <param name="keepLocalOnlyFiles">If true, files that exist locally but not in the cloud are left alone instead of
+	/// deleted.</param>
+	public IEnumerable<Task> SyncCloudToLocalDirectory(string directoryPath, bool keepLocalOnlyFiles)
 	{
 		Log.Debug("Syncing all files in " + directoryPath + " from cloud to local");
 		HashSet<string> filePathsRead = new HashSet<string>();
@@ -416,7 +456,7 @@ public class CloudSaveStore : ICloudSaveStore, ISaveStore
 		{
 			if (!ShouldSyncFileToCloud(text))
 			{
-				DeleteStaleBackupFromCloud(directoryPath, text);
+				DeleteStaleLocalOnlyFileFromCloud(directoryPath, text);
 				continue;
 			}
 			string text2 = directoryPath + "/" + text;
@@ -424,7 +464,7 @@ public class CloudSaveStore : ICloudSaveStore, ISaveStore
 			Log.Debug("Checking file " + text2 + " in cloud saves");
 			yield return SyncCloudToLocal(text2);
 		}
-		if (!LocalStore.DirectoryExists(directoryPath))
+		if (keepLocalOnlyFiles || !LocalStore.DirectoryExists(directoryPath))
 		{
 			yield break;
 		}
@@ -535,7 +575,7 @@ public class CloudSaveStore : ICloudSaveStore, ISaveStore
 		{
 			if (!ShouldSyncFileToCloud(text))
 			{
-				DeleteStaleBackupFromCloud(directoryPath, text);
+				DeleteStaleLocalOnlyFileFromCloud(directoryPath, text);
 				continue;
 			}
 			filePathsRead.Add(text);
@@ -628,31 +668,35 @@ public class CloudSaveStore : ICloudSaveStore, ISaveStore
 	}
 
 	/// <summary>
-	/// Returns true if the file should be included in cloud sync operations. Filters out .backup files,
-	/// which are local crash-recovery artifacts created by CopyBackup. These should never be uploaded to
-	/// or synced from cloud storage.
+	/// Returns true if the file should be written to and synced with cloud storage. Filters out .backup files,
+	/// which are local crash-recovery artifacts created by CopyBackup, and .pre-repair files, the original of a save
+	/// that only loaded after JSON repair. Both are kept on this device only.
 	/// </summary>
 	private static bool ShouldSyncFileToCloud(string fileName)
 	{
-		return !fileName.EndsWith(".backup");
+		if (!fileName.EndsWith(".backup"))
+		{
+			return !fileName.EndsWith(".pre-repair");
+		}
+		return false;
 	}
 
 	/// <summary>
-	/// Removes a .backup file that should never have been uploaded to cloud storage. These are local-only
-	/// artifacts that were uploaded before OverwriteCloudWithLocalDirectory filtered them. Cleaning them
-	/// up frees cloud quota.
+	/// Removes a local-only file that should never have been uploaded to cloud storage: .backup files uploaded
+	/// before OverwriteCloudWithLocalDirectory filtered them, and .pre-repair files written through WriteFile before
+	/// it kept them local. Cleaning them up frees cloud quota.
 	/// </summary>
-	private void DeleteStaleBackupFromCloud(string directoryPath, string cloudPath)
+	private void DeleteStaleLocalOnlyFileFromCloud(string directoryPath, string cloudPath)
 	{
 		string text = directoryPath + "/" + cloudPath;
-		Log.Info("Removing stale .backup file from cloud: " + text);
+		Log.Info("Removing stale local-only file from cloud: " + text);
 		try
 		{
 			CloudStore.DeleteFile(text);
 		}
 		catch (Exception ex)
 		{
-			Log.Warn("Failed to remove .backup from cloud " + text + ": " + ex.Message);
+			Log.Warn("Failed to remove local-only file from cloud " + text + ": " + ex.Message);
 		}
 	}
 

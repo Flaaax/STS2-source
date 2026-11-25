@@ -101,6 +101,96 @@ public abstract record ScenarioStatement
 	}
 
 	/// <summary>
+	/// `start-run`: leave the main menu phase and start the run.
+	/// </summary>
+	public sealed record StartRun : ScenarioStatement
+	{
+		/// <summary>
+		/// `start-run`: leave the main menu phase and start the run.
+		/// </summary>
+		public StartRun(int LineNumber)
+			: base(LineNumber)
+		{
+		}
+
+		[CompilerGenerated]
+		public void Deconstruct(out int LineNumber)
+		{
+			LineNumber = base.LineNumber;
+		}
+	}
+
+	/// <summary>
+	/// `press &lt;action&gt;`: press and release an input action through the engine's input path.
+	/// </summary>
+	public sealed record Press : ScenarioStatement
+	{
+		public string Action { get; init; }
+
+		/// <summary>
+		/// `press &lt;action&gt;`: press and release an input action through the engine's input path.
+		/// </summary>
+		public Press(int LineNumber, string Action)
+		{
+			this.Action = Action;
+			base._002Ector(LineNumber);
+		}
+
+		[CompilerGenerated]
+		public void Deconstruct(out int LineNumber, out string Action)
+		{
+			LineNumber = base.LineNumber;
+			Action = this.Action;
+		}
+	}
+
+	/// <summary>
+	/// `expect modal &lt;TypeName|none&gt;`: fail unless <c>NModalContainer.OpenModal</c> is of that type, or unset
+	/// when <paramref name="TypeName" /> is null.
+	/// </summary>
+	public sealed record ExpectModal : ScenarioStatement
+	{
+		public string? TypeName { get; init; }
+
+		/// <summary>
+		/// `expect modal &lt;TypeName|none&gt;`: fail unless <c>NModalContainer.OpenModal</c> is of that type, or unset
+		/// when <paramref name="TypeName" /> is null.
+		/// </summary>
+		public ExpectModal(int LineNumber, string? TypeName)
+		{
+			this.TypeName = TypeName;
+			base._002Ector(LineNumber);
+		}
+
+		[CompilerGenerated]
+		public void Deconstruct(out int LineNumber, out string? TypeName)
+		{
+			LineNumber = base.LineNumber;
+			TypeName = this.TypeName;
+		}
+	}
+
+	/// <summary>
+	/// `expect hotkeys-free`: fail if any screen is registered as blocking with <c>NHotkeyManager</c>.
+	/// </summary>
+	public sealed record ExpectHotkeysFree : ScenarioStatement
+	{
+		/// <summary>
+		/// `expect hotkeys-free`: fail if any screen is registered as blocking with <c>NHotkeyManager</c>.
+		/// </summary>
+		public ExpectHotkeysFree(int LineNumber)
+			: base(LineNumber)
+		{
+		}
+
+		[CompilerGenerated]
+		public void Deconstruct(out int LineNumber)
+		{
+			LineNumber = base.LineNumber;
+		}
+	}
+
+	/// <summary>
 	/// 1-based line in the source file, used for every failure message.
 	/// </summary>
 	public int LineNumber { get; }

@@ -55,7 +55,7 @@ public class AssetCache
 		}
 		Resource resource = ResourceLoader.Load<Resource>(path, null, ResourceLoader.CacheMode.Reuse);
 		CancelPendingDispose(resource);
-		if (resource is AtlasTexture)
+		if (IsOwnedByAtlasManager(resource))
 		{
 			return resource;
 		}
@@ -84,11 +84,22 @@ public class AssetCache
 	{
 		foreach (string item in assetsToUnloadSet)
 		{
-			if (!_missedCacheAssets.Contains(item))
+			if (!_missedCacheAssets.Contains(item) && (!_cache.TryGetValue(item, out Resource value) || !IsOwnedByAtlasManager(value)))
 			{
 				DisposeAtEndOfFrame(RemoveAndGetResource(item));
 			}
 		}
+	}
+
+	/// <summary>
+	/// AtlasManager hands out one shared AtlasTexture per sprite over an atlas page that stays resident for the
+	/// process lifetime, and in the base game it is the only source of AtlasTextures. Disposing one strands every
+	/// holder that already stored it, which throws ObjectDisposedException when next used, so the cache never
+	/// disposes them.
+	/// </summary>
+	private static bool IsOwnedByAtlasManager(Resource resource)
+	{
+		return resource is AtlasTexture;
 	}
 
 	/// <summary>

@@ -47,7 +47,7 @@ public partial class NEarlyAccessDisclaimer : Control, IScreenContext
 		await _tween.AwaitFinished(this);
 		this.QueueFreeSafely();
 		NHotkeyManager.Instance?.RemoveBlockingScreen(this);
-		NModalContainer.Instance.Clear();
+		NModalContainer.Instance.ClearIfOpen(this);
 	}
 
 	private void UpdateEaDisclaimerDescription()

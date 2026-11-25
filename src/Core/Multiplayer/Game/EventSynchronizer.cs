@@ -286,9 +286,22 @@ public class EventSynchronizer : IDisposable
 			throw new InvalidOperationException($"Player {player.NetId} attempted to choose option index {optionIndex} in event {eventForPlayer.Id}, but there were only {eventForPlayer.CurrentOptions.Count} options available!");
 		}
 		_logger.Debug($"Option index {optionIndex} chosen for player {player.NetId} in event {eventForPlayer.Id}. Choice key: {eventForPlayer.CurrentOptions[optionIndex].TextKey}");
-		EventOption eventOption = eventForPlayer.CurrentOptions[optionIndex];
-		_pendingOptionTasks.Add(TaskHelper.RunSafely(eventOption.Chosen()));
-		SaveEventOptionToHistory(player, eventOption);
+		EventOption option = eventForPlayer.CurrentOptions[optionIndex];
+		_pendingOptionTasks.Add(TaskHelper.RunSafely(ChooseOrFinish(eventForPlayer, option)));
+		SaveEventOptionToHistory(player, option);
+	}
+
+	private static async Task ChooseOrFinish(EventModel eventModel, EventOption option)
+	{
+		try
+		{
+			await option.Chosen();
+		}
+		catch (Exception ex) when (!(ex is OperationCanceledException))
+		{
+			eventModel.FinishAfterFault();
+			throw;
+		}
 	}
 
 	private void SaveEventOptionToHistory(Player player, EventOption option)

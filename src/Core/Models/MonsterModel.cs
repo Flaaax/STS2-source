@@ -438,27 +438,36 @@ public abstract class MonsterModel : AbstractModel
 
 	public async Task PerformMove()
 	{
-		if (CombatState != null)
+		if (CombatState == null)
 		{
-			ICombatState combatState = CombatState;
-			await Cmd.CustomScaledWait(0.1f, 0.2f);
-			IsPerformingMove = true;
-			MoveState move = NextMove;
-			IReadOnlyList<Creature> targets = combatState.PlayerCreatures;
-			if (TestMode.IsOff)
-			{
-				Log.Info("Monster " + base.Id.Entry + " performing move " + move.Id);
-			}
-			await move.PerformMove(targets);
-			MoveStateMachine?.OnMovePerformed(move);
-			CombatManager.Instance.History.MonsterPerformedMove(combatState, this, move, targets);
-			IsPerformingMove = false;
-			if (Creature.IsDead && Hook.ShouldCreatureBeRemovedFromCombatAfterDeath(combatState, Creature))
+			return;
+		}
+		ICombatState combatState = CombatState;
+		await Cmd.CustomScaledWait(0.1f, 0.2f);
+		IsPerformingMove = true;
+		MoveState move = NextMove;
+		IReadOnlyList<Creature> targets = combatState.PlayerCreatures;
+		if (TestMode.IsOff)
+		{
+			Log.Info("Monster " + base.Id.Entry + " performing move " + move.Id);
+		}
+		await move.PerformMove(targets);
+		MoveStateMachine?.OnMovePerformed(move);
+		CombatManager.Instance.History.MonsterPerformedMove(combatState, this, move, targets);
+		IsPerformingMove = false;
+		if (Creature.IsDead)
+		{
+			if (Hook.ShouldCreatureBeRemovedFromCombatAfterDeath(combatState, Creature))
 			{
 				combatState.RemoveCreature(Creature);
 			}
-			await Cmd.CustomScaledWait(0.1f, 0.4f);
+			IEnumerable<PowerModel> enumerable = Creature.RemoveAllPowersAfterDeath();
+			foreach (PowerModel item in enumerable)
+			{
+				await item.AfterRemoved(Creature);
+			}
 		}
+		await Cmd.CustomScaledWait(0.1f, 0.4f);
 	}
 
 	public virtual void SetupSkins(MegaSprite spine, MegaSkeleton skeleton)
@@ -482,6 +491,15 @@ public abstract class MonsterModel : AbstractModel
 		creatureAnimator.AddAnyState("Dead", state);
 		creatureAnimator.AddAnyState("Hit", animState4);
 		return creatureAnimator;
+	}
+
+	/// <summary>
+	/// Called before a monster's move animation is played in the compendium.
+	/// Used to trigger things that normally get triggered in gameplay.
+	/// ie turning of the soul nexuses extra vfx when it dies
+	/// </summary>
+	public virtual void BeforeAnimPlayedInCompendium(string id)
+	{
 	}
 
 	public void OnSideSwitch()

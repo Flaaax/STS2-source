@@ -11,7 +11,7 @@ namespace MegaCrit.Sts2.Core.Models.Cards;
 
 public sealed class Lullaby : CardModel
 {
-	protected override IEnumerable<DynamicVar> CanonicalVars => new global::_003C_003Ez__ReadOnlySingleElementList<DynamicVar>(new PowerVar<LullabyPower>(20m));
+	protected override IEnumerable<DynamicVar> CanonicalVars => new global::_003C_003Ez__ReadOnlySingleElementList<DynamicVar>(new PowerVar<LullabyPower>(12m));
 
 	protected override IEnumerable<IHoverTip> ExtraHoverTips => new global::_003C_003Ez__ReadOnlyArray<IHoverTip>(new IHoverTip[4]
 	{
@@ -22,7 +22,7 @@ public sealed class Lullaby : CardModel
 	});
 
 	public Lullaby()
-		: base(0, CardType.Power, CardRarity.Rare, TargetType.Self)
+		: base(1, CardType.Power, CardRarity.Rare, TargetType.Self)
 	{
 	}
 
@@ -34,6 +34,6 @@ public sealed class Lullaby : CardModel
 
 	protected override void OnUpgrade()
 	{
-		AddKeyword(CardKeyword.Innate);
+		base.DynamicVars["LullabyPower"].UpgradeValueBy(4m);
 	}
 }

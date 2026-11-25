@@ -23,8 +23,8 @@ public sealed class WahChoKi : CardModel
 
 	protected override IEnumerable<DynamicVar> CanonicalVars => new global::_003C_003Ez__ReadOnlyArray<DynamicVar>(new DynamicVar[3]
 	{
-		new DamageVar(9m, ValueProp.Move),
-		new BlockVar(9m, ValueProp.Move),
+		new DamageVar(8m, ValueProp.Move),
+		new BlockVar(8m, ValueProp.Move),
 		new CardsVar(1)
 	});
 
@@ -41,7 +41,7 @@ public sealed class WahChoKi : CardModel
 	}
 
 	public WahChoKi()
-		: base(1, CardType.Attack, CardRarity.Rare, TargetType.AnyEnemy)
+		: base(2, CardType.Attack, CardRarity.Rare, TargetType.AnyEnemy)
 	{
 	}
 
@@ -51,17 +51,17 @@ public sealed class WahChoKi : CardModel
 		await MelodyCmd.PlayMelodyVfx(base.Owner.Creature, CardTag.Wah);
 		await MelodyCmd.PlayMelodyVfx(base.Owner.Creature, CardTag.Cho);
 		await MelodyCmd.PlayMelodyVfx(base.Owner.Creature, CardTag.Ki);
-		await CreatureCmd.GainBlock(base.Owner.Creature, base.DynamicVars.Block, cardPlay);
 		await DamageCmd.Attack(base.DynamicVars.Damage.BaseValue).FromCard(this, cardPlay).Targeting(cardPlay.Target)
 			.WithHitFx("vfx/vfx_attack_blunt")
 			.Execute(choiceContext);
+		await CreatureCmd.GainBlock(base.Owner.Creature, base.DynamicVars.Block, cardPlay);
 		await CardPileCmd.Draw(choiceContext, base.DynamicVars.Cards.BaseValue, base.Owner);
 	}
 
 	protected override void OnUpgrade()
 	{
-		base.DynamicVars.Damage.UpgradeValueBy(3m);
-		base.DynamicVars.Block.UpgradeValueBy(3m);
+		base.DynamicVars.Damage.UpgradeValueBy(2m);
+		base.DynamicVars.Block.UpgradeValueBy(2m);
 		base.DynamicVars.Cards.UpgradeValueBy(1m);
 	}
 }

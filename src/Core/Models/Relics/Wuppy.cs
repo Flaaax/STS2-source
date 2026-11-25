@@ -134,8 +134,8 @@ public class Wuppy : RelicModel
 		MonsterModel monster = ModelDb.Monster<MegaCrit.Sts2.Core.Models.Monsters.Wuppy>().ToMutable();
 		CombatWuppy = base.Owner.Creature.CombatState.CreateCreature(monster, base.Owner.Creature.Side, null);
 		await PowerCmd.Apply<WuppysLoyaltyPower>(new ThrowingPlayerChoiceContext(), CombatWuppy, 1m, null, null);
-		await CreatureCmd.SetMaxHp(CombatWuppy, MaxHp);
-		await CreatureCmd.SetCurrentHp(CombatWuppy, CurrentHp);
+		CombatWuppy.SetMaxHpInternal(MaxHp);
+		CombatWuppy.SetCurrentHpInternal(CurrentHp);
 		await PlayerCmd.AddPet(CombatWuppy, base.Owner);
 	}
 

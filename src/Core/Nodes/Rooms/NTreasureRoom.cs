@@ -229,7 +229,6 @@ public partial class NTreasureRoom : Control, IScreenContext, IRoomWithProceedBu
 			Control relicReward = ((_relicCollection.HoldersInUse.Count != 1) ? _relicCollection : ((Control)_relicCollection.GetChild(0)));
 			_relicCollection.SetSelectionEnabled(isEnabled: true);
 			NModalContainer.Instance.Add(NRelicRewardFtue.Create(relicReward));
-			SaveManager.Instance.MarkFtueAsComplete("obtain_relic_ftue");
 		}
 	}
 

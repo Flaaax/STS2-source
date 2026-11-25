@@ -12,7 +12,7 @@ using MegaCrit.Sts2.Core.ValueProps;
 
 namespace MegaCrit.Sts2.Core.Models.Cards;
 
-public sealed class RapidShot : CardModel
+public sealed class TwinShot : CardModel
 {
 	protected override IEnumerable<IHoverTip> ExtraHoverTips => new global::_003C_003Ez__ReadOnlySingleElementList<IHoverTip>(base.ArrowHoverTip);
 
@@ -22,12 +22,12 @@ public sealed class RapidShot : CardModel
 
 	protected override IEnumerable<DynamicVar> CanonicalVars => new global::_003C_003Ez__ReadOnlyArray<DynamicVar>(new DynamicVar[2]
 	{
-		new DamageVar(3m, ValueProp.Move | ValueProp.FromArrow),
-		new HitCountVar(3)
+		new DamageVar(7m, ValueProp.Move | ValueProp.FromArrow),
+		new HitCountVar(2)
 	});
 
-	public RapidShot()
-		: base(1, CardType.Attack, CardRarity.Uncommon, TargetType.AnyEnemy)
+	public TwinShot()
+		: base(1, CardType.Attack, CardRarity.Common, TargetType.AnyEnemy)
 	{
 	}
 
@@ -46,6 +46,6 @@ public sealed class RapidShot : CardModel
 
 	protected override void OnUpgrade()
 	{
-		base.DynamicVars.HitCount.UpgradeValueBy(1m);
+		base.DynamicVars.Damage.UpgradeValueBy(3m);
 	}
 }

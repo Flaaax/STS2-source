@@ -319,7 +319,7 @@ public partial class NGame : Control
 			string value = CommandLineHelper.GetValue("mode");
 			string value2 = CommandLineHelper.GetValue("log-file");
 			AutoSlayer autoSlayer = new AutoSlayer();
-			autoSlayer.Start(seed, value, value2);
+			autoSlayer.Start(seed, value, value2, CommandLineHelper.HasArg("show-popups"));
 		}
 		else if (CommandLineHelper.HasArg("bootstrap"))
 		{
@@ -624,9 +624,10 @@ public partial class NGame : Control
 	}
 
 	/// <summary>
-	/// Called when the Main Menu is launched for the first time
+	/// Called when the Main Menu is launched for the first time. Internal for the scenario runner, whose boot skips
+	/// this and which calls it for a script that starts on the main menu.
 	/// </summary>
-	private async Task LaunchMainMenu(bool skipLogo)
+	internal async Task LaunchMainMenu(bool skipLogo)
 	{
 		NLogoAnimation logoAnimation = null;
 		if (skipLogo)
@@ -742,7 +743,6 @@ public partial class NGame : Control
 			}
 		}
 		NMainMenu currentScene = NMainMenu.Create(openTimeline);
-		NHotkeyManager.Instance?.ClearHotkeys();
 		RootSceneContainer.SetCurrentScene(currentScene);
 	}
 

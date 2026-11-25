@@ -18,9 +18,9 @@ public sealed class MyShinies : CardModel
 
 	protected override IEnumerable<DynamicVar> CanonicalVars => new global::_003C_003Ez__ReadOnlyArray<DynamicVar>(new DynamicVar[5]
 	{
-		new DamageVar(1m, ValueProp.Move),
-		new CalculationBaseVar(0m),
-		new GoldVar(20),
+		new DamageVar(2m, ValueProp.Move),
+		new CalculationBaseVar(1m),
+		new GoldVar(25),
 		new CalculationExtraVar(1m),
 		new CalculatedHitCountVar("CalculatedHits").WithMultiplier((CardModel card, Creature? _) => (decimal)card.Owner.Gold / card.DynamicVars.Gold.BaseValue)
 	});
@@ -42,6 +42,6 @@ public sealed class MyShinies : CardModel
 
 	protected override void OnUpgrade()
 	{
-		base.DynamicVars.Gold.UpgradeValueBy(-10m);
+		base.DynamicVars.Damage.UpgradeValueBy(1m);
 	}
 }

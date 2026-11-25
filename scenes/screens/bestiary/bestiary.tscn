@@ -17,7 +17,7 @@
 [ext_resource type="Texture2D" uid="uid://dq7iib8cadxmf" path="res://images/ui/dialogue_nine_patch.png" id="11_x8jeb"]
 [ext_resource type="PackedScene" uid="uid://ddb8daodx7qsl" path="res://scenes/ui/hotkey_icon.tscn" id="12_3jq4s"]
 [ext_resource type="PackedScene" uid="uid://cilj0hp8jcfmj" path="res://scenes/screens/under_construction.tscn" id="17_n0fpd"]
-[ext_resource type="PackedScene" uid="uid://ki7kvq1te08p" path="res://scenes/screens/bestiary/bestiary_mode_button.tscn" id="19_yexn3"]
+[ext_resource type="PackedScene" path="res://scenes/screens/bestiary/bestiary_mode_button.tscn" id="19_yexn3"]
 
 [node name="Bestiary" type="Control"]
 layout_mode = 3
@@ -495,15 +495,6 @@ offset_right = -50.0
 offset_bottom = -130.0
 grow_horizontal = 0
 grow_vertical = 2
-focus_behavior_recursive = 0
-mouse_behavior_recursive = 0
-accessibility_name = ""
-accessibility_description = ""
-accessibility_live = 0
-accessibility_controls_nodes = Array[NodePath]([])
-accessibility_described_by_nodes = Array[NodePath]([])
-accessibility_labeled_by_nodes = Array[NodePath]([])
-accessibility_flow_to_nodes = Array[NodePath]([])
 
 [node name="BackButton" parent="." instance=ExtResource("5_ff2un")]
 unique_name_in_owner = true
@@ -516,3 +507,7 @@ layout_mode = 1
 [node name="UnderConstruction" parent="." instance=ExtResource("17_n0fpd")]
 unique_name_in_owner = true
 layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 64.0
+offset_bottom = 52.0

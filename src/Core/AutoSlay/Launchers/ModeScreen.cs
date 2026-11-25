@@ -55,6 +55,21 @@ internal static class ModeScreen
 		return mainMenu.GetNode<Control>(screenPath);
 	}
 
+	/// <summary>
+	/// Waits for a mode disclaimer to open and closes it with its confirm button. Only called when the popup is
+	/// unseen, which on an AutoSlay profile means <c>--show-popups</c> asked for it, so one that never opens fails
+	/// the run rather than passing a run that tested nothing.
+	/// </summary>
+	public static async Task DismissDisclaimerAsync<T>(CancellationToken ct) where T : Control
+	{
+		T disclaimer = null;
+		await WaitHelper.Until(() => (disclaimer = UiHelper.FindAll<T>(NGame.Instance).FirstOrDefault()) != null, ct, AutoSlayConfig.nodeWaitTimeout, typeof(T).Name + " did not open, although its popup was unseen");
+		AutoSlayLog.Action($"Dismissing {typeof(T).Name} (parent: {disclaimer.GetParent()?.GetType().Name ?? "none"})");
+		await UiHelper.Click(disclaimer.GetNode<NClickableControl>("%ConfirmButton"));
+		T closing = disclaimer;
+		await WaitHelper.Until(() => !GodotObject.IsInstanceValid(closing) || !closing.IsInsideTree(), ct, AutoSlayConfig.nodeWaitTimeout, typeof(T).Name + " did not close after its confirm button");
+	}
+
 	/// <summary>Selects a random unlocked character on <paramref name="screen" />.</summary>
 	public static async Task SelectRandomCharacterAsync(Control screen, Rng random, CancellationToken ct)
 	{

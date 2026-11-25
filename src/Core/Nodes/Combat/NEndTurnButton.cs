@@ -370,7 +370,6 @@ public partial class NEndTurnButton : NButton
 		if (flag)
 		{
 			NModalContainer.Instance.Add(NCanPlayCardsFtue.Create());
-			SaveManager.Instance.MarkFtueAsComplete("can_play_cards_ftue");
 		}
 		else
 		{

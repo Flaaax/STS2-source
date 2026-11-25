@@ -6,6 +6,8 @@ using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Entities.FoolArrows;
 using MegaCrit.Sts2.Core.Helpers;
+using MegaCrit.Sts2.Core.Models;
+using MegaCrit.Sts2.Core.Models.Monsters;
 using MegaCrit.Sts2.Core.Models.Powers;
 using MegaCrit.Sts2.Core.Nodes.Combat;
 using MegaCrit.Sts2.Core.Nodes.Rooms;
@@ -74,7 +76,15 @@ public partial class NImpaledArrowVfx : Node2D
 		_backArrowVisual = _backArrowNode.GetNode<Node2D>("ArrowBg");
 		if (nCreature != null)
 		{
-			if (nCreature.HasSpineArrowSlots)
+			bool hasSpineArrowSlots = nCreature.HasSpineArrowSlots;
+			bool flag = hasSpineArrowSlots;
+			if (!flag)
+			{
+				MonsterModel monster = nCreature.Entity.Monster;
+				bool flag2 = ((monster is Crusher || monster is Rocket) ? true : false);
+				flag = flag2;
+			}
+			if (flag)
 			{
 				ImpaleArrowIntoSpineSlots(nCreature);
 			}
@@ -87,14 +97,36 @@ public partial class NImpaledArrowVfx : Node2D
 
 	private void ImpaleArrowIntoSpineSlots(NCreature creature)
 	{
-		_frontSlotNode = MegaSlotNode.Create(creature.Visuals.Body, "ARROW_HIT_FRONT");
-		_backSlotNode = MegaSlotNode.Create(creature.Visuals.Body, "ARROW_HIT_BACK");
+		if (creature.Entity.Monster is Crusher crusher)
+		{
+			_frontSlotNode = MegaSlotNode.Create(crusher.Background.Visuals, "ARROW_HIT_FRONT2");
+			_backSlotNode = MegaSlotNode.Create(crusher.Background.Visuals, "ARROW_HIT_BACK2");
+		}
+		else if (creature.Entity.Monster is Rocket rocket)
+		{
+			_frontSlotNode = MegaSlotNode.Create(rocket.Background.Visuals, "ARROW_HIT_FRONT");
+			_backSlotNode = MegaSlotNode.Create(rocket.Background.Visuals, "ARROW_HIT_BACK");
+		}
+		else
+		{
+			_frontSlotNode = MegaSlotNode.Create(creature.Visuals.Body, "ARROW_HIT_FRONT");
+			_backSlotNode = MegaSlotNode.Create(creature.Visuals.Body, "ARROW_HIT_BACK");
+		}
 		_backSlotNode.ShowBehindParent = true;
 		_frontArrowVisual.Reparent(_frontSlotNode, keepGlobalTransform: false);
 		_backArrowVisual.Reparent(_backSlotNode, keepGlobalTransform: false);
 		float num = Rng.Chaotic.NextFloat(0.9f, 1.1f);
-		_frontArrowVisual.Scale *= 1f / creature.Visuals.Body.Scale.X * num;
-		_backArrowVisual.Scale *= 1f / creature.Visuals.Body.Scale.X * num;
+		MonsterModel monster = creature.Entity.Monster;
+		if ((monster is Crusher || monster is Rocket) ? true : false)
+		{
+			_frontArrowVisual.Scale *= 1.5f;
+			_backArrowVisual.Scale *= 1.5f;
+		}
+		else
+		{
+			_frontArrowVisual.Scale *= 1f / creature.Visuals.Body.Scale.X * num;
+			_backArrowVisual.Scale *= 1f / creature.Visuals.Body.Scale.X * num;
+		}
 		ImpaledPower power = creature.Entity.GetPower<ImpaledPower>();
 		if (power != null)
 		{
@@ -149,14 +181,7 @@ public partial class NImpaledArrowVfx : Node2D
 
 	private void OnArrowStatusUpdated()
 	{
-		if (_arrowSlot.Status == ArrowStatus.Destroyed)
-		{
-			this.QueueFreeSafely();
-		}
-		else
-		{
-			RetrieveAndFree();
-		}
+		RetrieveAndFree();
 	}
 
 	/// <summary>

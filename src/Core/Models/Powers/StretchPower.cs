@@ -38,7 +38,7 @@ public sealed class StretchPower : PowerModel
 		{
 			return Task.CompletedTask;
 		}
-		if (!cardPlay.Card.GainsBlock)
+		if (!GainsBlock(cardPlay.Card))
 		{
 			return Task.CompletedTask;
 		}
@@ -73,7 +73,7 @@ public sealed class StretchPower : PowerModel
 		}
 		if (cardPlay == null)
 		{
-			return base.Amount;
+			return GainsBlock(cardSource) ? base.Amount : 0;
 		}
 		if (internalData.cardPlay == null)
 		{
@@ -84,7 +84,16 @@ public sealed class StretchPower : PowerModel
 			return 0m;
 		}
 		internalData.gaveBonusBlock = true;
-		return base.Amount;
+		return internalData.amountWhenCardStarted;
+	}
+
+	private static bool GainsBlock(CardModel card)
+	{
+		if (!card.GainsBlock)
+		{
+			return card.Enchantment?.GainsBlock ?? false;
+		}
+		return true;
 	}
 
 	public override async Task AfterCardPlayed(PlayerChoiceContext choiceContext, CardPlay cardPlay)

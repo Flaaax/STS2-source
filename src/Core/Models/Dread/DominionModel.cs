@@ -47,7 +47,7 @@ public abstract class DominionModel : AbstractModel
 
 	public override bool ShouldReceiveCombatHooks => true;
 
-	public LocString Description
+	public virtual LocString Description
 	{
 		get
 		{

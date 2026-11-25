@@ -17,6 +17,7 @@ using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.Characters;
 using MegaCrit.Sts2.Core.Nodes;
 using MegaCrit.Sts2.Core.Nodes.Combat;
+using MegaCrit.Sts2.Core.Nodes.CommonUi;
 using MegaCrit.Sts2.Core.Nodes.GodotExtensions;
 using MegaCrit.Sts2.Core.Nodes.Rooms;
 using MegaCrit.Sts2.Core.Nodes.Screens.ScreenContext;
@@ -54,15 +55,31 @@ public sealed class ScenarioRunner
 
 	private readonly FastModeType _fastMode;
 
+	private readonly bool _showPopups;
+
 	private static readonly TimeSpan _startupTimeout = TimeSpan.FromSeconds(60L);
 
 	private static readonly TimeSpan _runStartTimeout = TimeSpan.FromSeconds(120L);
 
 	private static readonly TimeSpan _consoleCommandTimeout = TimeSpan.FromSeconds(45L);
 
+	private static readonly TimeSpan _menuStartTimeout = TimeSpan.FromSeconds(60L);
+
+	/// <summary>
+	/// Frames to wait after each half of a `press`. The press is queued by Input.ParseInputEvent and handled on the
+	/// next frame's input flush, and NHotkeyManager runs the bound action as a deferred call after that, so two frames
+	/// is the minimum; one more covers a binding whose action itself defers.
+	/// </summary>
+	private const int _pressSettleFrames = 3;
+
 	private readonly CancellationTokenSource _cts = new CancellationTokenSource();
 
 	private IDisposable? _watchdogScope;
+
+	private ScreenInvariantMonitor? _screenInvariants;
+
+	/// <summary>False while statements run on the main menu, before `start-run`. Console lines then run with no player.</summary>
+	private bool _inRun;
 
 	private MegaCrit.Sts2.Core.DevConsole.DevConsole? _console;
 
@@ -76,8 +93,9 @@ public sealed class ScenarioRunner
 
 	private string _failureReason = string.Empty;
 
-	private ScenarioRunner(string scenarioPath, string seed, FastModeType fastMode)
+	private ScenarioRunner(string scenarioPath, string seed, FastModeType fastMode, bool showPopups)
 	{
+		_showPopups = showPopups;
 		_scenarioPath = scenarioPath;
 		_scenarioName = Path.GetFileNameWithoutExtension(scenarioPath);
 		_seed = seed;
@@ -126,7 +144,7 @@ public sealed class ScenarioRunner
 		else
 		{
 			string seed = CommandLineHelper.GetValue("seed") ?? SeedHelper.GetRandomSeed();
-			ScenarioRunner scenarioRunner = new ScenarioRunner(value2, seed, fastMode);
+			ScenarioRunner scenarioRunner = new ScenarioRunner(value2, seed, fastMode, CommandLineHelper.HasArg("show-popups"));
 			TaskHelper.RunSafely(scenarioRunner.RunAsync());
 		}
 	}
@@ -183,21 +201,32 @@ public sealed class ScenarioRunner
 			await WithTimeout(NGame.Instance.GameStartupComplete, _startupTimeout, "Game startup");
 			ScenarioScript script = ParseOrFail();
 			ApplyPreflight();
-			await StartRunAsync();
+			if (!script.StartsOnMenu)
+			{
+				await StartRunAsync();
+			}
+			else
+			{
+				await LaunchMainMenuAsync();
+			}
 			await ExecuteAsync(script);
 		}
 		catch (ScenarioFailureException ex)
 		{
 			Fail(ScenarioOutcome.Failed, ex.Message);
 		}
-		catch (DriverTimeoutException ex2)
+		catch (ScreenInvariantException ex2)
 		{
-			Fail(ScenarioOutcome.Stalled, ex2.Message);
+			Fail(ScenarioOutcome.Failed, ex2.Message);
 		}
-		catch (Exception ex3)
+		catch (DriverTimeoutException ex3)
 		{
-			Fail(ScenarioOutcome.InternalError, ex3.GetType().Name + ": " + ex3.Message);
-			ScenarioLog.Error("Unhandled scenario exception", ex3);
+			Fail(ScenarioOutcome.Stalled, ex3.Message);
+		}
+		catch (Exception ex4)
+		{
+			Fail(ScenarioOutcome.InternalError, ex4.GetType().Name + ": " + ex4.Message);
+			ScenarioLog.Error("Unhandled scenario exception", ex4);
 		}
 		finally
 		{
@@ -211,6 +240,8 @@ public sealed class ScenarioRunner
 			}
 			_watchdogScope?.Dispose();
 			_watchdogScope = null;
+			_screenInvariants?.Dispose();
+			_screenInvariants = null;
 			_cts.Dispose();
 			QuitGame(ScenarioExitCode.For(_outcome));
 			ScenarioLog.CloseLogFile();
@@ -276,11 +307,30 @@ public sealed class ScenarioRunner
 		ScenarioLog.Info($"FastMode={_fastMode}");
 		SaveManager.Instance.SetFtuesEnabled(enabled: false);
 		SaveManager.Instance.MarkFtueAsComplete("ascension_singleplayer_ftue");
+		if (_showPopups)
+		{
+			foreach (string disclaimerPopupId in AutoSlayUnlocks.DisclaimerPopupIds)
+			{
+				SaveManager.Instance.UnmarkFtueAsComplete(disclaimerPopupId);
+			}
+			ScenarioLog.Info("Popups left enabled: " + string.Join(", ", AutoSlayUnlocks.DisclaimerPopupIds));
+		}
 		SaveManager.Instance.ObtainEpochOverride(EpochModel.GetId<Silent1Epoch>(), EpochState.Revealed);
 		SaveManager.Instance.ObtainEpochOverride(EpochModel.GetId<Regent1Epoch>(), EpochState.Revealed);
 		SaveManager.Instance.ObtainEpochOverride(EpochModel.GetId<Defect1Epoch>(), EpochState.Revealed);
 		SaveManager.Instance.ObtainEpochOverride(EpochModel.GetId<Necrobinder1Epoch>(), EpochState.Revealed);
 		_watchdogScope = Watchdog.Use(CreateWatchdog());
+		_screenInvariants = ScreenInvariantMonitor.Install(ScenarioLog.Error);
+	}
+
+	private async Task LaunchMainMenuAsync()
+	{
+		Watchdog.Current?.Reset("Loading the main menu");
+		ScenarioLog.Info("Loading the main menu");
+		await WithTimeout(NGame.Instance.LaunchMainMenu(skipLogo: true), _menuStartTimeout, "Loading the main menu");
+		await WaitHelper.Until(() => NGame.Instance.MainMenu?.IsVisibleInTree() ?? false, _cts.Token, AutoSlayConfig.nodeWaitTimeout, "The main menu did not become visible");
+		Watchdog.Current?.Reset("Main menu loaded");
+		ScenarioLog.Info("Main menu loaded");
 	}
 
 	private async Task StartRunAsync()
@@ -295,15 +345,40 @@ public sealed class ScenarioRunner
 			throw new ScenarioFailureException("Scenarios are singleplayer only, and this run is not singleplayer.");
 		}
 		await WaitHelper.Until(() => runState.CurrentRoom != null && runState.CurrentRoom.RoomType != RoomType.Unassigned, _cts.Token, AutoSlayConfig.nodeWaitTimeout, "Room type not assigned");
+		_inRun = true;
 		ScenarioLog.Info("Run started");
 	}
 
 	private async Task ExecuteAsync(ScenarioScript script)
 	{
+		await CheckScreenInvariantsAsync("before the first statement");
 		foreach (ScenarioStatement statement in script.Statements)
 		{
 			Watchdog.Current?.Reset($"Line {statement.LineNumber}");
-			await ExecuteAsync(statement);
+			try
+			{
+				await ExecuteAsync(statement);
+				await CheckScreenInvariantsAsync("at the end of the line");
+			}
+			catch (ScreenInvariantException ex)
+			{
+				throw new ScreenInvariantException($"Line {statement.LineNumber}: {ex.Message}");
+			}
+		}
+	}
+
+	/// <summary>
+	/// Waits for the check the monitor runs two frames after a screen change (ScreenInvariantMonitor.cs), then checks
+	/// for a violation left without a screen change. Without the wait, a violation from a screen change just before
+	/// this point would latch during the next statement and be blamed on it.
+	/// </summary>
+	private async Task CheckScreenInvariantsAsync(string when)
+	{
+		if (_screenInvariants != null)
+		{
+			await _screenInvariants.WaitForPendingCheckAsync();
+			_screenInvariants.CheckNow(when);
+			_screenInvariants.ThrowIfViolated();
 		}
 	}
 
@@ -317,9 +392,38 @@ public sealed class ScenarioRunner
 				{
 					if (!(statement is ScenarioStatement.EndTurn statement5))
 					{
-						throw new ScenarioFailureException($"Line {statement.LineNumber}: unhandled statement type {statement.GetType().Name}.");
+						if (!(statement is ScenarioStatement.StartRun startRun))
+						{
+							if (!(statement is ScenarioStatement.Press statement6))
+							{
+								if (!(statement is ScenarioStatement.ExpectModal statement7))
+								{
+									if (!(statement is ScenarioStatement.ExpectHotkeysFree statement8))
+									{
+										throw new ScenarioFailureException($"Line {statement.LineNumber}: unhandled statement type {statement.GetType().Name}.");
+									}
+									ExecuteExpectHotkeysFree(statement8);
+								}
+								else
+								{
+									ExecuteExpectModal(statement7);
+								}
+							}
+							else
+							{
+								await ExecutePressAsync(statement6);
+							}
+						}
+						else
+						{
+							ScenarioLog.Info($"Line {startRun.LineNumber}: start-run");
+							await StartRunAsync();
+						}
 					}
-					await ExecuteEndTurnAsync(statement5);
+					else
+					{
+						await ExecuteEndTurnAsync(statement5);
+					}
 				}
 				else
 				{
@@ -341,7 +445,7 @@ public sealed class ScenarioRunner
 	{
 		ScenarioLog.Info($"Line {statement.LineNumber}: {statement.Text}");
 		Player me = LocalContext.GetMe(RunManager.Instance.DebugOnlyGetState());
-		if (me == null)
+		if (me == null && _inRun)
 		{
 			throw new ScenarioFailureException($"Line {statement.LineNumber}: '{statement.Text}' has no local player to act as.");
 		}
@@ -370,6 +474,83 @@ public sealed class ScenarioRunner
 			}
 		}
 		await ReadinessBarrierAsync();
+	}
+
+	private async Task ExecutePressAsync(ScenarioStatement.Press statement)
+	{
+		ScenarioLog.Info($"Line {statement.LineNumber}: press {statement.Action}");
+		if (!InputMap.HasAction(statement.Action))
+		{
+			throw new ScenarioFailureException($"Line {statement.LineNumber}: '{statement.Action}' is not an input action in project.godot.");
+		}
+		if (!NGame.IsGameFocusedWindow())
+		{
+			DisplayServer.WindowMoveToForeground();
+			await AwaitFramesAsync(3);
+			if (!NGame.IsGameFocusedWindow())
+			{
+				throw new ScenarioFailureException($"Line {statement.LineNumber}: 'press {statement.Action}' needs the game window focused, and it is " + "not. NHotkeyManager ignores input without focus. Focus the window, or run with --headless.");
+			}
+		}
+		Input.ParseInputEvent(new InputEventAction
+		{
+			Action = statement.Action,
+			Pressed = true,
+			Strength = 1f
+		});
+		await AwaitFramesAsync(3);
+		Input.ParseInputEvent(new InputEventAction
+		{
+			Action = statement.Action,
+			Pressed = false
+		});
+		await AwaitFramesAsync(3);
+	}
+
+	private static void ExecuteExpectModal(ScenarioStatement.ExpectModal statement)
+	{
+		string text = statement.TypeName ?? "none";
+		string text2 = NModalContainer.Instance?.OpenModal?.GetType().Name ?? "none";
+		ScenarioLog.Info($"Line {statement.LineNumber}: expect modal {text} (OpenModal is {text2})");
+		if (!string.Equals(text, text2, StringComparison.Ordinal))
+		{
+			throw new ScenarioFailureException($"Line {statement.LineNumber}: expected NModalContainer.OpenModal to be {text}, but it is {text2}.");
+		}
+	}
+
+	private static void ExecuteExpectHotkeysFree(ScenarioStatement.ExpectHotkeysFree statement)
+	{
+		IReadOnlyCollection<Node> readOnlyCollection = (IReadOnlyCollection<Node>)(((object)NHotkeyManager.Instance?.BlockingScreens) ?? ((object)Array.Empty<Node>()));
+		List<string> list = new List<string>();
+		foreach (Node item in readOnlyCollection)
+		{
+			list.Add(DescribeBlockingScreen(item));
+		}
+		ScenarioLog.Info($"Line {statement.LineNumber}: expect hotkeys-free ({readOnlyCollection.Count} blocking: {((list.Count == 0) ? "none" : string.Join(", ", list))})");
+		if (list.Count > 0)
+		{
+			throw new ScenarioFailureException($"Line {statement.LineNumber}: expected no blocking screens in NHotkeyManager, but {list.Count} block every hotkey below them: {string.Join(", ", list)}.");
+		}
+	}
+
+	/// <summary>Type, and where the node is. <see cref="P:MegaCrit.Sts2.Core.Nodes.CommonUi.NHotkeyManager.BlockingScreens" /> leaves out freed screens.</summary>
+	private static string DescribeBlockingScreen(Node screen)
+	{
+		if (!screen.IsInsideTree())
+		{
+			return screen.GetType().Name + " (not in the tree)";
+		}
+		string value = ((!(screen is CanvasItem canvasItem)) ? "not drawn" : (canvasItem.IsVisibleInTree() ? "visible" : "hidden"));
+		Node parent = screen.GetParent();
+		return $"{screen.GetType().Name} ({value}, parent {((parent == null) ? "none" : parent.GetType().Name)})";
+	}
+
+	private static async Task AwaitFramesAsync(int frames)
+	{
+		for (int i = 0; i < frames; i++)
+		{
+			await NGame.Instance.AwaitProcessFrame();
+		}
 	}
 
 	/// <summary>

@@ -873,7 +873,6 @@ public partial class NMapScreen : Control, IScreenContext, INetCursorPositionTra
 		await Task.Delay(100);
 		NMapSelectFtue nMapSelectFtue = NMapSelectFtue.Create(_startingPointNode);
 		NModalContainer.Instance.Add(nMapSelectFtue);
-		SaveManager.Instance.MarkFtueAsComplete("map_select_ftue");
 		await nMapSelectFtue.WaitForPlayerToConfirm();
 	}
 
@@ -966,8 +965,8 @@ public partial class NMapScreen : Control, IScreenContext, INetCursorPositionTra
 			IsOpen = false;
 			base.FocusMode = FocusModeEnum.None;
 			NRun.Instance.GlobalUi.TopBar.Map.StopOscillation();
-			NHotkeyManager.Instance.RemoveHotkeyPressedBinding(MegaInput.confirm, OnLegendHotkeyPressed);
-			NHotkeyManager.Instance.RemoveHotkeyPressedBinding(MegaInput.viewExhaustPileAndTabRight, OnDrawingToolsHotkeyPressed);
+			NHotkeyManager.Instance.RemoveHotkeyPressedBinding(MegaInput.confirm, this, OnLegendHotkeyPressed);
+			NHotkeyManager.Instance.RemoveHotkeyPressedBinding(MegaInput.viewExhaustPileAndTabRight, this, OnDrawingToolsHotkeyPressed);
 			if (RunManager.Instance.IsSingleplayerOrFakeMultiplayer)
 			{
 				CombatManager.Instance.Unpause();
@@ -1021,8 +1020,8 @@ public partial class NMapScreen : Control, IScreenContext, INetCursorPositionTra
 		IsOpen = true;
 		base.Visible = true;
 		_backButton.MoveToHidePosition();
-		NHotkeyManager.Instance.PushHotkeyPressedBinding(MegaInput.confirm, OnLegendHotkeyPressed, 0L);
-		NHotkeyManager.Instance.PushHotkeyPressedBinding(MegaInput.viewExhaustPileAndTabRight, OnDrawingToolsHotkeyPressed, 0L);
+		NHotkeyManager.Instance.PushHotkeyPressedBinding(MegaInput.confirm, this, OnLegendHotkeyPressed, 0L);
+		NHotkeyManager.Instance.PushHotkeyPressedBinding(MegaInput.viewExhaustPileAndTabRight, this, OnDrawingToolsHotkeyPressed, 0L);
 		if (_runState.ActFloor > 0)
 		{
 			_backButton.Enable();

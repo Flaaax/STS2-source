@@ -20,7 +20,11 @@ public sealed class TrickShot : CardModel
 
 	protected override bool ShouldGlowRedInternal => !ArrowCmd.PlayerHasAnyArrows(base.Owner);
 
-	protected override IEnumerable<DynamicVar> CanonicalVars => new global::_003C_003Ez__ReadOnlySingleElementList<DynamicVar>(new DamageVar(12m, ValueProp.Move | ValueProp.FromArrow));
+	protected override IEnumerable<DynamicVar> CanonicalVars => new global::_003C_003Ez__ReadOnlyArray<DynamicVar>(new DynamicVar[2]
+	{
+		new DamageVar(12m, ValueProp.Move | ValueProp.FromArrow),
+		new CardsVar(2)
+	});
 
 	public TrickShot()
 		: base(1, CardType.Attack, CardRarity.Uncommon, TargetType.AnyEnemy)
@@ -35,21 +39,15 @@ public sealed class TrickShot : CardModel
 			.WithAttackerFx(null, "event:/sfx/characters/fool/fool_shot")
 			.Targeting(cardPlay.Target)
 			.WithHitFx("vfx/vfx_attack_slash");
-		await ArrowCmd.ShootArrowAtTarget(cardPlay.Target, base.Owner, attackCommand, choiceContext);
-	}
-
-	protected override CardLocation GetResultLocationForCardPlay()
-	{
-		CardLocation resultLocationForCardPlay = base.GetResultLocationForCardPlay();
-		if (resultLocationForCardPlay.pileType == PileType.Discard && ArrowCmd.PlayerHasAnyArrows(base.Owner))
+		if (await ArrowCmd.ShootArrowAtTarget(cardPlay.Target, base.Owner, attackCommand, choiceContext))
 		{
-			resultLocationForCardPlay.pileType = PileType.Hand;
+			await CardPileCmd.Draw(choiceContext, base.DynamicVars.Cards.BaseValue, base.Owner);
 		}
-		return resultLocationForCardPlay;
 	}
 
 	protected override void OnUpgrade()
 	{
-		base.DynamicVars.Damage.UpgradeValueBy(3m);
+		base.DynamicVars.Damage.UpgradeValueBy(2m);
+		base.DynamicVars.Cards.UpgradeValueBy(1m);
 	}
 }

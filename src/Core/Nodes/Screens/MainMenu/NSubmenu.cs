@@ -9,6 +9,13 @@ namespace MegaCrit.Sts2.Core.Nodes.Screens.MainMenu;
 
 public abstract partial class NSubmenu : Control, IScreenContext
 {
+	/// <summary>
+	/// Emitted after <see cref="M:MegaCrit.Sts2.Core.Nodes.Screens.MainMenu.NSubmenu.OnSubmenuClosed" />, when this submenu is popped from its stack. A popped submenu can
+	/// be cached and hidden rather than freed, so a child that has to go away with it listens for this.
+	/// </summary>
+	[Signal]
+	public delegate void SubmenuClosedEventHandler();
+
 	private NBackButton _backButton;
 
 	protected NSubmenuStack _stack;

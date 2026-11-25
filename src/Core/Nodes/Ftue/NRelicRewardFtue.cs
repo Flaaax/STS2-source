@@ -28,6 +28,8 @@ public partial class NRelicRewardFtue : NFtue
 
 	private Control _relicReward;
 
+	protected override string SeenOnShowId => "obtain_relic_ftue";
+
 	public override void _Ready()
 	{
 		_header = GetNode<MegaLabel>("FtuePopup/Header");

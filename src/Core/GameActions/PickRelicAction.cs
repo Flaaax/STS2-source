@@ -16,6 +16,8 @@ public class PickRelicAction : GameAction
 
 	private readonly int? _relicIndex;
 
+	private readonly int _roundIndex;
+
 	public override ulong OwnerId => _player.NetId;
 
 	public override GameActionType ActionType => GameActionType.NonCombat;
@@ -25,16 +27,17 @@ public class PickRelicAction : GameAction
 	/// </summary>
 	public TreasureRoomRelicSynchronizer? TestSynchronizer { get; set; }
 
-	public PickRelicAction(Player player, int? relicIndex)
+	public PickRelicAction(Player player, int? relicIndex, int roundIndex)
 	{
 		_player = player;
 		_relicIndex = relicIndex;
+		_roundIndex = roundIndex;
 	}
 
 	protected override Task ExecuteAction()
 	{
 		TreasureRoomRelicSynchronizer treasureRoomRelicSynchronizer = TestSynchronizer ?? RunManager.Instance.TreasureRoomRelicSynchronizer;
-		treasureRoomRelicSynchronizer.OnPicked(_player, _relicIndex);
+		treasureRoomRelicSynchronizer.OnPicked(_player, _relicIndex, _roundIndex);
 		return Task.CompletedTask;
 	}
 
@@ -42,12 +45,13 @@ public class PickRelicAction : GameAction
 	{
 		return new NetPickRelicAction
 		{
-			relicIndex = _relicIndex
+			relicIndex = _relicIndex,
+			roundIndex = _roundIndex
 		};
 	}
 
 	public override string ToString()
 	{
-		return $"{"NetPickRelicAction"} for player {_player.NetId} index {_relicIndex}";
+		return $"{"NetPickRelicAction"} for player {_player.NetId} index {_relicIndex} round {_roundIndex}";
 	}
 }

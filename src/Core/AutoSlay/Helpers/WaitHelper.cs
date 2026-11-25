@@ -36,6 +36,7 @@ public static class WaitHelper
 			while (!condition())
 			{
 				Watchdog.Current?.Check();
+				ScreenInvariantMonitor.Current?.ThrowIfViolated();
 				await Task.Delay(AutoSlayConfig.pollingInterval, linkedCts.Token);
 			}
 		}
@@ -252,6 +253,7 @@ public static class WaitHelper
 			while (!task.IsCompleted)
 			{
 				Watchdog.Current?.Check();
+				ScreenInvariantMonitor.Current?.ThrowIfViolated();
 				TimeSpan timeSpan = actualTimeout - elapsed.Elapsed;
 				if (timeSpan <= TimeSpan.Zero)
 				{

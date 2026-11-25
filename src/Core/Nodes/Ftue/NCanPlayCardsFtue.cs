@@ -22,6 +22,8 @@ public partial class NCanPlayCardsFtue : NFtue
 
 	private MegaRichTextLabel _description;
 
+	protected override string SeenOnShowId => "can_play_cards_ftue";
+
 	public override void _Ready()
 	{
 		_header = GetNode<MegaLabel>("FtuePopup/Header");

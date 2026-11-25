@@ -139,7 +139,9 @@ public partial class NMerchantCard : NMerchantSlot
 	{
 		if (_cardEntry != null)
 		{
-			NHoverTipSet.CreateAndShow(this, _cardEntry.CreationResult.Card.HoverTips)?.SetAlignment(GetHoveredHitboxGlobalRect(), HoverTip.GetHoverTipAlignment(this));
+			NHoverTipSet nHoverTipSet = NHoverTipSet.CreateAndShow(this, _cardEntry.CreationResult.Card.HoverTips);
+			nHoverTipSet?.SetAlignment(GetHoveredHitboxGlobalRect(), HoverTip.GetHoverTipAlignment(this));
+			nHoverTipSet?.SetFollowOwner();
 		}
 	}
 

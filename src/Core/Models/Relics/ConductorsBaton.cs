@@ -18,12 +18,11 @@ public sealed class ConductorsBaton : RelicModel
 
 	public override RelicRarity Rarity => RelicRarity.Rare;
 
-	protected override IEnumerable<IHoverTip> ExtraHoverTips => new global::_003C_003Ez__ReadOnlyArray<IHoverTip>(new IHoverTip[4]
+	protected override IEnumerable<IHoverTip> ExtraHoverTips => new global::_003C_003Ez__ReadOnlyArray<IHoverTip>(new IHoverTip[3]
 	{
 		HoverTipFactory.Static(StaticHoverTip.WahMelody),
 		HoverTipFactory.Static(StaticHoverTip.ChoMelody),
-		HoverTipFactory.Static(StaticHoverTip.KiMelody),
-		HoverTipFactory.FromPower<ConductorsBatonPower>()
+		HoverTipFactory.Static(StaticHoverTip.KiMelody)
 	});
 
 	public override Task BeforeSideTurnStart(PlayerChoiceContext choiceContext, CombatSide side, IReadOnlyList<Creature> participants, ICombatState combatState)

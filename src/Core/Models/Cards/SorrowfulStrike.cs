@@ -19,7 +19,7 @@ public sealed class SorrowfulStrike : CardModel
 	protected override IEnumerable<DynamicVar> CanonicalVars => new global::_003C_003Ez__ReadOnlyArray<DynamicVar>(new DynamicVar[2]
 	{
 		new DamageVar(13m, ValueProp.Move),
-		new CardsVar(2)
+		new CardsVar(1)
 	});
 
 	public SorrowfulStrike()

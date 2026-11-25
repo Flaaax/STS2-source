@@ -5,6 +5,7 @@ using MegaCrit.Sts2.Core.AutoSlay.Helpers;
 using MegaCrit.Sts2.Core.Nodes.Screens.Dread;
 using MegaCrit.Sts2.Core.Nodes.Screens.MainMenu;
 using MegaCrit.Sts2.Core.Random;
+using MegaCrit.Sts2.Core.Saves;
 
 namespace MegaCrit.Sts2.Core.AutoSlay.Launchers;
 
@@ -16,7 +17,13 @@ public class DreadRunLauncher : IRunLauncher
 {
 	public async Task LaunchAsync(NMainMenu mainMenu, Rng random, string seed, CancellationToken ct)
 	{
-		Control screen = await ModeScreen.OpenModeScreenAsync(await ModeScreen.OpenSingleplayerSubmenuAsync(mainMenu, ct), "DreadButton", mainMenu, "Submenus/DreadScreen", ct);
+		NSingleplayerSubmenu submenu = await ModeScreen.OpenSingleplayerSubmenuAsync(mainMenu, ct);
+		bool disclaimerDue = !SaveManager.Instance.SeenPopup("dread_disclaimer");
+		Control screen = await ModeScreen.OpenModeScreenAsync(submenu, "DreadButton", mainMenu, "Submenus/DreadScreen", ct);
+		if (disclaimerDue)
+		{
+			await ModeScreen.DismissDisclaimerAsync<NDreadInfoDisclaimer>(ct);
+		}
 		await ModeScreen.SelectRandomCharacterAsync(screen, random, ct);
 		await SetBeginRotationAsync(screen, random.NextBool());
 		await ModeScreen.EmbarkAsync(screen, seed, ct);

@@ -37,7 +37,7 @@
             "w": 0,
             "h": 0
           },
-          "pixel_hash": "25e8b33b138edbb4"
+          "pixel_hash": "3b5a0ff6ab85a5d5"
         },
         {
           "filename": "silent1_epoch.png",
@@ -184,10 +184,26 @@
           "pixel_hash": "86222e6984ff1d1f"
         },
         {
-          "filename": "defect3_epoch.png",
+          "filename": "defect2_epoch.png",
           "region": {
             "x": 553,
             "y": 521,
+            "w": 272,
+            "h": 168
+          },
+          "margin": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          },
+          "pixel_hash": "92f493994c021dc6"
+        },
+        {
+          "filename": "defect3_epoch.png",
+          "region": {
+            "x": 1,
+            "y": 693,
             "w": 272,
             "h": 168
           },
@@ -202,7 +218,7 @@
         {
           "filename": "defect4_epoch.png",
           "region": {
-            "x": 1,
+            "x": 277,
             "y": 693,
             "w": 272,
             "h": 168
@@ -218,7 +234,7 @@
         {
           "filename": "defect5_epoch.png",
           "region": {
-            "x": 277,
+            "x": 553,
             "y": 693,
             "w": 272,
             "h": 168
@@ -229,13 +245,29 @@
             "w": 0,
             "h": 0
           },
-          "pixel_hash": "8c426ccae9d79913"
+          "pixel_hash": "493376463529021a"
+        },
+        {
+          "filename": "event1_epoch.png",
+          "region": {
+            "x": 1,
+            "y": 865,
+            "w": 272,
+            "h": 168
+          },
+          "margin": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          },
+          "pixel_hash": "402898ffd63a6a55"
         },
         {
           "filename": "event3_epoch.png",
           "region": {
-            "x": 553,
-            "y": 693,
+            "x": 277,
+            "y": 865,
             "w": 272,
             "h": 168
           },
@@ -250,7 +282,7 @@
         {
           "filename": "ironclad3_epoch.png",
           "region": {
-            "x": 1,
+            "x": 553,
             "y": 865,
             "w": 272,
             "h": 168
@@ -266,8 +298,8 @@
         {
           "filename": "ironclad4_epoch.png",
           "region": {
-            "x": 277,
-            "y": 865,
+            "x": 1,
+            "y": 1037,
             "w": 272,
             "h": 168
           },
@@ -282,8 +314,8 @@
         {
           "filename": "ironclad5_epoch.png",
           "region": {
-            "x": 553,
-            "y": 865,
+            "x": 277,
+            "y": 1037,
             "w": 272,
             "h": 168
           },
@@ -293,12 +325,12 @@
             "w": 0,
             "h": 0
           },
-          "pixel_hash": "5d692d40e2d5783f"
+          "pixel_hash": "cae86366b3fee584"
         },
         {
           "filename": "ironclad6_epoch.png",
           "region": {
-            "x": 1,
+            "x": 553,
             "y": 1037,
             "w": 272,
             "h": 168
@@ -309,13 +341,13 @@
             "w": 0,
             "h": 0
           },
-          "pixel_hash": "74b317059b13d7da"
+          "pixel_hash": "a2088c47127dce45"
         },
         {
           "filename": "ironclad7_epoch.png",
           "region": {
-            "x": 277,
-            "y": 1037,
+            "x": 1,
+            "y": 1209,
             "w": 272,
             "h": 168
           },
@@ -330,8 +362,8 @@
         {
           "filename": "necrobinder1_epoch.png",
           "region": {
-            "x": 553,
-            "y": 1037,
+            "x": 277,
+            "y": 1209,
             "w": 272,
             "h": 168
           },
@@ -341,12 +373,12 @@
             "w": 0,
             "h": 0
           },
-          "pixel_hash": "3e73fdf0560a6a57"
+          "pixel_hash": "598a1969bac5fb2c"
         },
         {
           "filename": "necrobinder2_epoch.png",
           "region": {
-            "x": 1,
+            "x": 553,
             "y": 1209,
             "w": 272,
             "h": 168
@@ -362,8 +394,8 @@
         {
           "filename": "necrobinder3_epoch.png",
           "region": {
-            "x": 277,
-            "y": 1209,
+            "x": 1,
+            "y": 1381,
             "w": 272,
             "h": 168
           },
@@ -378,8 +410,8 @@
         {
           "filename": "necrobinder4_epoch.png",
           "region": {
-            "x": 553,
-            "y": 1209,
+            "x": 277,
+            "y": 1381,
             "w": 272,
             "h": 168
           },
@@ -394,7 +426,7 @@
         {
           "filename": "necrobinder5_epoch.png",
           "region": {
-            "x": 1,
+            "x": 553,
             "y": 1381,
             "w": 272,
             "h": 168
@@ -410,8 +442,8 @@
         {
           "filename": "necrobinder6_epoch.png",
           "region": {
-            "x": 277,
-            "y": 1381,
+            "x": 1,
+            "y": 1553,
             "w": 272,
             "h": 168
           },
@@ -426,8 +458,8 @@
         {
           "filename": "necrobinder7_epoch.png",
           "region": {
-            "x": 553,
-            "y": 1381,
+            "x": 277,
+            "y": 1553,
             "w": 272,
             "h": 168
           },
@@ -442,7 +474,7 @@
         {
           "filename": "orobas_epoch.png",
           "region": {
-            "x": 1,
+            "x": 553,
             "y": 1553,
             "w": 272,
             "h": 168
@@ -458,8 +490,8 @@
         {
           "filename": "potion2_epoch.png",
           "region": {
-            "x": 277,
-            "y": 1553,
+            "x": 1,
+            "y": 1725,
             "w": 272,
             "h": 168
           },
@@ -474,8 +506,8 @@
         {
           "filename": "regent1_epoch.png",
           "region": {
-            "x": 553,
-            "y": 1553,
+            "x": 277,
+            "y": 1725,
             "w": 272,
             "h": 168
           },
@@ -488,10 +520,26 @@
           "pixel_hash": "bfa71479a3e1b996"
         },
         {
+          "filename": "regent3_epoch.png",
+          "region": {
+            "x": 553,
+            "y": 1725,
+            "w": 272,
+            "h": 168
+          },
+          "margin": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          },
+          "pixel_hash": "dbe0c9528eb63df1"
+        },
+        {
           "filename": "regent5_epoch.png",
           "region": {
             "x": 1,
-            "y": 1725,
+            "y": 1897,
             "w": 272,
             "h": 168
           },
@@ -507,7 +555,7 @@
           "filename": "relic1_epoch.png",
           "region": {
             "x": 277,
-            "y": 1725,
+            "y": 1897,
             "w": 272,
             "h": 168
           },
@@ -523,7 +571,7 @@
           "filename": "relic2_epoch.png",
           "region": {
             "x": 553,
-            "y": 1725,
+            "y": 1897,
             "w": 272,
             "h": 168
           },
@@ -533,13 +581,13 @@
             "w": 0,
             "h": 0
           },
-          "pixel_hash": "1bfe74830c946269"
+          "pixel_hash": "4598b0a47b19e828"
         },
         {
           "filename": "relic5_epoch.png",
           "region": {
             "x": 1,
-            "y": 1897,
+            "y": 2069,
             "w": 272,
             "h": 168
           },
@@ -555,7 +603,7 @@
           "filename": "silent2_epoch.png",
           "region": {
             "x": 277,
-            "y": 1897,
+            "y": 2069,
             "w": 272,
             "h": 168
           },
@@ -571,7 +619,7 @@
           "filename": "silent4_epoch.png",
           "region": {
             "x": 553,
-            "y": 1897,
+            "y": 2069,
             "w": 272,
             "h": 168
           },
@@ -587,7 +635,7 @@
           "filename": "silent5_epoch.png",
           "region": {
             "x": 1,
-            "y": 2069,
+            "y": 2241,
             "w": 272,
             "h": 168
           },
@@ -603,7 +651,7 @@
           "filename": "silent6_epoch.png",
           "region": {
             "x": 277,
-            "y": 2069,
+            "y": 2241,
             "w": 272,
             "h": 168
           },
@@ -619,7 +667,7 @@
           "filename": "silent7_epoch.png",
           "region": {
             "x": 553,
-            "y": 2069,
+            "y": 2241,
             "w": 272,
             "h": 168
           },
@@ -635,7 +683,7 @@
           "filename": "underdocks_epoch.png",
           "region": {
             "x": 1,
-            "y": 2241,
+            "y": 2413,
             "w": 272,
             "h": 168
           },
@@ -651,7 +699,7 @@
           "filename": "act2_b_epoch.png",
           "region": {
             "x": 277,
-            "y": 2241,
+            "y": 2413,
             "w": 272,
             "h": 168
           },
@@ -667,7 +715,7 @@
           "filename": "act3_b_epoch.png",
           "region": {
             "x": 553,
-            "y": 2241,
+            "y": 2413,
             "w": 272,
             "h": 168
           },
@@ -683,7 +731,7 @@
           "filename": "blitz_epoch.png",
           "region": {
             "x": 1,
-            "y": 2413,
+            "y": 2585,
             "w": 272,
             "h": 168
           },
@@ -699,7 +747,7 @@
           "filename": "colorless3_epoch.png",
           "region": {
             "x": 277,
-            "y": 2413,
+            "y": 2585,
             "w": 272,
             "h": 168
           },
@@ -712,25 +760,9 @@
           "pixel_hash": "b13d8a1dbb5dade2"
         },
         {
-          "filename": "defect2_epoch.png",
-          "region": {
-            "x": 553,
-            "y": 2413,
-            "w": 272,
-            "h": 168
-          },
-          "margin": {
-            "x": 0,
-            "y": 0,
-            "w": 0,
-            "h": 0
-          },
-          "pixel_hash": "73863f0c8cd16b75"
-        },
-        {
           "filename": "defect6_epoch.png",
           "region": {
-            "x": 1,
+            "x": 553,
             "y": 2585,
             "w": 272,
             "h": 168
@@ -746,8 +778,8 @@
         {
           "filename": "defect7_epoch.png",
           "region": {
-            "x": 277,
-            "y": 2585,
+            "x": 1,
+            "y": 2757,
             "w": 272,
             "h": 168
           },
@@ -762,8 +794,8 @@
         {
           "filename": "dread_epoch.png",
           "region": {
-            "x": 553,
-            "y": 2585,
+            "x": 277,
+            "y": 2757,
             "w": 272,
             "h": 168
           },
@@ -776,25 +808,9 @@
           "pixel_hash": "694f5cbbc0c84b26"
         },
         {
-          "filename": "event1_epoch.png",
-          "region": {
-            "x": 1,
-            "y": 2757,
-            "w": 272,
-            "h": 168
-          },
-          "margin": {
-            "x": 0,
-            "y": 0,
-            "w": 0,
-            "h": 0
-          },
-          "pixel_hash": "916e5c2b7e9706ce"
-        },
-        {
           "filename": "event2_epoch.png",
           "region": {
-            "x": 277,
+            "x": 553,
             "y": 2757,
             "w": 272,
             "h": 168
@@ -805,13 +821,13 @@
             "w": 0,
             "h": 0
           },
-          "pixel_hash": "f844ac2cd4d2d2d6"
+          "pixel_hash": "c582517ee7f54891"
         },
         {
           "filename": "fool1_epoch.png",
           "region": {
-            "x": 553,
-            "y": 2757,
+            "x": 1,
+            "y": 2929,
             "w": 272,
             "h": 168
           },
@@ -826,7 +842,7 @@
         {
           "filename": "fool2_epoch.png",
           "region": {
-            "x": 1,
+            "x": 277,
             "y": 2929,
             "w": 272,
             "h": 168
@@ -842,7 +858,7 @@
         {
           "filename": "fool3_epoch.png",
           "region": {
-            "x": 277,
+            "x": 553,
             "y": 2929,
             "w": 272,
             "h": 168
@@ -853,13 +869,13 @@
             "w": 0,
             "h": 0
           },
-          "pixel_hash": "451dfe4c2dbd28da"
+          "pixel_hash": "4c4ec67b55350251"
         },
         {
           "filename": "fool4_epoch.png",
           "region": {
-            "x": 553,
-            "y": 2929,
+            "x": 1,
+            "y": 3101,
             "w": 272,
             "h": 168
           },
@@ -874,7 +890,7 @@
         {
           "filename": "fool5_epoch.png",
           "region": {
-            "x": 1,
+            "x": 277,
             "y": 3101,
             "w": 272,
             "h": 168
@@ -890,7 +906,7 @@
         {
           "filename": "fool6_epoch.png",
           "region": {
-            "x": 277,
+            "x": 553,
             "y": 3101,
             "w": 272,
             "h": 168
@@ -906,8 +922,8 @@
         {
           "filename": "fool7_epoch.png",
           "region": {
-            "x": 553,
-            "y": 3101,
+            "x": 1,
+            "y": 3273,
             "w": 272,
             "h": 168
           },
@@ -922,7 +938,7 @@
         {
           "filename": "potion1_epoch.png",
           "region": {
-            "x": 1,
+            "x": 277,
             "y": 3273,
             "w": 272,
             "h": 168
@@ -938,22 +954,6 @@
         {
           "filename": "regent2_epoch.png",
           "region": {
-            "x": 277,
-            "y": 3273,
-            "w": 272,
-            "h": 168
-          },
-          "margin": {
-            "x": 0,
-            "y": 0,
-            "w": 0,
-            "h": 0
-          },
-          "pixel_hash": "36721ec6a0821890"
-        },
-        {
-          "filename": "regent3_epoch.png",
-          "region": {
             "x": 553,
             "y": 3273,
             "w": 272,
@@ -965,7 +965,7 @@
             "w": 0,
             "h": 0
           },
-          "pixel_hash": "da75f24224f0b291"
+          "pixel_hash": "36721ec6a0821890"
         },
         {
           "filename": "regent4_epoch.png",
@@ -1029,7 +1029,7 @@
             "w": 0,
             "h": 0
           },
-          "pixel_hash": "cd8e8d79ec0ac949"
+          "pixel_hash": "6a87158577cfcb8e"
         },
         {
           "filename": "relic4_epoch.png",

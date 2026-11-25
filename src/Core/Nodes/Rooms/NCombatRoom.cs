@@ -528,6 +528,15 @@ public partial class NCombatRoom : Control, IScreenContext, IRoomWithProceedButt
 		TaskHelper.RunSafely(RemoveCreatureWhenGone(node));
 	}
 
+	/// <summary>
+	/// CAREFUL! Only call this if you know what your doing.
+	/// </summary>
+	public void ForceFocusOnFirstAvailableCreature()
+	{
+		UpdateCreatureNavigation();
+		FocusedControlFromTopBar.TryGrabFocus();
+	}
+
 	private async Task RemoveCreatureWhenGone(NCreature node)
 	{
 		if (node.DeathAnimationTask != null)

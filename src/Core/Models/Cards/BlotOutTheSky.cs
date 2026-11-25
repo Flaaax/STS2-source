@@ -5,6 +5,7 @@ using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Factories;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
+using MegaCrit.Sts2.Core.Models.CardPools;
 
 namespace MegaCrit.Sts2.Core.Models.Cards;
 
@@ -19,9 +20,10 @@ public sealed class BlotOutTheSky : CardModel
 
 	protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
 	{
-		CardModel cardModel = CardFactory.GetDistinctForCombat(base.Owner, from c in base.Owner.Character.CardPool.GetUnlockedCards(base.Owner.UnlockState, base.Owner.RunState.CardMultiplayerConstraint)
+		IEnumerable<CardModel> cards = from c in ModelDb.CardPool<FoolCardPool>().GetUnlockedCards(base.Owner.UnlockState, base.Owner.RunState.CardMultiplayerConstraint)
 			where c.Tags.Contains(CardTag.Shoot)
-			select c, 1, base.Owner.RunState.Rng.CombatCardGeneration).FirstOrDefault();
+			select c;
+		CardModel cardModel = CardFactory.GetDistinctForCombat(base.Owner, cards, 1, base.Owner.RunState.Rng.CombatCardGeneration).FirstOrDefault();
 		if (cardModel != null)
 		{
 			cardModel.SetToFreeThisTurn();

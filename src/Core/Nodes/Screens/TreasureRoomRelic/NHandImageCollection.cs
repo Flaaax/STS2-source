@@ -194,6 +194,17 @@ public partial class NHandImageCollection : Control
 	}
 
 	/// <summary>
+	/// Allows hands to follow cursors after a new relic picking round started.
+	/// </summary>
+	public void AfterNewRelicPickingRoundStarted()
+	{
+		foreach (NHandImage hand in _hands)
+		{
+			hand.SetFrozenForRelicAwards(frozenForRelicAwards: false);
+		}
+	}
+
+	/// <summary>
 	/// Z-indexes hands to 1 so that they appear above the fight backdrop, modulates them to white regardless of whether
 	/// they belong to the local player, and adjusts their pivot in preparation for throwing RPS moves.
 	/// Note that should happen before DoFight is called, because the hands should already be z-index up as the fight

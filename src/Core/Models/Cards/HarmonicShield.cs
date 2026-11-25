@@ -23,8 +23,8 @@ public sealed class HarmonicShield : CardModel
 
 	protected override IEnumerable<DynamicVar> CanonicalVars => new global::_003C_003Ez__ReadOnlyArray<DynamicVar>(new DynamicVar[3]
 	{
-		new CalculationBaseVar(0m),
-		new CalculationExtraVar(5m),
+		new CalculationBaseVar(4m),
+		new CalculationExtraVar(4m),
 		new CalculatedBlockVar(ValueProp.Move).WithMultiplier((CardModel card, Creature? _) => MelodyCmd.MelodiesThisTurn(card.Owner))
 	});
 
@@ -41,6 +41,7 @@ public sealed class HarmonicShield : CardModel
 
 	protected override void OnUpgrade()
 	{
+		base.DynamicVars.CalculationBase.UpgradeValueBy(2m);
 		base.DynamicVars.CalculationExtra.UpgradeValueBy(2m);
 	}
 }

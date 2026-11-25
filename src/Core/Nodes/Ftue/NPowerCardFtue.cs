@@ -31,6 +31,8 @@ public partial class NPowerCardFtue : NFtue
 
 	private int _defaultZIndex;
 
+	protected override string SeenOnShowId => "power_card_ftue";
+
 	public override void _Ready()
 	{
 		_header = GetNode<MegaLabel>("FtuePopup/Header");

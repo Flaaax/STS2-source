@@ -95,7 +95,9 @@ public partial class NBlitzMerchantSlot : NMerchantSlot
 	protected override void CreateHoverTip()
 	{
 		HoverTipAlignment alignment = ((GetIndex() % 3 == 2) ? HoverTipAlignment.Left : HoverTipAlignment.Right);
-		NHoverTipSet.CreateAndShow(this, _blitzEntry.HoverTips)?.SetAlignment(_hitbox, alignment);
+		NHoverTipSet nHoverTipSet = NHoverTipSet.CreateAndShow(this, _blitzEntry.HoverTips);
+		nHoverTipSet?.SetAlignment(_hitbox, alignment);
+		nHoverTipSet?.SetFollowOwner();
 	}
 
 	public override void _ExitTree()

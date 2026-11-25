@@ -60,6 +60,11 @@ public partial class NPotionHolder : NClickableControl
 
 	public bool HasPotion => Potion != null;
 
+	/// <summary>
+	/// Just under the potion, wherever it is drawn: the potion belt draws it at 1x, the epoch unlock screen at 3x.
+	/// </summary>
+	private Vector2 HoverTipPosition => base.GlobalPosition + Vector2.Down * base.Size.Y * Mathf.Max(1.5f, base.Scale.Y);
+
 	public bool IsPotionUsable => _popup.IsUsable;
 
 	private static string ScenePath => SceneHelper.GetScenePath("/potions/potion_holder");
@@ -107,15 +112,13 @@ public partial class NPotionHolder : NClickableControl
 			NDebugAudioManager.Instance?.Play(Rng.Chaotic.NextItem(TmpSfx.PotionSlosh), 0.5f, PitchVariance.Large);
 			if (!GodotObject.IsInstanceValid(_popup) || _popup.IsMarkedForRemoval)
 			{
-				NHoverTipSet.CreateAndShow(this, Potion.Model.HoverTips, HoverTipAlignment.Center)?.SetGlobalPosition(base.GlobalPosition + Vector2.Down * base.Size.Y * Mathf.Max(1.5f, base.Scale.Y));
+				NHoverTipSet.CreateAndShow(this, Potion.Model.HoverTips)?.SetAlignmentBelow(HoverTipPosition);
 			}
 		}
 		else
 		{
 			_hoverTween.TweenProperty(_emptyIcon, "scale", _potionScale * 1.15f, 0.05);
-			NHoverTipSet nHoverTipSet = NHoverTipSet.CreateAndShow(this, EmptyHoverTip);
-			nHoverTipSet?.SetGlobalPosition(base.GlobalPosition + Vector2.Down * base.Size.Y * Mathf.Max(1.5f, base.Scale.Y));
-			nHoverTipSet?.SetAlignment(this, HoverTipAlignment.Center);
+			NHoverTipSet.CreateAndShow(this, EmptyHoverTip)?.SetAlignmentBelow(HoverTipPosition);
 		}
 		if (NControllerManager.Instance.IsUsingDirectionalNavigation)
 		{
@@ -242,9 +245,7 @@ public partial class NPotionHolder : NClickableControl
 		}));
 		if (base.IsFocused)
 		{
-			NHoverTipSet nHoverTipSet = NHoverTipSet.CreateAndShow(this, EmptyHoverTip);
-			nHoverTipSet?.SetGlobalPosition(base.GlobalPosition + Vector2.Down * base.Size.Y * 1.5f);
-			nHoverTipSet?.SetAlignment(this, HoverTipAlignment.Center);
+			NHoverTipSet.CreateAndShow(this, EmptyHoverTip)?.SetAlignmentBelow(HoverTipPosition);
 		}
 		_emptyPotionTween?.Kill();
 		_emptyPotionTween = CreateTween();

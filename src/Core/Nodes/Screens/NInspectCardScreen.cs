@@ -139,8 +139,8 @@ public partial class NInspectCardScreen : Control, IScreenContext
 		_rightButton.Enable();
 		_leftButton.Enable();
 		_upgradeTickbox.Enable();
-		NHotkeyManager.Instance.PushHotkeyPressedBinding(MegaInput.cancel, Close, 0L);
-		NHotkeyManager.Instance.PushHotkeyPressedBinding(MegaInput.pauseAndBack, Close, 0L);
+		NHotkeyManager.Instance.PushHotkeyPressedBinding(MegaInput.cancel, this, Close, 0L);
+		NHotkeyManager.Instance.PushHotkeyPressedBinding(MegaInput.pauseAndBack, this, Close, 0L);
 	}
 
 	public void Close()
@@ -166,8 +166,8 @@ public partial class NInspectCardScreen : Control, IScreenContext
 				base.Visible = false;
 				ActiveScreenContext.Instance.Update();
 			}));
-			NHotkeyManager.Instance.RemoveHotkeyPressedBinding(MegaInput.cancel, Close);
-			NHotkeyManager.Instance.RemoveHotkeyPressedBinding(MegaInput.pauseAndBack, Close);
+			NHotkeyManager.Instance.RemoveHotkeyPressedBinding(MegaInput.cancel, this, Close);
+			NHotkeyManager.Instance.RemoveHotkeyPressedBinding(MegaInput.pauseAndBack, this, Close);
 			NHotkeyManager.Instance.RemoveBlockingScreen(this);
 		}
 	}
@@ -239,7 +239,7 @@ public partial class NInspectCardScreen : Control, IScreenContext
 		{
 			if (cardModel2.IsUpgraded)
 			{
-				CardCmd.Downgrade(cardModel2);
+				CardCmd.RemoveAllUpgrades(cardModel2);
 			}
 			_card.Model = cardModel2;
 			_card.UpdateVisuals(PileType.None, CardPreviewMode.Normal);

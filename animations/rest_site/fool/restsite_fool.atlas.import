@@ -1,0 +1,16 @@
+[remap]
+
+importer="spine.atlas"
+type="SpineAtlasResource"
+uid="uid://b3x4ximxjnn87"
+path="res://.godot/imported/restsite_fool.atlas-84d59321b43486447591dbfe847d06ef.spatlas"
+
+[deps]
+
+source_file="res://animations/rest_site/fool/restsite_fool.atlas"
+dest_files=["res://.godot/imported/restsite_fool.atlas-84d59321b43486447591dbfe847d06ef.spatlas"]
+
+[params]
+
+normal_map_prefix="n"
+specular_map_prefix="s"

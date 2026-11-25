@@ -30,7 +30,7 @@ public sealed class ChoFirm : CardModel
 		}
 	}
 
-	protected override IEnumerable<DynamicVar> CanonicalVars => new global::_003C_003Ez__ReadOnlySingleElementList<DynamicVar>(new BlockVar(6m, ValueProp.Move));
+	protected override IEnumerable<DynamicVar> CanonicalVars => new global::_003C_003Ez__ReadOnlySingleElementList<DynamicVar>(new BlockVar(5m, ValueProp.Move));
 
 	public ChoFirm()
 		: base(1, CardType.Skill, CardRarity.Common, TargetType.Self)

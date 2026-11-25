@@ -23,6 +23,7 @@ using MegaCrit.Sts2.Core.Nodes.Screens.MainMenu;
 using MegaCrit.Sts2.Core.Rooms;
 using MegaCrit.Sts2.Core.Saves;
 using MegaCrit.Sts2.Core.TestSupport;
+using MegaCrit.Sts2.Core.Unlocks;
 
 namespace MegaCrit.Sts2.Core.Nodes.Screens.Bestiary;
 
@@ -492,11 +493,11 @@ public partial class NBestiary : NSubmenu
 	{
 		_filterContainer.FreeChildren();
 		AddFilter(null);
-		AddFilter(ModelDb.Character<Ironclad>());
-		AddFilter(ModelDb.Character<Silent>());
-		AddFilter(ModelDb.Character<Regent>());
-		AddFilter(ModelDb.Character<Necrobinder>());
-		AddFilter(ModelDb.Character<Defect>());
+		UnlockState unlockState = new UnlockState(SaveManager.Instance.Progress);
+		foreach (CharacterModel character in unlockState.Characters)
+		{
+			AddFilter(character);
+		}
 	}
 
 	private void AddFilter(CharacterModel? character)
@@ -750,6 +751,7 @@ public partial class NBestiary : NSubmenu
 				{
 					throw new InvalidOperationException($"Non-monster creature {creature} is in the bestiary!");
 				}
+				monster.BeforeAnimPlayedInCompendium(move.stateId);
 				monster.SetMoveImmediate((MoveState)monster.MoveStateMachine.States[move.stateId], forceTransition: true);
 				TaskHelper.RunSafely(monster.PerformMove());
 			}
@@ -763,6 +765,7 @@ public partial class NBestiary : NSubmenu
 			}
 			else if (move.animId != null)
 			{
+				creature.Entity.Monster?.BeforeAnimPlayedInCompendium(move.animId);
 				creature.Visuals.SpineBody?.GetAnimationState().SetAnimation(move.animId, loop: false);
 				if (move.animId != "die")
 				{
@@ -828,14 +831,14 @@ public partial class NBestiary : NSubmenu
 
 	private void EnableStatsModeHotkeys()
 	{
-		NHotkeyManager.Instance.PushHotkeyPressedBinding(_filterLeftHotkey, FilterLeft, 0L);
-		NHotkeyManager.Instance.PushHotkeyPressedBinding(_filterRightHotkey, FilterRight, 0L);
+		NHotkeyManager.Instance.PushHotkeyPressedBinding(_filterLeftHotkey, this, FilterLeft, 0L);
+		NHotkeyManager.Instance.PushHotkeyPressedBinding(_filterRightHotkey, this, FilterRight, 0L);
 	}
 
 	private void DisableStatsModeHotkeys()
 	{
-		NHotkeyManager.Instance.RemoveHotkeyPressedBinding(_filterLeftHotkey, FilterLeft);
-		NHotkeyManager.Instance.RemoveHotkeyPressedBinding(_filterRightHotkey, FilterRight);
+		NHotkeyManager.Instance.RemoveHotkeyPressedBinding(_filterLeftHotkey, this, FilterLeft);
+		NHotkeyManager.Instance.RemoveHotkeyPressedBinding(_filterRightHotkey, this, FilterRight);
 	}
 
 	private void FilterLeft()

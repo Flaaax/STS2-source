@@ -40,6 +40,11 @@ public sealed class SlipperyPower : PowerModel
 
 	public override decimal GetScaledAmountForMultiplayer(ICombatState combatState, Creature? applier, decimal amount, Creature target, CardModel? cardSource)
 	{
-		return amount * (decimal)combatState.Players.Count;
+		return GetScaledAmountForMultiplayer(combatState.Players.Count, amount);
+	}
+
+	public static decimal GetScaledAmountForMultiplayer(int playerCount, decimal amount)
+	{
+		return amount * (decimal)playerCount;
 	}
 }

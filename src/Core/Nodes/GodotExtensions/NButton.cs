@@ -131,8 +131,8 @@ public partial class NButton : NClickableControl
 				int num = ((array != null) ? Array.IndexOf(array, hotkeys[i]) : (-1));
 				long sequence = ((num >= 0) ? _removedPressedSequences[num] : 0);
 				long sequence2 = ((num >= 0) ? _removedReleasedSequences[num] : 0);
-				NHotkeyManager.Instance.PushHotkeyPressedBinding(hotkeys[i], base.OnPressHandler, sequence);
-				NHotkeyManager.Instance.PushHotkeyReleasedBinding(hotkeys[i], base.OnReleaseHandler, sequence2);
+				NHotkeyManager.Instance.PushHotkeyPressedBinding(hotkeys[i], this, base.OnPressHandler, sequence);
+				NHotkeyManager.Instance.PushHotkeyReleasedBinding(hotkeys[i], this, base.OnReleaseHandler, sequence2);
 			}
 		}
 		ForgetRemovedPriorities();
@@ -148,8 +148,8 @@ public partial class NButton : NClickableControl
 			long[] array2 = new long[hotkeys.Length];
 			for (int i = 0; i < hotkeys.Length; i++)
 			{
-				array[i] = NHotkeyManager.Instance.RemoveHotkeyPressedBinding(hotkeys[i], base.OnPressHandler);
-				array2[i] = NHotkeyManager.Instance.RemoveHotkeyReleasedBinding(hotkeys[i], base.OnReleaseHandler);
+				array[i] = NHotkeyManager.Instance.RemoveHotkeyPressedBinding(hotkeys[i], this, base.OnPressHandler);
+				array2[i] = NHotkeyManager.Instance.RemoveHotkeyReleasedBinding(hotkeys[i], this, base.OnReleaseHandler);
 			}
 			_removedHotkeys = hotkeys;
 			_removedPressedSequences = array;

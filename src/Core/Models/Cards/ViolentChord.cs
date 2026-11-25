@@ -13,7 +13,7 @@ public sealed class ViolentChord : CardModel
 {
 	protected override IEnumerable<IHoverTip> ExtraHoverTips => new global::_003C_003Ez__ReadOnlySingleElementList<IHoverTip>(HoverTipFactory.Static(StaticHoverTip.WahMelody));
 
-	protected override IEnumerable<DynamicVar> CanonicalVars => new global::_003C_003Ez__ReadOnlySingleElementList<DynamicVar>(new PowerVar<ViolentChordPower>(9m));
+	protected override IEnumerable<DynamicVar> CanonicalVars => new global::_003C_003Ez__ReadOnlySingleElementList<DynamicVar>(new PowerVar<ViolentChordPower>(7m));
 
 	public ViolentChord()
 		: base(1, CardType.Power, CardRarity.Uncommon, TargetType.Self)
@@ -28,6 +28,6 @@ public sealed class ViolentChord : CardModel
 
 	protected override void OnUpgrade()
 	{
-		base.DynamicVars["ViolentChordPower"].UpgradeValueBy(3m);
+		base.DynamicVars["ViolentChordPower"].UpgradeValueBy(2m);
 	}
 }

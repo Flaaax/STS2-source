@@ -1,4 +1,4 @@
-[gd_scene load_steps=6 format=3 uid="uid://cs7cq6bmyj54o"]
+[gd_scene load_steps=6 format=3 uid="uid://dfj08p0e4ui5x"]
 
 [ext_resource type="Script" uid="uid://ix402jx4q7uo" path="res://src/Core/Nodes/Screens/Bestiary/NBestiaryCharacterFilter.cs" id="1_8g03w"]
 [ext_resource type="Shader" uid="uid://c66gb6g7tup3n" path="res://shaders/hsv.gdshader" id="2_v0146"]

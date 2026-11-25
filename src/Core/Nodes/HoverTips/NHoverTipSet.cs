@@ -178,6 +178,8 @@ public partial class NHoverTipSet : Control
 		if (_followOwner && _owner != null)
 		{
 			base.GlobalPosition = _owner.GlobalPosition - _followOffset + _extraOffset;
+			CorrectVerticalOverflow();
+			CorrectHorizontalOverflow();
 		}
 	}
 
@@ -251,22 +253,35 @@ public partial class NHoverTipSet : Control
 	/// ie: top left side of the node, Top right side of the node</param>
 	public void SetAlignment(Control node, HoverTipAlignment alignment)
 	{
-		switch (alignment)
+		if (alignment != HoverTipAlignment.None)
 		{
-		case HoverTipAlignment.Center:
-			_textHoverTipContainer.Position = Vector2.Zero;
-			base.GlobalPosition = node.GlobalPosition + Vector2.Down * node.Size.Y * 1.5f;
-			_cardHoverTipContainer.GlobalPosition += Vector2.Down * _textHoverTipContainer.Size.Y;
-			_cardHoverTipContainer.LayoutResizeAndReposition(_cardHoverTipContainer.GlobalPosition, alignment);
-			break;
-		default:
 			SetAlignment(new Rect2(node.GlobalPosition, node.Size * node.Scale), alignment);
 			return;
-		case HoverTipAlignment.None:
-			break;
 		}
 		CorrectVerticalOverflow();
 		CorrectHorizontalOverflow();
+	}
+
+	/// <summary>
+	/// Hangs the tips below an item: the text tips at <paramref name="globalPosition" />, the card tips under them.
+	/// Card tips that do not fit under the text go beside it instead, as relic tips do (<see cref="M:MegaCrit.Sts2.Core.Nodes.HoverTips.NHoverTipSet.SetAlignmentForRelic(MegaCrit.Sts2.Core.Nodes.Relics.NRelic)" />),
+	/// so they never cover it. They go to the right of the text unless that runs off the screen.
+	/// </summary>
+	public void SetAlignmentBelow(Vector2 globalPosition)
+	{
+		base.GlobalPosition = globalPosition;
+		_textHoverTipContainer.Position = Vector2.Zero;
+		_cardHoverTipContainer.LayoutResizeAndReposition(globalPosition + Vector2.Down * _textHoverTipContainer.Size.Y, HoverTipAlignment.Right);
+		CorrectVerticalOverflow();
+		CorrectHorizontalOverflow();
+		Rect2 globalRect = _textHoverTipContainer.GetGlobalRect();
+		if (globalRect.Intersects(_cardHoverTipContainer.GetGlobalRect()))
+		{
+			float x = _cardHoverTipContainer.Size.X;
+			float x2 = ((globalRect.End.X + x <= NGame.Instance.GetViewportRect().Size.X) ? globalRect.End.X : (globalRect.Position.X - x));
+			_cardHoverTipContainer.GlobalPosition = new Vector2(x2, globalRect.Position.Y);
+			CorrectVerticalOverflow();
+		}
 	}
 
 	/// <summary>

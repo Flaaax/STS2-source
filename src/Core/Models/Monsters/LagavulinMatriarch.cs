@@ -20,6 +20,8 @@ namespace MegaCrit.Sts2.Core.Models.Monsters;
 
 public sealed class LagavulinMatriarch : MonsterModel
 {
+	public const string lagavulinCustomTrackName = "lagavulin_progress";
+
 	private const string _sleepMoveId = "SLEEP_MOVE";
 
 	public const string slashMoveId = "SLASH_MOVE";

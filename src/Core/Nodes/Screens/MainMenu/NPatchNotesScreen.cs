@@ -146,16 +146,18 @@ public partial class NPatchNotesScreen : Control, IScreenContext
 		}
 		LoadPatchNoteText(_patchNotePaths[_index]);
 		ActiveScreenContext.Instance.Update();
-		NHotkeyManager.Instance.PushHotkeyReleasedBinding(MegaInput.left, PreviousPatchNote, 0L);
-		NHotkeyManager.Instance.PushHotkeyReleasedBinding(MegaInput.right, NextPatchNote, 0L);
-		NHotkeyManager.Instance.PushHotkeyReleasedBinding(MegaInput.pauseAndBack, Close, 0L);
+		NHotkeyManager.Instance.AddBlockingScreen(this);
+		NHotkeyManager.Instance.PushHotkeyReleasedBinding(MegaInput.left, this, PreviousPatchNote, 0L);
+		NHotkeyManager.Instance.PushHotkeyReleasedBinding(MegaInput.right, this, NextPatchNote, 0L);
+		NHotkeyManager.Instance.PushHotkeyReleasedBinding(MegaInput.pauseAndBack, this, Close, 0L);
 	}
 
 	private void Close()
 	{
-		NHotkeyManager.Instance.RemoveHotkeyReleasedBinding(MegaInput.left, PreviousPatchNote);
-		NHotkeyManager.Instance.RemoveHotkeyReleasedBinding(MegaInput.right, NextPatchNote);
-		NHotkeyManager.Instance.RemoveHotkeyReleasedBinding(MegaInput.pauseAndBack, Close);
+		NHotkeyManager.Instance.RemoveBlockingScreen(this);
+		NHotkeyManager.Instance.RemoveHotkeyReleasedBinding(MegaInput.left, this, PreviousPatchNote);
+		NHotkeyManager.Instance.RemoveHotkeyReleasedBinding(MegaInput.right, this, NextPatchNote);
+		NHotkeyManager.Instance.RemoveHotkeyReleasedBinding(MegaInput.pauseAndBack, this, Close);
 		_patchNotesToggle.Disable();
 		_backButton.Disable();
 		NGame.Instance.MainMenu?.DisableBackstop();

@@ -17,7 +17,7 @@ public sealed class TheTower : CardModel
 	protected override IEnumerable<DynamicVar> CanonicalVars => new global::_003C_003Ez__ReadOnlyArray<DynamicVar>(new DynamicVar[3]
 	{
 		new CalculationBaseVar(0m),
-		new ExtraDamageVar(2m),
+		new ExtraDamageVar(1m),
 		new CalculatedDamageVar(ValueProp.Move).WithMultiplier((CardModel card, Creature? _) => card.Owner.RunState.TotalFloor)
 	});
 

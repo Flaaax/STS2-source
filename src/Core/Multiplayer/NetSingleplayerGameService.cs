@@ -62,6 +62,16 @@ public class NetSingleplayerGameService : INetGameService
 	{
 	}
 
+	/// <summary>
+	/// Raises <see cref="E:MegaCrit.Sts2.Core.Multiplayer.NetSingleplayerGameService.Disconnected" /> as if a connection had dropped. Singleplayer has no connection to lose, so
+	/// nothing in the game calls this. The `netdrop` console command does, so the lobby's disconnect handling can be
+	/// reproduced in one instance instead of two.
+	/// </summary>
+	public void SimulateConnectionLost(NetErrorInfo info)
+	{
+		this.Disconnected?.Invoke(info);
+	}
+
 	public ConnectionStats GetStatsForPeer(ulong peerId)
 	{
 		throw new NotImplementedException();

@@ -35,7 +35,7 @@ public sealed class Uproot : CardModel
 	protected override IEnumerable<DynamicVar> CanonicalVars => new global::_003C_003Ez__ReadOnlySingleElementList<DynamicVar>(new PowerVar<VulnerablePower>(3m));
 
 	public Uproot()
-		: base(1, CardType.Skill, CardRarity.Uncommon, TargetType.AnyEnemy)
+		: base(0, CardType.Skill, CardRarity.Uncommon, TargetType.AnyEnemy)
 	{
 	}
 

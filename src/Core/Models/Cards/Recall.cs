@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
-using MegaCrit.Sts2.Core.CardSelection;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
@@ -16,10 +15,16 @@ public sealed class Recall : CardModel
 {
 	protected override bool ShouldGlowGoldInternal => base.CombatState?.HittableEnemies.Any((Creature c) => ArrowCmd.CreatureIsImpaledByPlayersArrow(c, base.Owner)) ?? false;
 
+	public override IEnumerable<CardKeyword> CanonicalKeywords => new global::_003C_003Ez__ReadOnlyArray<CardKeyword>(new CardKeyword[2]
+	{
+		CardKeyword.Exhaust,
+		CardKeyword.Retain
+	});
+
 	protected override IEnumerable<IHoverTip> ExtraHoverTips => new global::_003C_003Ez__ReadOnlySingleElementList<IHoverTip>(HoverTipFactory.FromPower<ImpaledPower>());
 
 	public Recall()
-		: base(1, CardType.Skill, CardRarity.Common, TargetType.AnyEnemy)
+		: base(0, CardType.Skill, CardRarity.Common, TargetType.AnyEnemy)
 	{
 	}
 
@@ -32,16 +37,11 @@ public sealed class Recall : CardModel
 			{
 				await ArrowCmd.DislodgeArrow(cardPlay.Target, cardPlay.Player, choiceContext, this);
 			}
-			CardModel cardModel = (await CardSelectCmd.FromCombatPile(prefs: new CardSelectorPrefs(base.SelectionScreenPrompt, 1), context: choiceContext, pile: PileType.Discard.GetPile(base.Owner), player: base.Owner)).FirstOrDefault();
-			if (cardModel != null)
-			{
-				await CardPileCmd.Add(cardModel, PileType.Draw, CardPilePosition.Top);
-			}
 		}
 	}
 
 	protected override void OnUpgrade()
 	{
-		base.EnergyCost.UpgradeBy(-1);
+		RemoveKeyword(CardKeyword.Exhaust);
 	}
 }

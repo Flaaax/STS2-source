@@ -16,7 +16,7 @@ public sealed class Death : CardModel
 
 	protected override IEnumerable<IHoverTip> ExtraHoverTips => new global::_003C_003Ez__ReadOnlySingleElementList<IHoverTip>(HoverTipFactory.FromPower<DoomPower>());
 
-	protected override IEnumerable<DynamicVar> CanonicalVars => new global::_003C_003Ez__ReadOnlySingleElementList<DynamicVar>(new PowerVar<DoomPower>(75m));
+	protected override IEnumerable<DynamicVar> CanonicalVars => new global::_003C_003Ez__ReadOnlySingleElementList<DynamicVar>(new PowerVar<DoomPower>(66m));
 
 	public Death()
 		: base(0, CardType.Skill, CardRarity.Token, TargetType.AnyEnemy)
@@ -32,6 +32,6 @@ public sealed class Death : CardModel
 
 	protected override void OnUpgrade()
 	{
-		base.DynamicVars.Doom.UpgradeValueBy(24m);
+		base.DynamicVars.Doom.UpgradeValueBy(15m);
 	}
 }

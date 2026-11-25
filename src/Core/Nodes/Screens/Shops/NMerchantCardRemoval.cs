@@ -96,6 +96,7 @@ public partial class NMerchantCardRemoval : NMerchantSlot
 			nHoverTipSet.GlobalPosition = base.GlobalPosition;
 			bool flag = base.GlobalPosition.X > GetViewport().GetVisibleRect().Size.X * 0.5f;
 			nHoverTipSet.SetAlignment(GetHoveredHitboxGlobalRect(), flag ? HoverTipAlignment.Left : HoverTipAlignment.Right);
+			nHoverTipSet.SetFollowOwner();
 		}
 	}
 

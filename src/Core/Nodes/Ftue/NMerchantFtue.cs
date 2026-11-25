@@ -32,6 +32,8 @@ public partial class NMerchantFtue : NFtue
 
 	private int _defaultZIndex;
 
+	protected override string SeenOnShowId => "merchant_ftue";
+
 	public override void _Ready()
 	{
 		_header = GetNode<MegaLabel>("FtuePopup/Header");

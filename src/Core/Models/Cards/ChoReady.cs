@@ -21,7 +21,7 @@ public sealed class ChoReady : CardModel
 
 	protected override IEnumerable<DynamicVar> CanonicalVars => new global::_003C_003Ez__ReadOnlyArray<DynamicVar>(new DynamicVar[2]
 	{
-		new BlockVar(8m, ValueProp.Move),
+		new BlockVar(7m, ValueProp.Move),
 		new PowerVar<AimPower>(3m)
 	});
 
@@ -41,7 +41,7 @@ public sealed class ChoReady : CardModel
 
 	protected override void OnUpgrade()
 	{
-		base.DynamicVars.Block.UpgradeValueBy(3m);
-		base.DynamicVars["AimPower"].UpgradeValueBy(2m);
+		base.DynamicVars.Block.UpgradeValueBy(2m);
+		base.DynamicVars["AimPower"].UpgradeValueBy(1m);
 	}
 }

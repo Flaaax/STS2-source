@@ -32,7 +32,9 @@ public sealed class UnmovablePower : PowerModel
 		{
 			return 1m;
 		}
-		int num = CombatManager.Instance.History.Entries.OfType<BlockGainedEntry>().Count((BlockGainedEntry e) => e.HappenedThisTurn(base.CombatState) && e.CardPlay != null && e.CardPlay.Player.Creature == base.Owner && e.Props.IsCardOrMonsterMove() && e.CardPlay != cardPlay);
+		int num = (from e in CombatManager.Instance.History.Entries.OfType<BlockGainedEntry>()
+			where e.HappenedThisTurn(base.CombatState) && e.CardPlay != null && e.CardPlay.Player.Creature == base.Owner && e.Props.IsCardOrMonsterMove() && e.CardPlay != cardPlay
+			select e).DistinctBy((BlockGainedEntry e) => e.CardPlay).Count();
 		if (num >= base.Amount)
 		{
 			return 1m;

@@ -264,7 +264,7 @@
           "pixel_hash": "4b3ea3e9c29c4e4c"
         },
         {
-          "filename": "conductors_baton_small_stroke.png",
+          "filename": "conductors_baton.png",
           "region": {
             "x": 1540,
             "y": 4,
@@ -1000,7 +1000,7 @@
           "pixel_hash": "82d906e7c3f13862"
         },
         {
-          "filename": "ocarina_small_stroke.png",
+          "filename": "ocarina.png",
           "region": {
             "x": 388,
             "y": 196,
@@ -1304,7 +1304,7 @@
           "pixel_hash": "5b7188d52465e4ff"
         },
         {
-          "filename": "storyteller_small_stroke.png",
+          "filename": "storyteller.png",
           "region": {
             "x": 2212,
             "y": 196,
@@ -1480,7 +1480,7 @@
           "pixel_hash": "e903e6d807856305"
         },
         {
-          "filename": "whittling_knife_small_stroke.png",
+          "filename": "whittling_knife.png",
           "region": {
             "x": 484,
             "y": 292,
@@ -1912,7 +1912,7 @@
           "pixel_hash": "79d46756a7497061"
         },
         {
-          "filename": "twine_small_stroke.png",
+          "filename": "twine.png",
           "region": {
             "x": 280,
             "y": 388,
@@ -2248,7 +2248,7 @@
           "pixel_hash": "45dcaef6f807409a"
         },
         {
-          "filename": "bizarre_lamp_small_stroke.png",
+          "filename": "bizarre_lamp.png",
           "region": {
             "x": 2212,
             "y": 388,
@@ -3272,7 +3272,7 @@
           "pixel_hash": "533e0ab45167b401"
         },
         {
-          "filename": "fertilizer_small_stroke.png",
+          "filename": "fertilizer.png",
           "region": {
             "x": 2052,
             "y": 580,
@@ -4776,7 +4776,7 @@
           "pixel_hash": "d6409db7d2b2aa56"
         },
         {
-          "filename": "exercise_mat_small_stroke.png",
+          "filename": "exercise_mat.png",
           "region": {
             "x": 1008,
             "y": 860,

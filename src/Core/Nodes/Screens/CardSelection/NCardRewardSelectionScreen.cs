@@ -288,7 +288,6 @@ public partial class NCardRewardSelectionScreen : Control, IOverlayScreen, IScre
 			if (nGridCardHolder != null)
 			{
 				NModalContainer.Instance.Add(NPowerCardFtue.Create(nGridCardHolder));
-				SaveManager.Instance.MarkFtueAsComplete("power_card_ftue");
 			}
 		}
 	}

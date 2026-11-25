@@ -22,7 +22,7 @@ public sealed class KiVersePower : PowerModel
 		{
 			return playCount;
 		}
-		if (!card.Tags.Contains(CardTag.Wah) && !card.Tags.Contains(CardTag.Cho) && !card.Tags.Contains(CardTag.Ki))
+		if (!card.Tags.Contains(CardTag.Wah) && !card.Tags.Contains(CardTag.Cho))
 		{
 			return playCount;
 		}

@@ -32,7 +32,7 @@ public sealed class DampenPower : PowerModel
 		foreach (CardModel item in enumerable)
 		{
 			GetInternalData<Data>().downgradedCardsToOldUpgradeLevels.Add(item, item.CurrentUpgradeLevel);
-			CardCmd.Downgrade(item);
+			CardCmd.RemoveAllUpgrades(item);
 		}
 		Flash();
 		return Task.CompletedTask;

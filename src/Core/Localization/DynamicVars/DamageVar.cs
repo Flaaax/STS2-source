@@ -1,4 +1,6 @@
 using System.Collections.Generic;
+using System.Linq;
+using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Hooks;
@@ -41,6 +43,11 @@ public class DamageVar : DynamicVar
 		if (runGlobalHooks)
 		{
 			num = Hook.ModifyDamage(card.Owner.RunState, card.CombatState, target, card.Owner.Creature, base.BaseValue, Props, card, null, ModifyDamageHookType.All, previewMode, out IEnumerable<AbstractModel> _);
+			if (target != null)
+			{
+				List<DamageResult> damageResultsPreview = CreatureCmd.GetDamageResultsPreview(card.Owner.RunState, card.CombatState, target, num, Props, card.Owner.Creature, card);
+				num = damageResultsPreview.Sum((DamageResult d) => d.TotalDamage + d.OverkillDamage);
+			}
 		}
 		base.PreviewValue = num;
 	}

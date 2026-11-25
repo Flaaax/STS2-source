@@ -1,40 +1,35 @@
 restsite_osty.png
-size:1097,599
+size:279,598
 filter:Linear,Linear
-scale:0.817
+scale:0.41
 cast shadow
-bounds:549,231,366,254
-offsets:0,10,366,264
-rotate:90
+bounds:2,192,184,127
+offsets:0,5,184,132
 flame
-bounds:276,210,387,271
-offsets:0,0,387,273
-rotate:90
+bounds:2,321,194,136
+offsets:0,0,194,137
 hand base
-bounds:954,229,236,141
-offsets:2,0,238,141
+bounds:198,339,118,71
+offsets:1,0,119,71
 rotate:90
 highlight
-bounds:587,7,337,222
+bounds:2,78,169,112
 index finger
-bounds:276,2,156,206
-offsets:1,1,158,207
+bounds:198,233,79,104
 index_shadz
-bounds:805,475,60,122
-offsets:0,1,60,123
-middle finger
-bounds:805,250,147,215
-offsets:0,1,148,216
-osty shadow
-bounds:2,47,550,272
-offsets:5,2,556,275
+bounds:171,13,30,62
 rotate:90
+middle finger
+bounds:188,123,74,108
+osty shadow
+bounds:2,459,275,137
+offsets:3,1,279,138
 pinky
-bounds:926,467,151,130
-offsets:0,0,153,130
+bounds:93,11,76,65
+offsets:0,0,77,65
 ring finger
-bounds:434,21,151,187
-offsets:1,0,152,187
+bounds:173,45,76,94
+rotate:90
 thumb
-bounds:926,52,147,175
-offsets:0,1,147,176
+bounds:2,2,74,89
+rotate:90

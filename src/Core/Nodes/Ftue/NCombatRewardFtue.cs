@@ -30,6 +30,8 @@ public partial class NCombatRewardFtue : NFtue
 
 	private int _defaultZIndex;
 
+	protected override string SeenOnShowId => "combat_reward_ftue";
+
 	public override void _Ready()
 	{
 		_header = GetNode<MegaLabel>("FtuePopup/Header");

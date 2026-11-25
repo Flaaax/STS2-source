@@ -260,7 +260,7 @@ public partial class NCustomRunScreen : NSubmenu, IStartRunLobbyListener, IChara
 		{
 			RefreshButtonSelectionForPlayer(player);
 		}
-		NHotkeyManager.Instance.PushHotkeyPressedBinding(ModifiersHotkey, TryFocusOnModifiersList, 0L);
+		NHotkeyManager.Instance.PushHotkeyPressedBinding(ModifiersHotkey, this, TryFocusOnModifiersList, 0L);
 	}
 
 	public override void OnSubmenuClosed()
@@ -268,12 +268,13 @@ public partial class NCustomRunScreen : NSubmenu, IStartRunLobbyListener, IChara
 		base.OnSubmenuClosed();
 		_confirmButton.Disable();
 		_remotePlayerContainer.Cleanup();
+		_ascensionPanel.Cleanup();
 		if (_lobby.NetService.Type.IsMultiplayer())
 		{
 			PlatformUtil.SetRichPresence("MAIN_MENU", null, null);
 		}
 		CleanUpLobby(disconnectSession: true);
-		NHotkeyManager.Instance.RemoveHotkeyPressedBinding(ModifiersHotkey, TryFocusOnModifiersList);
+		NHotkeyManager.Instance.RemoveHotkeyPressedBinding(ModifiersHotkey, this, TryFocusOnModifiersList);
 	}
 
 	private void OnRandomizePressed(NButton _)
@@ -557,6 +558,8 @@ public partial class NCustomRunScreen : NSubmenu, IStartRunLobbyListener, IChara
 	public void BeginRun(string seed, List<ActModel> acts, IReadOnlyList<ModifierModel> modifiers)
 	{
 		NAudioManager.Instance?.StopMusic();
+		_ascensionPanel.Cleanup();
+		_ascensionPanel.Disable();
 		_confirmButton.Disable();
 		_unreadyButton.Disable();
 		if (_lobby.NetService.Type == NetGameType.Singleplayer)

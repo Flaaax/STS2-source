@@ -1,6 +1,8 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using MegaCrit.Sts2.Core.Combat;
+using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Hooks;
@@ -61,7 +63,13 @@ public class CalculatedDamageVar : CalculatedVar
 		if (runGlobalHooks)
 		{
 			ICombatState combatState = card.CombatState ?? card.Owner.Creature.CombatState;
-			base.PreviewValue = Hook.ModifyDamage(card.Owner.RunState, combatState, target, IsFromOsty ? card.Owner.Osty : card.Owner.Creature, num, Props, card, null, ModifyDamageHookType.All, previewMode, out IEnumerable<AbstractModel> _);
+			num = Hook.ModifyDamage(card.Owner.RunState, combatState, target, IsFromOsty ? card.Owner.Osty : card.Owner.Creature, num, Props, card, null, ModifyDamageHookType.All, previewMode, out IEnumerable<AbstractModel> _);
+			if (target != null)
+			{
+				List<DamageResult> damageResultsPreview = CreatureCmd.GetDamageResultsPreview(card.Owner.RunState, card.CombatState, target, num, Props, card.Owner.Creature, card);
+				num = damageResultsPreview.Sum((DamageResult d) => d.TotalDamage + d.OverkillDamage);
+			}
+			base.PreviewValue = Math.Max(num, 0m);
 		}
 		else if (!card.IsEnchantmentPreview)
 		{
@@ -70,9 +78,8 @@ public class CalculatedDamageVar : CalculatedVar
 				num += enchantment.EnchantDamageAdditive(num, Props);
 				num *= enchantment.EnchantDamageMultiplicative(num, Props);
 			}
-			base.PreviewValue = num;
+			base.PreviewValue = Math.Max(num, 0m);
 		}
-		base.PreviewValue = Math.Max(base.PreviewValue, 0m);
 	}
 
 	protected override DynamicVar GetExtraVar()

@@ -1103,6 +1103,19 @@ public class ProgressSaveManager
 		}
 	}
 
+	/// <summary>
+	/// Makes a seen FTUE or one-time popup show again. Debug tooling only: the <c>unsee-popup</c> console command and
+	/// the scenario runner's <c>--show-popups</c> use it to reach popups that a profile has already dismissed.
+	/// </summary>
+	public void UnmarkFtueAsComplete(string ftueId)
+	{
+		if (Progress.UnmarkFtueAsComplete(ftueId))
+		{
+			Log.Info("Ftue " + ftueId + " marked unseen");
+			SaveProgress();
+		}
+	}
+
 	public void SetFtuesEnabled(bool enabled)
 	{
 		if (Progress.EnableFtues != enabled)

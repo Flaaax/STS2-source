@@ -84,6 +84,11 @@ public sealed class PlatingPower : PowerModel
 
 	public override decimal GetScaledAmountForMultiplayer(ICombatState combatState, Creature? applier, decimal amount, Creature target, CardModel? cardSource)
 	{
-		return (decimal)((combatState.Players.Count - 1) * 2 + 1) * amount;
+		return GetScaledAmountForMultiplayer(combatState.Players.Count, amount);
+	}
+
+	public static decimal GetScaledAmountForMultiplayer(int playerCount, decimal amount)
+	{
+		return (decimal)((playerCount - 1) * 2 + 1) * amount;
 	}
 }

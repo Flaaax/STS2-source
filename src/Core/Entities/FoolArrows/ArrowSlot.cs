@@ -24,11 +24,6 @@ public class ArrowSlot
 		}
 	}
 
-	/// <summary>
-	/// This is important to get Quietus to work correctly.
-	/// </summary>
-	public bool DestroyAfterImpaled { get; set; }
-
 	public event Action? ArrowStatusUpdated;
 
 	public ArrowSlot(Player owner)

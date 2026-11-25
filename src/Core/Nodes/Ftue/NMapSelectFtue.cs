@@ -31,6 +31,8 @@ public partial class NMapSelectFtue : NFtue
 
 	private int _defaultZIndex;
 
+	protected override string SeenOnShowId => "map_select_ftue";
+
 	public override void _Ready()
 	{
 		_header = GetNode<MegaLabel>("%Header");

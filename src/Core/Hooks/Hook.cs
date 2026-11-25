@@ -66,6 +66,18 @@ public static class Hook
 	}
 
 	/// <summary>
+	/// See <see cref="M:MegaCrit.Sts2.Core.Models.AbstractModel.BeforeActEntered" />.
+	/// </summary>
+	public static async Task BeforeActEntered(IRunState runState)
+	{
+		foreach (AbstractModel model in runState.IterateHookListeners(null))
+		{
+			await model.BeforeActEntered();
+			model.InvokeExecutionFinished();
+		}
+	}
+
+	/// <summary>
 	/// See <see cref="M:MegaCrit.Sts2.Core.Models.AbstractModel.AfterActEntered" />.
 	/// </summary>
 	public static async Task AfterActEntered(IRunState runState)

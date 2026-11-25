@@ -204,7 +204,6 @@ public partial class NCharacterSelectScreen : NSubmenu, IStartRunLobbyListener, 
 		}
 		_randomCharacterButton = _charSelectButtonScene.Instantiate<NCharacterSelectButton>(PackedScene.GenEditState.Disabled);
 		_charButtonContainer.AddChildSafely(_randomCharacterButton);
-		_randomCharacterButton.InitAsRandom(this);
 		UpdateRandomCharacterVisibility();
 		List<NCharacterSelectButton> list = (from c in _charButtonContainer.GetChildren().OfType<NCharacterSelectButton>()
 			where c.Visible
@@ -275,6 +274,7 @@ public partial class NCharacterSelectScreen : NSubmenu, IStartRunLobbyListener, 
 	public override void OnSubmenuOpened()
 	{
 		base.OnSubmenuOpened();
+		_randomCharacterButton.InitAsRandom(this);
 		foreach (NCharacterSelectButton item in _charButtonContainer.GetChildren().OfType<NCharacterSelectButton>())
 		{
 			if (!item.IsLocked)
@@ -593,6 +593,7 @@ public partial class NCharacterSelectScreen : NSubmenu, IStartRunLobbyListener, 
 				_relicDescription.Text = string.Empty;
 			}
 			_lobby.SetLocalCharacter(character);
+			_ascensionPanel.RefreshVisibility(hideManually: false);
 			if (!_lobby.NetService.Type.IsMultiplayer())
 			{
 				_ascensionPanel.AnimIn();
@@ -627,7 +628,7 @@ public partial class NCharacterSelectScreen : NSubmenu, IStartRunLobbyListener, 
 				_relicTitle.Text = string.Empty;
 				_relicDescription.Text = string.Empty;
 			}
-			_ascensionPanel.Visible = false;
+			_ascensionPanel.RefreshVisibility(hideManually: true);
 		}
 		foreach (NCharacterSelectButton item in _charButtonContainer.GetChildren().OfType<NCharacterSelectButton>())
 		{

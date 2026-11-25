@@ -1,5 +1,7 @@
 using System.Collections.Generic;
+using System.Linq;
 using MegaCrit.Sts2.Core.Combat;
+using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Hooks;
@@ -46,6 +48,11 @@ public class OstyDamageVar : DynamicVar
 		{
 			ICombatState combatState = card.CombatState ?? card.Owner.Creature.CombatState;
 			num = Hook.ModifyDamage(card.Owner.RunState, combatState, target, card.Owner.Osty, base.BaseValue, Props, card, null, ModifyDamageHookType.All, previewMode, out IEnumerable<AbstractModel> _);
+			if (target != null)
+			{
+				List<DamageResult> damageResultsPreview = CreatureCmd.GetDamageResultsPreview(card.Owner.RunState, card.CombatState, target, num, Props, card.Owner.Creature, card);
+				num = damageResultsPreview.Sum((DamageResult d) => d.TotalDamage + d.OverkillDamage);
+			}
 		}
 		base.PreviewValue = num;
 	}

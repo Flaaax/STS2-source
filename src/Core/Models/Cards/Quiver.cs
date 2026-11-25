@@ -15,7 +15,7 @@ public sealed class Quiver : CardModel
 	protected override IEnumerable<DynamicVar> CanonicalVars => new global::_003C_003Ez__ReadOnlySingleElementList<DynamicVar>(new RepeatVar(1));
 
 	public Quiver()
-		: base(1, CardType.Power, CardRarity.Rare, TargetType.Self)
+		: base(1, CardType.Power, CardRarity.Uncommon, TargetType.Self)
 	{
 	}
 
@@ -30,6 +30,6 @@ public sealed class Quiver : CardModel
 
 	protected override void OnUpgrade()
 	{
-		base.DynamicVars.Repeat.UpgradeValueBy(1m);
+		AddKeyword(CardKeyword.Innate);
 	}
 }

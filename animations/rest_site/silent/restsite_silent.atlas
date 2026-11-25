@@ -1,49 +1,56 @@
 restsite_silent.png
-size:348,1041
+size:1062,240
 filter:Linear,Linear
-scale:0.6
+scale:0.505
 bod
-bounds:201,228,136,138
-offsets:94,176,251,317
-rotate:90
+bounds:812,2,115,117
+offsets:79,148,211,267
 bottom drapery
-bounds:68,15,88,131
+bounds:2,3,74,111
 rotate:90
 cast shadow
-bounds:2,454,189,367
-offsets:0,0,194,367
-hair
-bounds:282,101,64,125
-head
-bounds:163,105,117,121
-offsets:0,1,118,122
-highlights
-bounds:2,105,159,347
-hood top
-bounds:250,918,96,121
-offsets:0,1,96,122
-l arm 1
-bounds:193,660,45,161
-offsets:1,0,47,162
-l arm 2
-bounds:193,571,34,87
-offsets:0,1,34,89
-l leg
-bounds:240,557,103,164
-offsets:0,3,103,167
-leg draps
-bounds:2,2,64,101
-offsets:1,1,65,103
-r arm
-bounds:250,723,94,193
-offsets:2,0,96,195
-r leg
-bounds:193,366,189,139
-offsets:0,0,190,139
+bounds:2,79,159,309
+offsets:0,0,164,309
 rotate:90
+hair
+bounds:582,2,54,106
+rotate:90
+head
+bounds:478,4,98,102
+offsets:0,1,99,103
+rotate:90
+highlights
+bounds:313,104,134,292
+rotate:90
+hood top
+bounds:929,18,80,102
+offsets:0,1,81,103
+rotate:90
+l arm 1
+bounds:115,39,38,135
+offsets:1,0,40,136
+rotate:90
+l arm 2
+bounds:115,9,28,74
+offsets:0,0,28,75
+rotate:90
+l leg
+bounds:973,100,87,138
+offsets:0,3,87,141
+leg draps
+bounds:690,2,54,85
+offsets:1,1,55,87
+rotate:90
+r arm
+bounds:313,23,79,163
+offsets:2,0,81,164
+rotate:90
+r leg
+bounds:812,121,159,117
+offsets:0,0,160,117
 shadow
-bounds:2,823,246,216
-offsets:4,3,251,221
+bounds:607,58,203,180
+offsets:7,4,211,186
 skull
-bounds:201,38,68,65
-offsets:3,0,71,65
+bounds:252,22,58,55
+offsets:2,0,60,55
