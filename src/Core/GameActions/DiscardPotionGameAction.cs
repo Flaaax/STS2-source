@@ -40,8 +40,8 @@ public class DiscardPotionGameAction : GameAction
 	/// True if the player discarded a potion in combat, false otherwise.
 	/// The player may discard a potion at any time. However, there's a specific situation in which order of GameAction
 	/// enqueues matters when out-of-combat: if the player discards a potion post-combat while another player is still
-	/// executing the player turn. If the action is set to GameActionType.Any, it will be executed during combat, before
-	/// the enemy turn.
+	/// executing the player turn. The discard then arrives on that player's machine during combat, and
+	/// ActionQueueSynchronizer holds it until their combat ends.
 	/// </summary>
 	public bool WasEnqueuedInCombat { get; }
 

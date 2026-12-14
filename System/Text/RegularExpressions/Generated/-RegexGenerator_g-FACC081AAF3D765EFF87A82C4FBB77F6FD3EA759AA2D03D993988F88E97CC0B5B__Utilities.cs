@@ -14,6 +14,8 @@ internal static class _003CRegexGenerator_g_003EFACC081AAF3D765EFF87A82C4FBB77F6
 
 	internal static readonly SearchValues<char> s_asciiLettersAndDigits = SearchValues.Create("0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz");
 
+	internal static readonly SearchValues<char> s_asciiWordChars = SearchValues.Create("0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrstuvwxyz");
+
 	internal static readonly SearchValues<char> s_ascii_FF03FEFFFF8700000000 = SearchValues.Create("0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_");
 
 	internal static readonly SearchValues<string> s_indexOfString_76561_Ordinal;
@@ -49,6 +51,29 @@ internal static class _003CRegexGenerator_g_003EFACC081AAF3D765EFF87A82C4FBB77F6
 			return (0x4013F & (1 << (int)CharUnicodeInfo.GetUnicodeCategory(ch))) != 0;
 		}
 		return (readOnlySpan[num] & (1 << (ch & 7))) != 0;
+	}
+
+	[MethodImpl(MethodImplOptions.AggressiveInlining)]
+	internal static void StackPush(ref int[] stack, ref int pos, int arg0, int arg1)
+	{
+		int[] array = stack;
+		int num = pos;
+		if ((uint)(num + 1) < (uint)array.Length)
+		{
+			array[num] = arg0;
+			array[num + 1] = arg1;
+			pos += 2;
+		}
+		else
+		{
+			WithResize(ref stack, ref pos, arg0, arg1);
+		}
+		[MethodImpl(MethodImplOptions.NoInlining)]
+		static void WithResize(ref int[] reference, ref int reference2, int arg2, int arg3)
+		{
+			Array.Resize(ref reference, (reference2 + 1) * 2);
+			StackPush(ref reference, ref reference2, arg2, arg3);
+		}
 	}
 
 	static _003CRegexGenerator_g_003EFACC081AAF3D765EFF87A82C4FBB77F6FD3EA759AA2D03D993988F88E97CC0B5B__Utilities()

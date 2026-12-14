@@ -1,16 +1,53 @@
-[gd_scene load_steps=3 format=3 uid="uid://bnmyi6dxh0c0g"]
+[gd_scene load_steps=10 format=3 uid="uid://bnmyi6dxh0c0g"]
 
 [ext_resource type="Script" uid="uid://cghtlla3sw0po" path="res://src/Core/Nodes/Combat/NCreatureVisuals.cs" id="1_d723a"]
 [ext_resource type="SpineSkeletonDataResource" uid="uid://b8waj4ndyc5wa" path="res://animations/monsters/wuppy/wuppy_skel_data.tres" id="2_d723a"]
+[ext_resource type="Texture2D" uid="uid://b2i5ldnfqap5e" path="res://images/packed/vfx/generic/sparkle_2.png" id="2_l6pcc"]
+[ext_resource type="Script" uid="uid://bev3sx60k5exs" path="res://src/Core/Nodes/Vfx/NWuppyVfx.cs" id="4_yssbr"]
+
+[sub_resource type="Curve" id="Curve_yssbr"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.26126128, 0.25619125), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_pu80u"]
+curve = SubResource("Curve_yssbr")
+
+[sub_resource type="Curve" id="Curve_p3sxk"]
+_data = [Vector2(0.002252251, 0.034158826), 0.0, 26.288643, 0, 0, Vector2(0.08108109, 1), 0.0, 0.0, 0, 0, Vector2(0.3490991, 1), 0.0, 0.0, 0, 0, Vector2(0.48873878, 0.8334756), 0.0, 0.0, 0, 0, Vector2(0.6103604, 1), 0.0, 0.0, 0, 0, Vector2(0.722973, 0.63919723), 0.0, 0.0, 0, 0, Vector2(0.8288289, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), -14.88216, 0.0, 0, 0]
+point_count = 8
+
+[sub_resource type="CurveTexture" id="CurveTexture_yrmb5"]
+curve = SubResource("Curve_p3sxk")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_3tlqt"]
+lifetime_randomness = 0.2
+particle_flag_disable_z = true
+direction = Vector3(0, -1, 0)
+spread = 90.0
+radial_velocity_min = 99.99998
+radial_velocity_max = 799.99994
+radial_velocity_curve = SubResource("CurveTexture_pu80u")
+gravity = Vector3(0, 50, 0)
+scale_min = 0.19999999
+scale_max = 0.29999998
+scale_curve = SubResource("CurveTexture_yrmb5")
 
 [node name="Wuppy" type="Node2D"]
 script = ExtResource("1_d723a")
 metadata/_edit_group_ = true
 
+[node name="Particles" type="GPUParticles2D" parent="."]
+position = Vector2(-4, -156)
+amount = 15
+texture = ExtResource("2_l6pcc")
+explosiveness = 1.0
+fixed_fps = 0
+process_material = SubResource("ParticleProcessMaterial_3tlqt")
+
 [node name="Visuals" type="SpineSprite" parent="."]
 skeleton_data_res = ExtResource("2_d723a")
 preview_skin = "Default"
-preview_animation = "idle_loop"
+preview_animation = "revive"
 preview_frame = false
 preview_time = 0.47
 unique_name_in_owner = true
@@ -22,6 +59,10 @@ bone_name = "height_adjust"
 unique_name_in_owner = true
 show_behind_parent = true
 position = Vector2(200, 0)
+
+[node name="NWuppyVfx" type="Node2D" parent="Visuals"]
+show_behind_parent = true
+script = ExtResource("4_yssbr")
 
 [node name="Bounds" type="Control" parent="."]
 unique_name_in_owner = true

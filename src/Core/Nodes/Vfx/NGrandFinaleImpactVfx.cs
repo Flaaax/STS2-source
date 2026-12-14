@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.Threading;
 using System.Threading.Tasks;
 using Godot;
@@ -23,6 +24,8 @@ public partial class NGrandFinaleImpactVfx : Node2D
 	private NParticlesContainer? _groundParticles;
 
 	private CancellationTokenSource? _cts;
+
+	public static IEnumerable<string> AssetPaths => new global::_003C_003Ez__ReadOnlySingleElementList<string>(scenePath);
 
 	public static NGrandFinaleImpactVfx? Create(Creature creature)
 	{

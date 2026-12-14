@@ -16,6 +16,9 @@ public class SerializableUnlockState : IPacketSerializable
 	[JsonPropertyName("number_of_runs")]
 	public int NumberOfRuns { get; set; }
 
+	[JsonPropertyName("wongo_points")]
+	public int? WongoPoints { get; set; }
+
 	public void Serialize(PacketWriter writer)
 	{
 		writer.WriteInt(UnlockedEpochs.Count);
@@ -25,6 +28,7 @@ public class SerializableUnlockState : IPacketSerializable
 		}
 		writer.WriteModelEntriesInList(EncountersSeen);
 		writer.WriteInt(NumberOfRuns, 16);
+		writer.WriteInt(WongoPoints.GetValueOrDefault());
 	}
 
 	public void Deserialize(PacketReader reader)
@@ -36,5 +40,6 @@ public class SerializableUnlockState : IPacketSerializable
 		}
 		EncountersSeen = reader.ReadModelIdListAssumingType<EncounterModel>();
 		NumberOfRuns = reader.ReadInt(16);
+		WongoPoints = reader.ReadInt();
 	}
 }

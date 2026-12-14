@@ -157,35 +157,20 @@ public class ProgressState
 	/// </remarks>
 	public int TotalUnlocks => EpochModel.AgnosticUnlockOrder.Count(IsEpochObtained);
 
-	public int Wins => _characterStats.Values.Sum((CharacterStats c) => c.TotalWins);
-
-	public int Losses => _characterStats.Values.Sum((CharacterStats c) => c.TotalLosses);
-
-	public long FastestVictory
+	public int GetTotalNumberOfRuns()
 	{
-		get
-		{
-			if (_characterStats.Count == 0)
-			{
-				return 999999999L;
-			}
-			return _characterStats.Values.Min((CharacterStats c) => (c.FastestWinTime != -1) ? c.FastestWinTime : 999999999);
-		}
+		return GetTotalNumberOfWins() + GetTotalNumberOfLosses();
 	}
 
-	public long BestWinStreak
+	public int GetTotalNumberOfWins()
 	{
-		get
-		{
-			if (_characterStats.Count == 0)
-			{
-				return 0L;
-			}
-			return _characterStats.Values.Max((CharacterStats c) => c.BestWinStreak);
-		}
+		return CharacterStats.Sum<KeyValuePair<ModelId, CharacterStats>>((KeyValuePair<ModelId, CharacterStats> c) => c.Value.StandardStats.TotalWins + c.Value.StandardStatsMultiplayer.TotalWins + c.Value.BlitzStats.TotalWins + c.Value.BlitzStatsMultiplayer.TotalWins + c.Value.DreadStats.TotalWins + c.Value.DreadStatsMultiplayer.TotalWins);
 	}
 
-	public int NumberOfRuns => Wins + Losses;
+	public int GetTotalNumberOfLosses()
+	{
+		return CharacterStats.Sum<KeyValuePair<ModelId, CharacterStats>>((KeyValuePair<ModelId, CharacterStats> c) => c.Value.StandardStats.TotalLosses + c.Value.StandardStatsMultiplayer.TotalLosses + c.Value.BlitzStats.TotalLosses + c.Value.BlitzStatsMultiplayer.TotalLosses + c.Value.DreadStats.TotalLosses + c.Value.DreadStatsMultiplayer.TotalLosses);
+	}
 
 	/// <summary>
 	/// Creates an empty ProgressState. Used for new save files and test setup.
@@ -925,16 +910,6 @@ public class ProgressState
 
 	private static void ClampCharacterStatsFields(CharacterStats stats, DeserializationContext ctx)
 	{
-		if (stats.TotalWins < 0)
-		{
-			ctx.Warn($"Negative TotalWins ({stats.TotalWins}), clamping to 0");
-			stats.TotalWins = 0;
-		}
-		if (stats.TotalLosses < 0)
-		{
-			ctx.Warn($"Negative TotalLosses ({stats.TotalLosses}), clamping to 0");
-			stats.TotalLosses = 0;
-		}
 		if (stats.Playtime < 0)
 		{
 			ctx.Warn($"Negative Playtime ({stats.Playtime}), clamping to 0");
@@ -945,10 +920,20 @@ public class ProgressState
 			ctx.Warn($"Negative MaxAscension ({stats.MaxAscension}), clamping to 0");
 			stats.MaxAscension = 0;
 		}
+		if (stats.HighestAscensionWon < 0)
+		{
+			ctx.Warn($"Negative HighestAscensionWon ({stats.HighestAscensionWon}), clamping to 0");
+			stats.HighestAscensionWon = 0;
+		}
 		if (stats.MaxAscension > 10)
 		{
 			ctx.Warn($"MaxAscension ({stats.MaxAscension}) exceeds allowed ({10}), clamping");
 			stats.MaxAscension = 10;
+		}
+		if (stats.HighestAscensionWon > 10)
+		{
+			ctx.Warn($"HighestAscensionWon ({stats.HighestAscensionWon}) exceeds allowed ({10}), clamping");
+			stats.HighestAscensionWon = 10;
 		}
 		if (stats.PreferredAscension < 0)
 		{
@@ -959,16 +944,6 @@ public class ProgressState
 		{
 			ctx.Warn($"PreferredAscension ({stats.PreferredAscension}) exceeds allowed ({10}), clamping");
 			stats.PreferredAscension = 10;
-		}
-		if (stats.BestWinStreak < 0)
-		{
-			ctx.Warn($"Negative BestWinStreak ({stats.BestWinStreak}), clamping to 0");
-			stats.BestWinStreak = 0L;
-		}
-		if (stats.CurrentWinStreak < 0)
-		{
-			ctx.Warn($"Negative CurrentWinStreak ({stats.CurrentWinStreak}), clamping to 0");
-			stats.CurrentWinStreak = 0L;
 		}
 		if (stats.BestSingleplayerDreadWinStreakThisVersion < 0)
 		{
@@ -1000,10 +975,52 @@ public class ProgressState
 			ctx.Warn($"Negative CurrentMultiplayerDreadWinStreak ({stats.CurrentMultiplayerDreadWinStreak}), clamping to 0");
 			stats.CurrentMultiplayerDreadWinStreak = 0;
 		}
+		ctx.PushPath("StandardStats");
+		ClampCharacterModeStatsFields(stats.StandardStats, ctx);
+		ctx.PopPath();
+		ctx.PushPath("StandardStatsMultiplayer");
+		ClampCharacterModeStatsFields(stats.StandardStatsMultiplayer, ctx);
+		ctx.PopPath();
+		ctx.PushPath("DreadStats");
+		ClampCharacterModeStatsFields(stats.DreadStats, ctx);
+		ctx.PopPath();
+		ctx.PushPath("DreadStatsMultiplayer");
+		ClampCharacterModeStatsFields(stats.DreadStatsMultiplayer, ctx);
+		ctx.PopPath();
+		ctx.PushPath("BlitzStats");
+		ClampCharacterModeStatsFields(stats.BlitzStats, ctx);
+		ctx.PopPath();
+		ctx.PushPath("BlitzStatsMultiplayer");
+		ClampCharacterModeStatsFields(stats.BlitzStatsMultiplayer, ctx);
+		ctx.PopPath();
+	}
+
+	private static void ClampCharacterModeStatsFields(CharacterModeStats stats, DeserializationContext ctx)
+	{
 		if (stats.FastestWinTime < -1)
 		{
 			ctx.Warn($"Invalid FastestWinTime ({stats.FastestWinTime}), resetting to -1");
 			stats.FastestWinTime = -1L;
+		}
+		if (stats.TotalWins < 0)
+		{
+			ctx.Warn($"Negative TotalWins ({stats.TotalWins}), clamping to 0");
+			stats.TotalWins = 0;
+		}
+		if (stats.TotalLosses < 0)
+		{
+			ctx.Warn($"Negative TotalLosses ({stats.TotalLosses}), clamping to 0");
+			stats.TotalLosses = 0;
+		}
+		if (stats.BestWinStreak < 0)
+		{
+			ctx.Warn($"Negative BestWinStreak ({stats.BestWinStreak}), clamping to 0");
+			stats.BestWinStreak = 0L;
+		}
+		if (stats.CurrentWinStreak < 0)
+		{
+			ctx.Warn($"Negative CurrentWinStreak ({stats.CurrentWinStreak}), clamping to 0");
+			stats.CurrentWinStreak = 0L;
 		}
 	}
 
@@ -1123,13 +1140,24 @@ public class ProgressState
 
 	private static void MergeCharacterStats(CharacterStats existing, CharacterStats incoming)
 	{
-		existing.TotalWins = Math.Max(existing.TotalWins, incoming.TotalWins);
-		existing.TotalLosses = Math.Max(existing.TotalLosses, incoming.TotalLosses);
 		existing.Playtime = Math.Max(existing.Playtime, incoming.Playtime);
 		existing.MaxAscension = Math.Max(existing.MaxAscension, incoming.MaxAscension);
+		existing.HighestAscensionWon = Math.Max(existing.HighestAscensionWon, incoming.HighestAscensionWon);
+		existing.PreferredAscension = Math.Max(existing.PreferredAscension, incoming.PreferredAscension);
+		MergeCharacterModeStats(existing.StandardStats, incoming.StandardStats);
+		MergeCharacterModeStats(existing.StandardStatsMultiplayer, incoming.StandardStatsMultiplayer);
+		MergeCharacterModeStats(existing.BlitzStats, incoming.BlitzStats);
+		MergeCharacterModeStats(existing.BlitzStatsMultiplayer, incoming.BlitzStatsMultiplayer);
+		MergeCharacterModeStats(existing.DreadStats, incoming.DreadStats);
+		MergeCharacterModeStats(existing.DreadStatsMultiplayer, incoming.DreadStatsMultiplayer);
+	}
+
+	private static void MergeCharacterModeStats(CharacterModeStats existing, CharacterModeStats incoming)
+	{
+		existing.TotalWins = Math.Max(existing.TotalWins, incoming.TotalWins);
+		existing.TotalLosses = Math.Max(existing.TotalLosses, incoming.TotalLosses);
 		existing.BestWinStreak = Math.Max(existing.BestWinStreak, incoming.BestWinStreak);
 		existing.CurrentWinStreak = Math.Max(existing.CurrentWinStreak, incoming.CurrentWinStreak);
-		existing.PreferredAscension = Math.Max(existing.PreferredAscension, incoming.PreferredAscension);
 		existing.FastestWinTime = MergeFastestWinTime(existing.FastestWinTime, incoming.FastestWinTime);
 	}
 

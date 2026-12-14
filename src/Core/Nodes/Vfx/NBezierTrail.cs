@@ -30,7 +30,7 @@ public partial class NBezierTrail : Line2D
 		base.GlobalRotation = 0f;
 		CreatePoint(_target.GlobalPosition, delta);
 		float num = (float)delta;
-		for (int i = 0; i < base.Points.Length; i++)
+		for (int i = 0; i < GetPointCount(); i++)
 		{
 			if (_pointAge[i] > _pointDuration)
 			{

@@ -37,6 +37,19 @@ public class RunHistory : ISaveSchema
 	[JsonPropertyName("ascension")]
 	public int Ascension { get; init; }
 
+	/// <summary>
+	/// The dread win streak of the local player BEFORE the run completed.
+	///
+	/// This is the only streak for the local player for now. If we rework dread to be more multiplayer-friendly, we
+	/// should record a dread streak for every player instead.
+	///
+	/// Note that -1 can mean two things:
+	///  - This isn't Dread
+	///  - This is Dread, but was written before we started recording streaks into the run history
+	/// </summary>
+	[JsonPropertyName("dread_streak")]
+	public int DreadStreak { get; set; } = -1;
+
 	[JsonPropertyName("build_id")]
 	public string BuildId { get; init; } = "pre-v0.42";
 

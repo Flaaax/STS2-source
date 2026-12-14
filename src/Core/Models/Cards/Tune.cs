@@ -11,23 +11,27 @@ namespace MegaCrit.Sts2.Core.Models.Cards;
 
 public sealed class Tune : CardModel
 {
-	protected override IEnumerable<IHoverTip> ExtraHoverTips => new global::_003C_003Ez__ReadOnlySingleElementList<IHoverTip>(HoverTipFactory.Static(StaticHoverTip.KiMelody));
+	protected override IEnumerable<IHoverTip> ExtraHoverTips => new global::_003C_003Ez__ReadOnlyArray<IHoverTip>(new IHoverTip[2]
+	{
+		HoverTipFactory.Static(StaticHoverTip.KiMelody),
+		HoverTipFactory.FromPower<AimPower>()
+	});
 
-	protected override IEnumerable<DynamicVar> CanonicalVars => new global::_003C_003Ez__ReadOnlySingleElementList<DynamicVar>(new CardsVar(1));
+	protected override IEnumerable<DynamicVar> CanonicalVars => new global::_003C_003Ez__ReadOnlySingleElementList<DynamicVar>(new PowerVar<TunePower>(8m));
 
 	public Tune()
-		: base(1, CardType.Power, CardRarity.Uncommon, TargetType.Self)
+		: base(2, CardType.Power, CardRarity.Uncommon, TargetType.Self)
 	{
 	}
 
 	protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
 	{
 		await CreatureCmd.TriggerAnim(base.Owner.Creature, "PowerUp", base.Owner.Character.PowerUpAnimDelay);
-		await PowerCmd.Apply<TunePower>(choiceContext, base.Owner.Creature, base.DynamicVars.Cards.BaseValue, base.Owner.Creature, this);
+		await PowerCmd.Apply<TunePower>(choiceContext, base.Owner.Creature, base.DynamicVars["TunePower"].IntValue, base.Owner.Creature, this);
 	}
 
 	protected override void OnUpgrade()
 	{
-		base.DynamicVars.Cards.UpgradeValueBy(1m);
+		base.DynamicVars["TunePower"].UpgradeValueBy(3m);
 	}
 }

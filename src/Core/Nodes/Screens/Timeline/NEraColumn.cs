@@ -6,6 +6,8 @@ using MegaCrit.Sts2.Core.Assets;
 using MegaCrit.Sts2.Core.Helpers;
 using MegaCrit.Sts2.Core.Localization;
 using MegaCrit.Sts2.Core.Nodes.GodotExtensions;
+using MegaCrit.Sts2.Core.Saves;
+using MegaCrit.Sts2.Core.Settings;
 using MegaCrit.Sts2.Core.Timeline;
 
 namespace MegaCrit.Sts2.Core.Nodes.Screens.Timeline;
@@ -84,18 +86,18 @@ public partial class NEraColumn : Control
 		this.MoveChildSafely(nEpochSlot, 0);
 	}
 
-	public void SpawnIcon()
+	public void SpawnIcon(bool isFast = false)
 	{
 		_iconTween = CreateTween().SetParallel();
-		_iconTween.TweenProperty(_icon, "modulate:a", 1f, 0.5);
-		_iconTween.TweenProperty(_icon, "scale", Vector2.One, 0.5).From(Vector2.One * 0.1f).SetEase(Tween.EaseType.Out)
+		_iconTween.TweenProperty(_icon, "modulate:a", 1f, isFast ? 0.2 : 0.5);
+		_iconTween.TweenProperty(_icon, "scale", Vector2.One, isFast ? 0.2 : 0.5).From(Vector2.One * 0.1f).SetEase(Tween.EaseType.Out)
 			.SetTrans(Tween.TransitionType.Back);
 	}
 
 	/// <summary>
 	/// Epoch slot pop-up effect!
 	/// </summary>
-	public async Task SpawnSlots(bool isAnimated)
+	public async Task SpawnSlots(bool isAnimated, bool isFast = false)
 	{
 		foreach (Node child in GetChildren())
 		{
@@ -103,11 +105,11 @@ public partial class NEraColumn : Control
 			{
 				if (isAnimated)
 				{
-					await nEpochSlot.SpawnSlot();
+					await nEpochSlot.SpawnSlot(isFast);
 				}
 				else
 				{
-					TaskHelper.RunSafely(nEpochSlot.SpawnSlot());
+					TaskHelper.RunSafely(nEpochSlot.SpawnSlot(isFast));
 				}
 			}
 		}
@@ -148,8 +150,9 @@ public partial class NEraColumn : Control
 		_isAnimated = false;
 		_targetPosition = _predictedPosition;
 		base.GlobalPosition = _prevGlobalPos;
+		bool flag = SaveManager.Instance.PrefsSave.FastMode == FastModeType.Fast;
 		Tween tween = CreateTween().SetParallel();
-		tween.TweenProperty(this, "position", _targetPosition, 2.0).SetEase(Tween.EaseType.InOut).SetTrans(Tween.TransitionType.Cubic);
+		tween.TweenProperty(this, "position", _targetPosition, flag ? 0.8 : 2.0).SetEase(Tween.EaseType.InOut).SetTrans(Tween.TransitionType.Cubic);
 	}
 
 	/// <summary>

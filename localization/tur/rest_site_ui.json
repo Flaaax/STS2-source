@@ -1,5 +1,6 @@
 {
   "OPTION_CLONE.description": "[gold]{EnchantmentName}[/gold] ile büyülenen bütün kartları kopyala.",
+  "OPTION_CLONE.descriptionDisabled": "[red]Deste'nde Klonla büyüsüne sahip başka kart yok.[/red]",
   "OPTION_CLONE.name": "Klonla",
   "OPTION_COOK.description": "[gold]Deste[/gold]'nden [blue]{Cards}[/blue] kartı [gold]Kaldır[/gold] ve [green]{MaxHp}[/green] Maksimum CP elde et.",
   "OPTION_COOK.descriptionDisabled": "[red]Destende çıkarılabilir en az 2 kart olmalı.[/red]",
@@ -18,8 +19,8 @@
   "OPTION_LIFT.name": "Antrenman Yap",
   "OPTION_MEND.description": "{HasTarget:{Name}|Bir başkası}, sahip olduğu Maksimum CP'nin %30'u kadar iyileşir {HasTarget: ({Heal})|}. {ExtraText}",
   "OPTION_MEND.name": "İyileştir",
-  "OPTION_RESTORE.description": "[gold]Wuppy[/gold]'nin tüm CP'sini iyileştir.",
-  "OPTION_RESTORE.descriptionDisabled": "[red]Wuppy'nin CP'si zaten tamamen dolu.[/red]",
+  "OPTION_RESTORE.description": "[gold]Vupi[/gold]'nin tüm CP'sini iyileştir.",
+  "OPTION_RESTORE.descriptionDisabled": "[red]Vupi'nin CP'si zaten tamamen dolu.[/red]",
   "OPTION_RESTORE.name": "İyileştir",
   "OPTION_SMITH.description": "[gold]Deste[/gold]'ndeki bir kartı [gold]Geliştir[/gold].",
   "OPTION_SMITH.descriptionDisabled": "[red]Geliştirebileceğin bir karta sahip değilsin.[/red]",

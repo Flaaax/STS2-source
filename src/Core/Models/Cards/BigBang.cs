@@ -25,7 +25,6 @@ public sealed class BigBang : CardModel
 		get
 		{
 			List<IHoverTip> list = new List<IHoverTip>();
-			list.Add(base.EnergyHoverTip);
 			list.AddRange(HoverTipFactory.FromForge());
 			return new _003C_003Ez__ReadOnlyList<IHoverTip>(list);
 		}

@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Threading.Tasks;
 using MegaCrit.Sts2.Core.Context;
 using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.GameActions;
@@ -14,6 +15,26 @@ namespace MegaCrit.Sts2.Core.Multiplayer.Game;
 
 public class MapSelectionSynchronizer
 {
+	private sealed class LocalVoteHold : IDisposable
+	{
+		private MapSelectionSynchronizer? _synchronizer;
+
+		public LocalVoteHold(MapSelectionSynchronizer synchronizer)
+		{
+			_synchronizer = synchronizer;
+			_synchronizer._localVoteHolds++;
+		}
+
+		public void Dispose()
+		{
+			if (_synchronizer != null)
+			{
+				_synchronizer._localVoteHolds--;
+				_synchronizer = null;
+			}
+		}
+	}
+
 	private readonly INetGameService _netService;
 
 	private readonly ActionQueueSynchronizer _actionQueueSynchronizer;
@@ -36,6 +57,18 @@ public class MapSelectionSynchronizer
 	/// This is needed because null is a valid value for <see cref="F:MegaCrit.Sts2.Core.Multiplayer.Game.MapSelectionSynchronizer._predictedVote" /> (meaning "no vote").
 	/// </summary>
 	private bool _predictedVoteSet;
+
+	/// <summary>
+	/// Set while a withdrawal from <see cref="M:MegaCrit.Sts2.Core.Multiplayer.Game.MapSelectionSynchronizer.WithdrawLocalVote" /> is on its way. True once it is accepted, false if the
+	/// party starts moving first.
+	/// </summary>
+	private TaskCompletionSource<bool>? _pendingWithdrawal;
+
+	private bool _isMoving;
+
+	private bool _votingClosed;
+
+	private int _localVoteHolds;
 
 	private readonly Logger _logger = new Logger("MapSelectionSynchronizer", LogType.GameSync);
 
@@ -70,6 +103,11 @@ public class MapSelectionSynchronizer
 
 	public void OnLocalPlayerVotedFor(MapCoord coord)
 	{
+		if (_localVoteHolds > 0)
+		{
+			_logger.Info($"Ignoring local vote for {coord} while it is held");
+			return;
+		}
 		MapLocation source = new MapLocation(_runState.CurrentMapCoord, _runState.CurrentActIndex);
 		MapVote value = new MapVote
 		{
@@ -86,11 +124,96 @@ public class MapSelectionSynchronizer
 		_actionQueueSynchronizer.RequestEnqueue(action);
 	}
 
+	/// <summary>
+	/// Takes back the local player's map vote, if they have one, and keeps them from voting again until the returned hold
+	/// is disposed, so the party can't move on without them. Completes with null if the party started moving before the
+	/// withdrawal got through.
+	/// </summary>
+	public async Task<IDisposable?> HoldLocalVote()
+	{
+		LocalVoteHold hold = new LocalVoteHold(this);
+		bool withdrawn = false;
+		try
+		{
+			withdrawn = await WithdrawLocalVote();
+			return withdrawn ? hold : null;
+		}
+		finally
+		{
+			if (!withdrawn)
+			{
+				hold.Dispose();
+			}
+		}
+	}
+
+	private Task<bool> WithdrawLocalVote()
+	{
+		if (_pendingWithdrawal != null)
+		{
+			return _pendingWithdrawal.Task;
+		}
+		if (_runState.Players.Count <= 1)
+		{
+			return Task.FromResult(result: true);
+		}
+		if (_isMoving)
+		{
+			return Task.FromResult(result: false);
+		}
+		Player me = LocalContext.GetMe(_runState);
+		MapVote? vote = GetVote(me);
+		if (!vote.HasValue)
+		{
+			return Task.FromResult(result: true);
+		}
+		MapVote? predictedVote = _predictedVote;
+		bool predictedVoteSet = _predictedVoteSet;
+		_predictedVote = null;
+		_predictedVoteSet = true;
+		_pendingWithdrawal = new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
+		Task<bool> task = _pendingWithdrawal.Task;
+		try
+		{
+			MapLocation source = new MapLocation(_runState.CurrentMapCoord, _runState.CurrentActIndex);
+			_actionQueueSynchronizer.RequestEnqueue(new VoteForMapCoordAction(me, source, null));
+		}
+		catch
+		{
+			_predictedVote = predictedVote;
+			_predictedVoteSet = predictedVoteSet;
+			_pendingWithdrawal = null;
+			throw;
+		}
+		this.PlayerVoteChanged?.Invoke(me, vote, null);
+		return task;
+	}
+
+	private void ResolvePendingWithdrawal(bool withdrawn)
+	{
+		TaskCompletionSource<bool> pendingWithdrawal = _pendingWithdrawal;
+		_pendingWithdrawal = null;
+		pendingWithdrawal?.TrySetResult(withdrawn);
+	}
+
 	public void PlayerVotedForMapCoord(Player player, MapLocation source, MapVote? destination)
 	{
 		if (_acceptingVotesFromSource != source)
 		{
 			_logger.Warn($"Received map vote from player {player.NetId} for source {source}, but we're currently accepting votes for {_acceptingVotesFromSource}");
+			if (LocalContext.IsMe(player) && !destination.HasValue)
+			{
+				ResolvePendingWithdrawal(withdrawn: false);
+			}
+			return;
+		}
+		if (_votingClosed)
+		{
+			_logger.Warn($"Received map vote from player {player.NetId} for {destination}, but every player had already voted");
+			if (LocalContext.IsMe(player) && !destination.HasValue)
+			{
+				ResolvePendingWithdrawal(withdrawn: false);
+			}
 			return;
 		}
 		if (destination?.mapGenerationCount < MapGenerationCount)
@@ -118,10 +241,18 @@ public class MapSelectionSynchronizer
 		{
 			_logger.Debug($"Received cancellation of vote from player {player.NetId} (slot {playerSlotIndex})");
 		}
-		if (_votes.All((MapVote? p) => p.HasValue && p.Value.mapGenerationCount == MapGenerationCount) && _netService.Type != NetGameType.Client)
+		if (_votes.All((MapVote? p) => p.HasValue && p.Value.mapGenerationCount == MapGenerationCount))
 		{
-			_logger.Debug("All votes received and we are host, choosing coordinate");
-			MoveToMapCoord();
+			_votingClosed = true;
+			if (_netService.Type != NetGameType.Client)
+			{
+				_logger.Debug("All votes received and we are host, choosing coordinate");
+				MoveToMapCoord();
+			}
+		}
+		if (LocalContext.IsMe(player) && !destination.HasValue)
+		{
+			ResolvePendingWithdrawal(withdrawn: true);
 		}
 	}
 
@@ -155,6 +286,9 @@ public class MapSelectionSynchronizer
 	/// <param name="location"></param>
 	public void OnLocationChanged(MapLocation location)
 	{
+		ResolvePendingWithdrawal(withdrawn: false);
+		_isMoving = false;
+		_votingClosed = false;
 		_acceptingVotesFromSource = location;
 		_votes.Clear();
 		for (int i = 0; i < _runState.Players.Count; i++)
@@ -196,6 +330,8 @@ public class MapSelectionSynchronizer
 	/// </summary>
 	public void BeforeBeginningMoveToNewMapCoord()
 	{
+		ResolvePendingWithdrawal(withdrawn: false);
+		_isMoving = true;
 		if (_predictedVoteSet)
 		{
 			MapVote? predictedVote = _predictedVote;

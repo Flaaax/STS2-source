@@ -17,11 +17,7 @@ public sealed class Convergence : CardModel
 		new StarsVar(1)
 	});
 
-	protected override IEnumerable<IHoverTip> ExtraHoverTips => new global::_003C_003Ez__ReadOnlyArray<IHoverTip>(new IHoverTip[2]
-	{
-		base.EnergyHoverTip,
-		HoverTipFactory.FromKeyword(CardKeyword.Retain)
-	});
+	protected override IEnumerable<IHoverTip> ExtraHoverTips => new global::_003C_003Ez__ReadOnlySingleElementList<IHoverTip>(HoverTipFactory.FromKeyword(CardKeyword.Retain));
 
 	public Convergence()
 		: base(1, CardType.Skill, CardRarity.Uncommon, TargetType.Self)

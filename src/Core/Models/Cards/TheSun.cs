@@ -18,7 +18,6 @@ public sealed class TheSun : CardModel
 		{
 			List<IHoverTip> list = new List<IHoverTip>();
 			list.AddRange(HoverTipFactory.FromCardWithCardHoverTips<Soot>());
-			list.Add(base.EnergyHoverTip);
 			return new _003C_003Ez__ReadOnlyList<IHoverTip>(list);
 		}
 	}

@@ -51,6 +51,6 @@ public partial class NEpochSlotParticle : Sprite2D
 				this.QueueFreeSafely();
 			}
 		}
-		base.GlobalPosition = base.GlobalPosition.Lerp(_target.GlobalPosition, (float)((double)_speed * delta));
+		base.GlobalPosition = base.GlobalPosition.Lerp(_target.GlobalPosition, Mathf.Clamp((float)((double)_speed * delta), 0f, 1f));
 	}
 }

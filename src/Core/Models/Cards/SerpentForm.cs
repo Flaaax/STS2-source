@@ -5,11 +5,14 @@ using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models.Powers;
+using MegaCrit.Sts2.Core.Nodes.Vfx.Forms;
 
 namespace MegaCrit.Sts2.Core.Models.Cards;
 
 public sealed class SerpentForm : CardModel
 {
+	protected override IEnumerable<string> ExtraRunAssetPaths => NSerpentFormVfx.AssetPaths;
+
 	protected override IEnumerable<DynamicVar> CanonicalVars => new global::_003C_003Ez__ReadOnlySingleElementList<DynamicVar>(new PowerVar<SerpentFormPower>(4m));
 
 	public SerpentForm()

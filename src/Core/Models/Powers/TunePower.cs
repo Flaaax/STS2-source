@@ -4,7 +4,6 @@ using System.Threading.Tasks;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Powers;
-using MegaCrit.Sts2.Core.Extensions;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.HoverTips;
 
@@ -16,28 +15,18 @@ public sealed class TunePower : PowerModel
 
 	public override PowerStackType StackType => PowerStackType.Counter;
 
-	protected override IEnumerable<IHoverTip> ExtraHoverTips => new global::_003C_003Ez__ReadOnlySingleElementList<IHoverTip>(HoverTipFactory.Static(StaticHoverTip.KiMelody));
-
-	public override Task AfterCardPlayed(PlayerChoiceContext choiceContext, CardPlay cardPlay)
+	protected override IEnumerable<IHoverTip> ExtraHoverTips => new global::_003C_003Ez__ReadOnlyArray<IHoverTip>(new IHoverTip[2]
 	{
-		if (cardPlay.Card.Owner != base.Owner.Player)
+		HoverTipFactory.Static(StaticHoverTip.KiMelody),
+		HoverTipFactory.FromPower<AimPower>()
+	});
+
+	public override async Task AfterCardPlayed(PlayerChoiceContext choiceContext, CardPlay cardPlay)
+	{
+		if (cardPlay.Card.Owner == base.Owner.Player && cardPlay.Card.Tags.Contains(CardTag.Ki) && MelodyCmd.IsFirstPlayOfMelody(cardPlay, CardTag.Ki))
 		{
-			return Task.CompletedTask;
+			Flash();
+			await PowerCmd.Apply<AimPower>(choiceContext, base.Owner, base.Amount, base.Owner, null);
 		}
-		if (!cardPlay.Card.Tags.Contains(CardTag.Ki))
-		{
-			return Task.CompletedTask;
-		}
-		if (!MelodyCmd.IsFirstPlayThisTurn(cardPlay, CardTag.Ki))
-		{
-			return Task.CompletedTask;
-		}
-		Flash();
-		IEnumerable<CardModel> enumerable = PileType.Hand.GetPile(base.Owner.Player).Cards.Where((CardModel c) => c.IsUpgradable).TakeRandom(base.Amount, base.Owner.Player.RunState.Rng.CombatCardSelection);
-		foreach (CardModel item in enumerable)
-		{
-			CardCmd.Upgrade(item);
-		}
-		return Task.CompletedTask;
 	}
 }

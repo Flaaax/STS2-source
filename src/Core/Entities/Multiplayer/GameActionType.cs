@@ -22,6 +22,8 @@ public enum GameActionType
 	NonCombat,
 	/// <summary>
 	/// Not canceled at the end of combat, and can be executed at any time (in or out of combat).
+	/// If it arrives while combat is in progress or being set up, it is held until the combat ends. An action enqueued
+	/// before combat setup starts is not held.
 	/// </summary>
 	Any
 }

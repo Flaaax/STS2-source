@@ -60,6 +60,8 @@ public partial class NMerchantInventory : Control, IScreenContext
 
 	private NMerchantSlot? _lastSlot;
 
+	private int _closeCount;
+
 	public MerchantInventory? Inventory { get; private set; }
 
 	public bool IsOpen { get; private set; }
@@ -217,7 +219,12 @@ public partial class NMerchantInventory : Control, IScreenContext
 
 	public async Task ShowOpenInventory()
 	{
+		int closeCount = _closeCount;
 		await Cmd.Wait(0.75f);
+		if (!GodotObject.IsInstanceValid(this) || _closeCount != closeCount)
+		{
+			return;
+		}
 		SfxCmd.Play("event:/sfx/npcs/merchant/merchant_welcome");
 		MerchantInventory inventory = Inventory;
 		if (inventory != null)
@@ -272,6 +279,7 @@ public partial class NMerchantInventory : Control, IScreenContext
 		_backButton.Disable();
 		_lastSlot = null;
 		IsOpen = false;
+		_closeCount++;
 		ActiveScreenContext.Instance.Update();
 		EmitSignalInventoryClosed();
 	}

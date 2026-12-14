@@ -15,7 +15,7 @@
   "DREAD.VANTOM.description": "Zwykli przeciwnicy zyskują [blue]{NormalSlippery}[/blue] pkt. [gold]Śliskości[/gold]. Elitarni przeciwnicy zyskują [blue]{EliteSlippery}[/blue] pkt. [gold]Śliskości[/gold].",
   "DREAD.WATERFALL_GIANT.description": "Przeciwnicy wybuchają i zadają obrażenia przy uśmierceniu.",
   "DREAD.title": "Dominacja Bossa: {BossName}",
-  "DREAD_PORTRAIT_DESCRIPTION": "\n[blue]Rules:[/blue]\n{dreadRules:list: {}|\n}",
+  "DREAD_PORTRAIT_DESCRIPTION": "\n[blue]Zasady:[/blue]\n{dreadRules:list: {}|\n}",
   "DREAD_RULE_01": "1. Wszystkie modyfikatory Wyniesienia są aktywne.",
   "DREAD_RULE_02": "2. Pod koniec każdego Aktu [purple]Zmora wyniesionego[/purple] zostaje dodana do twojej [gold]talii[/gold].",
   "DREAD_RULE_03": "3. Przeciwnicy zyskują dodatkowe umiejętności od nadchodzącego bossa.",

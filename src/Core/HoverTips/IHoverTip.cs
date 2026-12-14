@@ -50,6 +50,6 @@ public interface IHoverTip
 		{
 			list.RemoveAll((IHoverTip tip) => tip.Id == _summonDynamicId);
 		}
-		return list;
+		return HoverTipFactory.CombineMelodies(list);
 	}
 }

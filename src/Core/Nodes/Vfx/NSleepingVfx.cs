@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.Threading;
 using System.Threading.Tasks;
 using Godot;
@@ -29,6 +30,8 @@ public partial class NSleepingVfx : Node2D
 	private LocalizedTexture? _localizedZTexture;
 
 	private CancellationTokenSource? _cts;
+
+	public static IEnumerable<string> AssetPaths => new global::_003C_003Ez__ReadOnlySingleElementList<string>(scenePath);
 
 	public static NSleepingVfx? Create(Vector2 targetTalkPosition, bool goingRight = true)
 	{

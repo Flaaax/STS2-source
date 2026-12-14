@@ -136,8 +136,9 @@ public partial class NMultiplayerSubmenu : NSubmenu
 			try
 			{
 				SerializableRun saveData = readSaveResult.SaveData;
+				int dreadStreak = AscensionHelper.GetDreadStreak(saveData);
 				SaveManager.Instance.UpdateProgressWithRunData(saveData, victory: false);
-				RunHistoryUtilities.CreateRunHistoryEntry(saveData, victory: false, isAbandoned: true, saveData.PlatformType);
+				RunHistoryUtilities.CreateRunHistoryEntry(saveData, victory: false, isAbandoned: true, dreadStreak, saveData.PlatformType);
 				if (saveData.DailyTime.HasValue)
 				{
 					int score = ScoreUtility.CalculateDailyScore(saveData, localPlayerId, isVictory: false);
@@ -177,7 +178,7 @@ public partial class NMultiplayerSubmenu : NSubmenu
 
 	private void OnHostPressed(NButton _)
 	{
-		if (SaveManager.Instance.Progress.NumberOfRuns > 0)
+		if (SaveManager.Instance.Progress.GetTotalNumberOfRuns() > 0)
 		{
 			_stack.PushSubmenuType<NMultiplayerHostSubmenu>();
 		}
@@ -263,7 +264,7 @@ public partial class NMultiplayerSubmenu : NSubmenu
 	protected override void OnSubmenuShown()
 	{
 		base.OnSubmenuShown();
-		if (!SaveManager.Instance.SeenFtue("multiplayer_warning") && SaveManager.Instance.Progress.NumberOfRuns == 0 && !CommandLineHelper.HasArg("fastmp"))
+		if (!SaveManager.Instance.SeenFtue("multiplayer_warning") && SaveManager.Instance.Progress.GetTotalNumberOfRuns() == 0 && !CommandLineHelper.HasArg("fastmp"))
 		{
 			NMultiplayerWarningPopup modalToCreate = NMultiplayerWarningPopup.Create();
 			NModalContainer.Instance.Add(modalToCreate);

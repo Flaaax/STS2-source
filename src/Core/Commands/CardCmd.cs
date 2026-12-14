@@ -893,7 +893,10 @@ public static class CardCmd
 			if (node2 != null)
 			{
 				PileType pileType2 = ((card.Pile != null) ? card.Pile.Type : pileType);
-				nCardFlyVfx = NCardFlyVfx.Create(node, pileType2, isAddingCardsToPile, card.Owner.Character.TrailPath);
+				if (!pileType2.IsCombatPile() || CombatManager.Instance.IsInProgress)
+				{
+					nCardFlyVfx = NCardFlyVfx.Create(node, pileType2, isAddingCardsToPile, card.Owner.Character.TrailPath);
+				}
 			}
 			if (nCardFlyVfx != null && node2 != null)
 			{

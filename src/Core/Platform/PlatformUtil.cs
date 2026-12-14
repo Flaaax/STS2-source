@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 using MegaCrit.Sts2.Core.Helpers;
+using MegaCrit.Sts2.Core.Logging;
 using MegaCrit.Sts2.Core.Multiplayer.Game;
 using MegaCrit.Sts2.Core.Platform.Null;
 using MegaCrit.Sts2.Core.Platform.Steam;
@@ -26,8 +27,17 @@ public static class PlatformUtil
 		}
 	}
 
+	/// <summary>
+	/// Replaces the strategy for every platform, so that a test can see what reaches it without calling the OS.
+	/// </summary>
+	internal static IPlatformUtilStrategy? StrategyForTest { get; set; }
+
 	private static IPlatformUtilStrategy GetPlatformUtil(PlatformType platformType)
 	{
+		if (StrategyForTest != null)
+		{
+			return StrategyForTest;
+		}
 		return platformType switch
 		{
 			PlatformType.None => _null, 
@@ -111,10 +121,30 @@ public static class PlatformUtil
 	/// Opens a URL in a platform-specific browser.
 	/// For example, on Steam, the URL is opened in the game overlay if available. On non-Steam PC, the URL is opened
 	/// in the OS' default browser.
+	/// Only links that pass <see cref="M:MegaCrit.Sts2.Core.Platform.WebLink.TryParse(System.String,MegaCrit.Sts2.Core.Platform.WebLink@)" /> are opened. Anything else is logged and ignored.
 	/// </summary>
 	public static void OpenUrl(string url)
 	{
-		GetPlatformUtil(PrimaryPlatform).OpenUrl(url);
+		TryOpenUrl(url);
+	}
+
+	/// <summary>
+	/// Same as <see cref="M:MegaCrit.Sts2.Core.Platform.PlatformUtil.OpenUrl(System.String)" />, but returns whether the URL was opened: false if it was refused or the OS
+	/// reported that it could not open it.
+	/// </summary>
+	internal static bool TryOpenUrl(string? url)
+	{
+		if (!WebLink.TryParse(url, out WebLink link))
+		{
+			Log.Warn("Refused to open \"" + url + "\": only well-formed https links with an ASCII host can be opened");
+			return false;
+		}
+		if (!GetPlatformUtil(PrimaryPlatform).OpenUrl(link))
+		{
+			Log.Warn("Could not open \"" + link.AbsoluteUri + "\": the OS failed to open it");
+			return false;
+		}
+		return true;
 	}
 
 	/// <summary>

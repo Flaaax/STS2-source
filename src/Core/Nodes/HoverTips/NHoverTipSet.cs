@@ -204,7 +204,17 @@ public partial class NHoverTipSet : Control
 				}
 				control.GetNode<MegaRichTextLabel>("%Description").Text = hoverTip.Description;
 				control.GetNode<MegaRichTextLabel>("%Description").AutowrapMode = (TextServer.AutowrapMode)(hoverTip.ShouldOverrideTextOverflow ? 0 : 3);
-				control.GetNode<TextureRect>("%Icon").Texture = hoverTip.Icon;
+				TextureRect node2 = control.GetNode<TextureRect>("%Icon");
+				node2.Texture = hoverTip.Icon;
+				if (hoverTip.ExtraIcons != null)
+				{
+					foreach (Texture2D extraIcon in hoverTip.ExtraIcons)
+					{
+						TextureRect textureRect = (TextureRect)node2.Duplicate();
+						textureRect.Texture = extraIcon;
+						node2.GetParent().AddChildSafely(textureRect);
+					}
+				}
 				if (hoverTip.IsDebuff)
 				{
 					control.GetNode<CanvasItem>("%Bg").Material = PreloadManager.Cache.GetMaterial("res://materials/ui/hover_tip_debuff.tres");

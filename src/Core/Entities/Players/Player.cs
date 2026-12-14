@@ -210,6 +210,10 @@ public class Player
 
 	public int BaseOrbSlotCount { get; set; }
 
+	/// <summary>
+	/// Every pile this player's cards can be in. Mods add their own piles by patching this getter, and
+	/// <see cref="P:MegaCrit.Sts2.Core.Models.CardModel.Pile" /> falls back to it for cards outside the vanilla piles, so keep it returning every pile.
+	/// </summary>
 	public IEnumerable<CardPile> Piles
 	{
 		get

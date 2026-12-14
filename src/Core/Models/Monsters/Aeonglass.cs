@@ -33,7 +33,7 @@ public sealed class Aeonglass : MonsterModel
 
 	private const string _buffSfx = "event:/sfx/enemy/enemy_attacks/aeonglass/aeonglass_buff";
 
-	private const string _aeonglassTrackName = "queen_progress";
+	private const string _aeonglassTrackName = "aeonglass_progress";
 
 	private int _additionalStrength;
 
@@ -88,7 +88,7 @@ public sealed class Aeonglass : MonsterModel
 	public override async Task AfterAddedToRoom()
 	{
 		await base.AfterAddedToRoom();
-		NRunMusicController.Instance?.UpdateMusicParameter("queen_progress", 1f);
+		NRunMusicController.Instance?.UpdateMusicParameter("aeonglass_progress", 1f);
 		foreach (Creature item in base.CombatState.GetOpponentsOf(base.Creature))
 		{
 			WitheringPresencePower witheringPresencePower = (WitheringPresencePower)ModelDb.Power<WitheringPresencePower>().ToMutable();
@@ -104,7 +104,7 @@ public sealed class Aeonglass : MonsterModel
 		{
 			return Task.CompletedTask;
 		}
-		NRunMusicController.Instance?.UpdateMusicParameter("queen_progress", 5f);
+		NRunMusicController.Instance?.UpdateMusicParameter("aeonglass_progress", 5f);
 		return Task.CompletedTask;
 	}
 

@@ -22,36 +22,36 @@
   </ItemGroup>
   <ItemGroup>
     <Reference Include="Sentry.Godot">
-      <HintPath>D:\Steam\steamapps\common\Slay the Spire 2\data_sts2_windows_x86_64\Sentry.Godot.dll</HintPath>
+      <HintPath>_mono_referenced_assemblies\Sentry.Godot.dll</HintPath>
     </Reference>
     <Reference Include="Steamworks.NET">
-      <HintPath>D:\Steam\steamapps\common\Slay the Spire 2\data_sts2_windows_x86_64\Steamworks.NET.dll</HintPath>
+      <HintPath>_mono_referenced_assemblies\Steamworks.NET.dll</HintPath>
     </Reference>
     <Reference Include="0Harmony">
-      <HintPath>D:\Steam\steamapps\common\Slay the Spire 2\data_sts2_windows_x86_64\0Harmony.dll</HintPath>
+      <HintPath>_mono_referenced_assemblies\0Harmony.dll</HintPath>
     </Reference>
     <!--The following references were not added to the project file because they are automatically added by the Godot SDK.-->
     <!--
 <Reference Include="GodotSharp">
-  <HintPath>D:\Steam\steamapps\common\Slay the Spire 2\data_sts2_windows_x86_64\GodotSharp.dll</HintPath>
+  <HintPath>..\..\..\STS2 binary\0.115.0\data_sts2_windows_x86_64\GodotSharp.dll</HintPath>
 </Reference>
 -->
     <!--The following references were not added to the project file because they are part of the package references above.-->
     <!--
 <Reference Include="Sentry">
-  <HintPath>D:\Steam\steamapps\common\Slay the Spire 2\data_sts2_windows_x86_64\Sentry.dll</HintPath>
+  <HintPath>..\..\..\STS2 binary\0.115.0\data_sts2_windows_x86_64\Sentry.dll</HintPath>
 </Reference>
 <Reference Include="System.IO.Hashing">
-  <HintPath>D:\Steam\steamapps\common\Slay the Spire 2\data_sts2_windows_x86_64\System.IO.Hashing.dll</HintPath>
+  <HintPath>..\..\..\STS2 binary\0.115.0\data_sts2_windows_x86_64\System.IO.Hashing.dll</HintPath>
 </Reference>
 <Reference Include="SmartFormat">
-  <HintPath>D:\Steam\steamapps\common\Slay the Spire 2\data_sts2_windows_x86_64\SmartFormat.dll</HintPath>
+  <HintPath>..\..\..\STS2 binary\0.115.0\data_sts2_windows_x86_64\SmartFormat.dll</HintPath>
 </Reference>
 <Reference Include="Vortice.DXGI">
-  <HintPath>D:\Steam\steamapps\common\Slay the Spire 2\data_sts2_windows_x86_64\Vortice.DXGI.dll</HintPath>
+  <HintPath>..\..\..\STS2 binary\0.115.0\data_sts2_windows_x86_64\Vortice.DXGI.dll</HintPath>
 </Reference>
 <Reference Include="SharpGen.Runtime">
-  <HintPath>D:\Steam\steamapps\common\Slay the Spire 2\data_sts2_windows_x86_64\SharpGen.Runtime.dll</HintPath>
+  <HintPath>..\..\..\STS2 binary\0.115.0\data_sts2_windows_x86_64\SharpGen.Runtime.dll</HintPath>
 </Reference>
 -->
   </ItemGroup>

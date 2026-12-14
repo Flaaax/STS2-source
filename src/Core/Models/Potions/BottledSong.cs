@@ -8,6 +8,7 @@ using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.Entities.Potions;
 using MegaCrit.Sts2.Core.Factories;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
+using MegaCrit.Sts2.Core.HoverTips;
 
 namespace MegaCrit.Sts2.Core.Models.Potions;
 
@@ -18,6 +19,13 @@ public sealed class BottledSong : PotionModel
 	public override PotionUsage Usage => PotionUsage.CombatOnly;
 
 	public override TargetType TargetType => TargetType.AnyPlayer;
+
+	public override IEnumerable<IHoverTip> ExtraHoverTips => new global::_003C_003Ez__ReadOnlyArray<IHoverTip>(new IHoverTip[3]
+	{
+		HoverTipFactory.Static(StaticHoverTip.WahMelody),
+		HoverTipFactory.Static(StaticHoverTip.ChoMelody),
+		HoverTipFactory.Static(StaticHoverTip.KiMelody)
+	});
 
 	protected override async Task OnUse(PlayerChoiceContext choiceContext, Creature? target)
 	{

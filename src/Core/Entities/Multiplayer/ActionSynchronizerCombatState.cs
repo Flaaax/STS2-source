@@ -15,11 +15,22 @@ public enum ActionSynchronizerCombatState
 	/// </summary>
 	PlayPhase,
 	/// <summary>
-	/// We're in combat, and we're in phase one of ending the turn.
-	/// Queues are unpaused during this time to allow generated hook actions (like Well-Laid Plans) to execute, but all
-	/// other types of actions will be automatically canceled to prevent interleaving of actions with hooks.
+	/// We're in combat, and we're about to enter phase one of ending the turn.
+	/// All player driven actions are canceled.
+	/// </summary>
+	PreEndTurnPhaseOne,
+	/// <summary>
+	/// We're in combat, and we've entered phase one of ending the turn.
+	/// All player driven actions are being canceled, and hook actions are held, so that they cannot run while the end of
+	/// turn is still starting hooks for each player.
 	/// </summary>
 	EndTurnPhaseOne,
+	/// <summary>
+	/// We're in combat, and we're in phase one of ending the turn.
+	/// Hook actions are released during this time, so the end of turn can wait for the hooks it started to finish. This
+	/// can only be entered when we are not starting other hooks.
+	/// </summary>
+	EndTurnPhaseOneFlush,
 	/// <summary>
 	/// We're in combat, and the player is not fully in control. This encapsulates the enemy turn and the draw phase of
 	/// the player's turn.

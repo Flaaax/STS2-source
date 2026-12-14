@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using System.Threading.Tasks;
 using Godot;
 using MegaCrit.Sts2.Core.Animation;
@@ -34,6 +35,8 @@ public sealed class SlumberingBeetle : MonsterModel
 	private bool _isAwake;
 
 	private NSleepingVfx? _sleepingVfx;
+
+	public override IEnumerable<string> AssetPaths => base.AssetPaths.Concat(NSleepingVfx.AssetPaths);
 
 	public override int MinInitialHp => AscensionHelper.GetValueIfAscension(AscensionLevel.ToughEnemies, 89, 86);
 

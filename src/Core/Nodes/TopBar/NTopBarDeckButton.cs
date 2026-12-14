@@ -28,7 +28,7 @@ public partial class NTopBarDeckButton : NTopBarButton
 
 	private Player _player;
 
-	private CardPile _pile;
+	private CardPile? _pile;
 
 	private MegaLabel _countLabel;
 
@@ -46,7 +46,7 @@ public partial class NTopBarDeckButton : NTopBarButton
 
 	public override void _Notification(int what)
 	{
-		if ((long)what == 1)
+		if ((long)what == 1 && _pile != null)
 		{
 			_pile.CardAddFinished -= OnPileContentsChanged;
 			_pile.CardRemoveFinished -= OnPileContentsChanged;
@@ -107,7 +107,7 @@ public partial class NTopBarDeckButton : NTopBarButton
 		{
 			_elapsedTime += (float)delta * 4f;
 			_icon.Rotation = _rockBaseRotation + 0.12f * Mathf.Sin(_elapsedTime);
-			_rockBaseRotation = (float)Mathf.Lerp(_rockBaseRotation, 0.0, delta);
+			_rockBaseRotation = (float)Mathf.Lerp(_rockBaseRotation, 0.0, Mathf.Clamp(delta, 0.0, 1.0));
 		}
 	}
 

@@ -642,6 +642,7 @@ public static class CardPileCmd
 			}
 			if (pileType.HasValue && (pileType2 != PileType.Play || pileType == PileType.Hand || cardAdded.IsDupe))
 			{
+				nCard?.SetPreviewTarget(null);
 				nCard?.UpdateVisuals(pileType.Value, CardPreviewMode.Normal);
 			}
 			if (nCard != null)

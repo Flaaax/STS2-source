@@ -242,6 +242,7 @@ public class ProgressSaveManager
 			Progress.ArchitectDamage += num2;
 			if (!flag2 && !isCustomGame)
 			{
+				CharacterModeStats statsForMode = orCreateCharacterStats.GetStatsForMode(serializableRun.GameMode, flag);
 				if (serializableRun.GameMode == GameMode.Blitz)
 				{
 					result.oldMaxAscension = Progress.MaxBlitzAscension;
@@ -253,6 +254,7 @@ public class ProgressSaveManager
 					result.oldMaxAscension = orCreateCharacterStats.MaxAscension;
 					IncrementSingleplayerAscension(serializableRun, orCreateCharacterStats);
 					result.newMaxAscension = orCreateCharacterStats.MaxAscension;
+					orCreateCharacterStats.HighestAscensionWon = Math.Max(orCreateCharacterStats.HighestAscensionWon, serializableRun.Ascension);
 				}
 				else
 				{
@@ -260,9 +262,9 @@ public class ProgressSaveManager
 					IncrementMultiplayerAscension(serializableRun);
 					result.newMaxAscension = Progress.MaxMultiplayerAscension;
 				}
-				orCreateCharacterStats.TotalWins++;
-				orCreateCharacterStats.CurrentWinStreak++;
-				orCreateCharacterStats.BestWinStreak = Math.Max(orCreateCharacterStats.BestWinStreak, orCreateCharacterStats.CurrentWinStreak);
+				statsForMode.TotalWins++;
+				statsForMode.CurrentWinStreak++;
+				statsForMode.BestWinStreak = Math.Max(statsForMode.BestWinStreak, statsForMode.CurrentWinStreak);
 				if (flag3 && !isCustomGame)
 				{
 					CharacterStats orCreateCharacterStats2 = Progress.GetOrCreateCharacterStats(serializablePlayer.ExtraFields.IsPlayingRotatingCharacter ? ModelDb.GetId<RotatingCharacter>() : serializablePlayer.CharacterId);
@@ -275,9 +277,9 @@ public class ProgressSaveManager
 					UpdateDreadWinStreakOnVictory(orCreateCharacterStats2, flag);
 					SetPendingDreadWinStreakResult(orCreateCharacterStats2.Id, flag, wasReset: false, previousStartingRotationCharacter, previousStreak, 1);
 				}
-				if (orCreateCharacterStats.FastestWinTime < 0 || orCreateCharacterStats.FastestWinTime > serializableRun.RunTime)
+				if (statsForMode.FastestWinTime < 0 || statsForMode.FastestWinTime > serializableRun.RunTime)
 				{
-					orCreateCharacterStats.FastestWinTime = serializableRun.RunTime;
+					statsForMode.FastestWinTime = serializableRun.RunTime;
 				}
 			}
 		}
@@ -285,8 +287,9 @@ public class ProgressSaveManager
 		{
 			if (!flag2 && !isCustomGame)
 			{
-				orCreateCharacterStats.CurrentWinStreak = 0L;
-				orCreateCharacterStats.TotalLosses++;
+				CharacterModeStats statsForMode2 = orCreateCharacterStats.GetStatsForMode(serializableRun.GameMode, flag);
+				statsForMode2.CurrentWinStreak = 0L;
+				statsForMode2.TotalLosses++;
 				if (flag3)
 				{
 					CharacterStats orCreateCharacterStats3 = Progress.GetOrCreateCharacterStats(serializablePlayer.ExtraFields.IsPlayingRotatingCharacter ? ModelDb.GetId<RotatingCharacter>() : serializablePlayer.CharacterId);
@@ -474,7 +477,7 @@ public class ProgressSaveManager
 		{
 			TryObtainEpochPostRun(EpochModel.Get<DailyRunEpoch>(), serializablePlayer, serializableRun);
 		}
-		if (count2 >= count && list.All((CharacterStats stats) => stats.MaxAscension >= 10) && !GameModeHelper.AreAchievementsAndEpochsLocked(serializableRun.GameMode, serializableRun.IsCustomGame) && TryObtainEpochPostRun(EpochModel.Get<DreadEpoch>(), serializablePlayer, serializableRun))
+		if (count2 >= count && list.All((CharacterStats stats) => stats.HighestAscensionWon >= 10) && !GameModeHelper.AreAchievementsAndEpochsLocked(serializableRun.GameMode, serializableRun.IsCustomGame) && TryObtainEpochPostRun(EpochModel.Get<DreadEpoch>(), serializablePlayer, serializableRun))
 		{
 			Progress.ObtainEpochOverride(EpochModel.GetId<DreadEpoch>(), EpochState.Obtained);
 		}
@@ -554,7 +557,7 @@ public class ProgressSaveManager
 		CharacterStats statsForCharacter = Progress.GetStatsForCharacter(ModelDb.GetId<Defect>());
 		if (statsForCharacter != null)
 		{
-			return statsForCharacter.TotalWins + statsForCharacter.TotalLosses > 0;
+			return statsForCharacter.StandardStats.TotalWins + statsForCharacter.StandardStats.TotalLosses > 0;
 		}
 		return false;
 	}
@@ -565,7 +568,7 @@ public class ProgressSaveManager
 		{
 			CheckAscensionOneCompleted(serializablePlayer, serializableRun);
 			string id = EpochModel.GetId<CustomAndSeedsEpoch>();
-			if (Progress.Wins >= 3)
+			if (Progress.GetTotalNumberOfWins() >= 3)
 			{
 				TryObtainEpochPostRun(EpochModel.Get(id), serializablePlayer, serializableRun);
 			}

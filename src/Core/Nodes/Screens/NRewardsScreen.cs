@@ -498,11 +498,11 @@ public partial class NRewardsScreen : Control, IOverlayScreen, IScreenContext
 		}
 		if (_targetDragPos.Y < Mathf.Min(ScrollLimitBottom, 0f))
 		{
-			_targetDragPos.Y = Mathf.Lerp(_targetDragPos.Y, ScrollLimitBottom, (float)delta * 12f);
+			_targetDragPos.Y = Mathf.Lerp(_targetDragPos.Y, ScrollLimitBottom, Mathf.Clamp((float)delta * 12f, 0f, 1f));
 		}
 		else if (_targetDragPos.Y > Mathf.Max(ScrollLimitBottom, 0f))
 		{
-			_targetDragPos.Y = Mathf.Lerp(_targetDragPos.Y, 35f, (float)delta * 12f);
+			_targetDragPos.Y = Mathf.Lerp(_targetDragPos.Y, 35f, Mathf.Clamp((float)delta * 12f, 0f, 1f));
 		}
 	}
 

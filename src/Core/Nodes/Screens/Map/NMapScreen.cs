@@ -264,37 +264,21 @@ public partial class NMapScreen : Control, IScreenContext, INetCursorPositionTra
 			Drawings.ClearAllLines();
 		}
 		_hasPlayedAnimation = false;
-		int rowCount = map.GetRowCount();
-		int columnCount = map.GetColumnCount();
 		List<NMapPoint> list = new List<NMapPoint>();
-		float[] array = new float[rowCount];
+		Dictionary<MapCoord, MapPointSize> dictionary = new Dictionary<MapCoord, MapPointSize>();
 		foreach (MapPoint allMapPoint in map.GetAllMapPoints())
 		{
 			NMapPoint nMapPoint = NNormalMapPoint.Create(allMapPoint, this, _runState);
-			float val = array[allMapPoint.coord.row];
-			val = Math.Max(val, nMapPoint.Size.Y * nMapPoint.Scale.Y);
-			array[allMapPoint.coord.row] = val;
+			dictionary[allMapPoint.coord] = new MapPointSize(nMapPoint.Size.Y * nMapPoint.Scale.Y, nMapPoint.PivotOffset);
 			list.Add(nMapPoint);
 		}
-		float num = ((map.SecondBossMapPoint != null) ? 0.9f : 1f);
-		float num2 = array.Sum();
-		Vector2 vector = new Vector2(1050f / (float)columnCount, (2325f * num - num2) / (float)(rowCount - 1));
-		Rng rng = new Rng(seed, $"map_jitter_{_runState.CurrentActIndex}");
-		bool flag = map is BlitzActMap;
-		Vector2 vector2 = new Vector2(flag ? 530f : 460f, 1280f);
+		MapPointLayout mapPointLayout = LayOutPoints(map, seed, _runState.CurrentActIndex, dictionary);
+		float spacingScale = mapPointLayout.SpacingScale;
 		foreach (NMapPoint item in list)
 		{
 			_mapPointDictionary.Add(item.Point.coord, item);
 			_points.AddChildSafely(item);
-			float num3 = vector.Y * (float)item.Point.coord.row + array.Take(item.Point.coord.row).Sum() + item.PivotOffset.Y;
-			item.Position = ToCenterAnchoredPosition(vector2 + (float)item.Point.coord.col * vector.X * Vector2.Right + num3 * Vector2.Up - item.PivotOffset, _points.Size);
-			if (item is NNormalMapPoint)
-			{
-				Vector2 vector3 = new Vector2(21f, 25f * (flag ? 0.5f : 1f));
-				float x = rng.NextFloat(0f - vector3.X, vector3.X);
-				float y = rng.NextFloat(0f - vector3.Y, vector3.Y);
-				item.Position += new Vector2(x, y);
-			}
+			item.Position = ToCenterAnchoredPosition(mapPointLayout.GridPointPositions[item.Point.coord], _points.Size);
 			if (item is NNormalMapPoint nNormalMapPoint)
 			{
 				nNormalMapPoint.SetAngle(Rng.Chaotic.NextGaussianFloat(0f, 8f));
@@ -303,14 +287,14 @@ public partial class NMapScreen : Control, IScreenContext, INetCursorPositionTra
 		ActModel act = _runState.Act;
 		ActModel act2 = _runState.Act;
 		_bossPointNode = NBossMapPoint.Create(map.BossMapPoint, this, act2.BossEncounter, _runState);
-		_bossPointNode.Position = new Vector2(-200f, -1980f * num);
+		_bossPointNode.Position = new Vector2(-200f, -1980f * spacingScale);
 		_points.AddChildSafely(_bossPointNode);
 		_mapPointDictionary[map.BossMapPoint.coord] = _bossPointNode;
 		if (map.SecondBossMapPoint != null)
 		{
 			_bossPointNode.Scale = new Vector2(0.75f, 0.75f);
 			_secondBossPointNode = NBossMapPoint.Create(map.SecondBossMapPoint, this, act2.SecondBossEncounter, _runState);
-			_secondBossPointNode.Position = new Vector2(-200f, -2280f * num);
+			_secondBossPointNode.Position = new Vector2(-200f, -2280f * spacingScale);
 			_secondBossPointNode.Scale = new Vector2(0.75f, 0.75f);
 			_points.AddChildSafely(_secondBossPointNode);
 			_mapPointDictionary[map.SecondBossMapPoint.coord] = _secondBossPointNode;
@@ -318,13 +302,12 @@ public partial class NMapScreen : Control, IScreenContext, INetCursorPositionTra
 		if (map.StartingMapPoint.PointType == MapPointType.Ancient)
 		{
 			_startingPointNode = NAncientMapPoint.Create(map.StartingMapPoint, this, act.Ancient, _runState);
-			_startingPointNode.Position = new Vector2(-80f, (float)map.StartingMapPoint.coord.row * (0f - vector.Y) + 720f);
 		}
 		else
 		{
 			_startingPointNode = NNormalMapPoint.Create(map.StartingMapPoint, this, _runState);
-			_startingPointNode.Position = new Vector2(-80f, (float)map.StartingMapPoint.coord.row * (0f - vector.Y) + 800f);
 		}
+		_startingPointNode.Position = mapPointLayout.StartingPointPosition;
 		_points.AddChildSafely(_startingPointNode);
 		_mapPointDictionary[map.StartingMapPoint.coord] = _startingPointNode;
 		foreach (MapPoint allMapPoint2 in map.GetAllMapPoints())
@@ -352,12 +335,12 @@ public partial class NMapScreen : Control, IScreenContext, INetCursorPositionTra
 		{
 			IEnumerable<MapPoint> pointsInRow = map.GetPointsInRow(j);
 			List<NMapPoint> list2 = pointsInRow.Select((MapPoint p) => _mapPointDictionary[p.coord]).ToList();
-			for (int num4 = 0; num4 < list2.Count; num4++)
+			for (int num = 0; num < list2.Count; num++)
 			{
-				list2[num4].FocusNeighborLeft = ((num4 > 0) ? list2[num4 - 1].GetPath() : list2[num4].GetPath());
-				list2[num4].FocusNeighborRight = ((num4 < list2.Count - 1) ? list2[num4 + 1].GetPath() : list2[num4].GetPath());
-				list2[num4].FocusNeighborTop = list2[num4].GetPath();
-				list2[num4].FocusNeighborBottom = list2[num4].GetPath();
+				list2[num].FocusNeighborLeft = ((num > 0) ? list2[num - 1].GetPath() : list2[num].GetPath());
+				list2[num].FocusNeighborRight = ((num < list2.Count - 1) ? list2[num + 1].GetPath() : list2[num].GetPath());
+				list2[num].FocusNeighborTop = list2[num].GetPath();
+				list2[num].FocusNeighborBottom = list2[num].GetPath();
 			}
 		}
 		_startingPointNode.FocusNeighborLeft = _startingPointNode.GetPath();
@@ -399,6 +382,44 @@ public partial class NMapScreen : Control, IScreenContext, INetCursorPositionTra
 			IReadOnlyList<TextureRect> value2 = CreatePath(lineEndpoint, lineEndpoint2, _pathsContainer, _runState.Act.MapUntraveledColor);
 			_paths.Add((mapPoint.coord, child.coord), value2);
 		}
+	}
+
+	/// <summary>
+	/// Lays out the grid points and the starting point. Grid point positions are in the 1920x1080 layout frame and go
+	/// through <see cref="M:MegaCrit.Sts2.Core.Nodes.Screens.Map.NMapScreen.ToCenterAnchoredPosition(Godot.Vector2,Godot.Vector2)" /> once their node is parented. The starting point position is
+	/// assigned before its node is parented, so it lands as an offset from the container's centre. <c>sizes</c> holds
+	/// the drawn height and pivot of each grid point's node.
+	/// </summary>
+	internal static MapPointLayout LayOutPoints(ActMap map, ulong seed, int actIndex, IReadOnlyDictionary<MapCoord, MapPointSize> sizes)
+	{
+		int rowCount = map.GetRowCount();
+		int columnCount = map.GetColumnCount();
+		float[] array = new float[rowCount];
+		foreach (MapPoint allMapPoint in map.GetAllMapPoints())
+		{
+			array[allMapPoint.coord.row] = Math.Max(array[allMapPoint.coord.row], sizes[allMapPoint.coord].Height);
+		}
+		float num = ((map.SecondBossMapPoint != null) ? 0.9f : 1f);
+		float num2 = array.Sum();
+		Vector2 vector = new Vector2(1050f / (float)columnCount, (2325f * num - num2) / (float)(rowCount - 1));
+		Rng rng = new Rng(seed, $"map_jitter_{actIndex}");
+		bool flag = map is BlitzActMap;
+		Vector2 vector2 = new Vector2(flag ? 530f : 460f, 1280f);
+		Dictionary<MapCoord, Vector2> dictionary = new Dictionary<MapCoord, Vector2>();
+		foreach (MapPoint allMapPoint2 in map.GetAllMapPoints())
+		{
+			Vector2 pivotOffset = sizes[allMapPoint2.coord].PivotOffset;
+			float num3 = vector.Y * (float)allMapPoint2.coord.row + array.Take(allMapPoint2.coord.row).Sum() + pivotOffset.Y;
+			Vector2 vector3 = vector2 + (float)allMapPoint2.coord.col * vector.X * Vector2.Right + num3 * Vector2.Up - pivotOffset;
+			Vector2 vector4 = new Vector2(21f, 25f * (flag ? 0.5f : 1f));
+			float x = rng.NextFloat(0f - vector4.X, vector4.X);
+			float y = rng.NextFloat(0f - vector4.Y, vector4.Y);
+			bool flag2 = map.StartingMapPoint.Children.Contains(allMapPoint2);
+			dictionary[allMapPoint2.coord] = (flag2 ? vector3 : (vector3 + new Vector2(x, y)));
+		}
+		float num4 = ((map.StartingMapPoint.PointType == MapPointType.Ancient) ? 720f : 800f);
+		Vector2 startingPointPosition = new Vector2(-80f, (float)map.StartingMapPoint.coord.row * (0f - vector.Y) + num4);
+		return new MapPointLayout(dictionary, startingPointPosition, num);
 	}
 
 	/// <summary>
@@ -665,7 +686,7 @@ public partial class NMapScreen : Control, IScreenContext, INetCursorPositionTra
 		if (_mapContainer.Position != _targetDragPos)
 		{
 			float a = Mathf.Sign(_mapContainer.Position.Y - _targetDragPos.Y);
-			_mapContainer.Position = _mapContainer.Position.Lerp(_targetDragPos, (float)delta * 15f);
+			_mapContainer.Position = _mapContainer.Position.Lerp(_targetDragPos, Mathf.Clamp((float)delta * 15f, 0f, 1f));
 			float b = Mathf.Sign(_mapContainer.Position.Y - _targetDragPos.Y);
 			if (Math.Abs(_mapContainer.Position.Y - _targetDragPos.Y) < 0.5f || !Mathf.IsEqualApprox(a, b))
 			{
@@ -676,11 +697,11 @@ public partial class NMapScreen : Control, IScreenContext, INetCursorPositionTra
 		{
 			if (_targetDragPos.Y < -600f)
 			{
-				_targetDragPos = _targetDragPos.Lerp(new Vector2(0f, -600f), (float)delta * 12f);
+				_targetDragPos = _targetDragPos.Lerp(new Vector2(0f, -600f), Mathf.Clamp((float)delta * 12f, 0f, 1f));
 			}
 			else if (_targetDragPos.Y > 1800f)
 			{
-				_targetDragPos = _targetDragPos.Lerp(new Vector2(0f, 1800f), (float)delta * 12f);
+				_targetDragPos = _targetDragPos.Lerp(new Vector2(0f, 1800f), Mathf.Clamp((float)delta * 12f, 0f, 1f));
 			}
 		}
 		NGame.Instance.RemoteCursorContainer.ForceUpdateAllCursors();

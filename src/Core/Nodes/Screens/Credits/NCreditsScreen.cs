@@ -289,7 +289,7 @@ public partial class NCreditsScreen : Control, IScreenContext
 	{
 		float num = (float)delta;
 		_targetPosition -= 80f * num;
-		_screenContents.Position = _screenContents.Position.Lerp(new Vector2(_screenContents.Position.X, _targetPosition), num * 20f);
+		_screenContents.Position = _screenContents.Position.Lerp(new Vector2(_screenContents.Position.X, _targetPosition), Mathf.Clamp(num * 20f, 0f, 1f));
 	}
 
 	/// <summary>

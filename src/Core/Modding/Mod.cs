@@ -41,9 +41,8 @@ public class Mod
 	public SemanticVersion? version;
 
 	/// <summary>
-	/// The C# assemblies loaded with the mod, if any.
-	/// There are usually only zero or one in the list. Mods can register more assemblies, e.g. in the situation where
-	/// they create dynamic assemblies.
+	/// The C# assemblies loaded with the mod, if any: the ones from the manifest's extra_dlls, then the main DLL.
+	/// Mods can register more assemblies, e.g. in the situation where they create dynamic assemblies.
 	/// </summary>
 	public List<Assembly> assemblies = new List<Assembly>();
 
@@ -60,4 +59,10 @@ public class Mod
 	/// with DISABLESTEAMWORKS.
 	/// </summary>
 	public ulong? workshopId;
+
+	/// <summary>
+	/// The value <see cref="F:MegaCrit.Sts2.Core.Modding.Mod.path" /> had when the game read the manifest. <see cref="T:MegaCrit.Sts2.Core.Modding.ModStorage" /> reads the mod's files
+	/// from here, because any mod can reassign <see cref="F:MegaCrit.Sts2.Core.Modding.Mod.path" />.
+	/// </summary>
+	internal string? DiscoveredPath { get; init; }
 }

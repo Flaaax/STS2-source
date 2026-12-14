@@ -10,12 +10,12 @@ namespace MegaCrit.Sts2.Core.Models.Cards;
 
 public sealed class Sow : CardModel
 {
-	protected override IEnumerable<DynamicVar> CanonicalVars => new global::_003C_003Ez__ReadOnlySingleElementList<DynamicVar>(new DamageVar(8m, ValueProp.Move));
+	protected override IEnumerable<DynamicVar> CanonicalVars => new global::_003C_003Ez__ReadOnlySingleElementList<DynamicVar>(new DamageVar(12m, ValueProp.Move));
 
 	public override IEnumerable<CardKeyword> CanonicalKeywords => new global::_003C_003Ez__ReadOnlySingleElementList<CardKeyword>(CardKeyword.Retain);
 
 	public Sow()
-		: base(1, CardType.Attack, CardRarity.Common, TargetType.AllEnemies)
+		: base(2, CardType.Attack, CardRarity.Common, TargetType.AllEnemies)
 	{
 	}
 
@@ -28,6 +28,6 @@ public sealed class Sow : CardModel
 
 	protected override void OnUpgrade()
 	{
-		base.DynamicVars.Damage.UpgradeValueBy(3m);
+		base.DynamicVars.Damage.UpgradeValueBy(4m);
 	}
 }

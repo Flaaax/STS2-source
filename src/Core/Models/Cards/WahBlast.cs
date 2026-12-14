@@ -30,9 +30,9 @@ public sealed class WahBlast : CardModel
 	{
 		get
 		{
-			if (!MelodyCmd.PlayedChoThisTurn(base.Owner))
+			if (!MelodyCmd.HasChoMelody(base.Owner))
 			{
-				return MelodyCmd.PlayedKiThisTurn(base.Owner);
+				return MelodyCmd.HasKiMelody(base.Owner);
 			}
 			return true;
 		}

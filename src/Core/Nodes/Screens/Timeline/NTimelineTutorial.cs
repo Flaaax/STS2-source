@@ -5,6 +5,8 @@ using MegaCrit.Sts2.Core.Helpers;
 using MegaCrit.Sts2.Core.Localization;
 using MegaCrit.Sts2.Core.Nodes.GodotExtensions;
 using MegaCrit.Sts2.Core.Nodes.Screens.ScreenContext;
+using MegaCrit.Sts2.Core.Saves;
+using MegaCrit.Sts2.Core.Settings;
 
 namespace MegaCrit.Sts2.Core.Nodes.Screens.Timeline;
 
@@ -40,8 +42,9 @@ public partial class NTimelineTutorial : Control, IScreenContext
 	{
 		_acknowledgeButton.Disable();
 		_tween?.FastForwardToCompletion();
+		bool flag = SaveManager.Instance.PrefsSave.FastMode == FastModeType.Fast;
 		_tween = CreateTween();
-		_tween.TweenProperty(this, "modulate:a", 0f, 0.5);
+		_tween.TweenProperty(this, "modulate:a", 0f, flag ? 0.2 : 0.5);
 		_tween.Chain().TweenCallback(Callable.From(delegate
 		{
 			TaskHelper.RunSafely(_timeline.SpawnFirstTimeTimeline());
@@ -57,19 +60,20 @@ public partial class NTimelineTutorial : Control, IScreenContext
 		Color modulate = _text.Modulate;
 		modulate.A = 0f;
 		text.Modulate = modulate;
+		bool flag = SaveManager.Instance.PrefsSave.FastMode == FastModeType.Fast;
 		_tween?.FastForwardToCompletion();
 		_tween = CreateTween();
-		_tween.TweenProperty(_text, "visible_ratio", 1f, 2.0).SetEase(Tween.EaseType.Out).SetTrans(Tween.TransitionType.Quad);
-		_tween.Parallel().TweenProperty(_text, "modulate:a", 1f, 1.0);
+		_tween.TweenProperty(_text, "visible_ratio", 1f, flag ? 0.8 : 2.0).SetEase(Tween.EaseType.Out).SetTrans(Tween.TransitionType.Quad);
+		_tween.Parallel().TweenProperty(_text, "modulate:a", 1f, flag ? 0.4 : 1.0);
 		_tween.Chain().TweenCallback(Callable.From(delegate
 		{
 			_acknowledgeButton.Enable();
 		}));
 		_tween.Parallel().TweenProperty(_acknowledgeButton, "modulate:a", 1f, 0.3).SetEase(Tween.EaseType.Out)
 			.SetTrans(Tween.TransitionType.Cubic)
-			.SetDelay(1.0);
+			.SetDelay(flag ? 0.4 : 1.0);
 		_tween.Parallel().TweenProperty(_acknowledgeButton, "position:y", 920f, 0.3).SetEase(Tween.EaseType.Out)
 			.SetTrans(Tween.TransitionType.Back)
-			.SetDelay(1.0);
+			.SetDelay(flag ? 0.4 : 1.0);
 	}
 }

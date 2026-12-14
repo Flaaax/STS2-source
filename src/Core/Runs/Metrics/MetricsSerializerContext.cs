@@ -20,6 +20,7 @@ namespace MegaCrit.Sts2.Core.Runs.Metrics;
 [JsonSerializable(typeof(AchievementMetric))]
 [JsonSerializable(typeof(EpochMetric))]
 [JsonSerializable(typeof(SettingsDataMetric))]
+[JsonSerializable(typeof(GameModeMetric))]
 [GeneratedCode("System.Text.Json.SourceGeneration", "9.0.12.31616")]
 internal class MetricsSerializerContext : JsonSerializerContext, IJsonTypeInfoResolver
 {
@@ -42,6 +43,8 @@ internal class MetricsSerializerContext : JsonSerializerContext, IJsonTypeInfoRe
 	private JsonTypeInfo<EncounterMetric>? _EncounterMetric;
 
 	private JsonTypeInfo<EventChoiceMetric>? _EventChoiceMetric;
+
+	private JsonTypeInfo<GameModeMetric>? _GameModeMetric;
 
 	private JsonTypeInfo<RunMetrics>? _RunMetrics;
 
@@ -119,17 +122,17 @@ internal class MetricsSerializerContext : JsonSerializerContext, IJsonTypeInfoRe
 
 	private static readonly JsonEncodedText PropName_turns = JsonEncodedText.Encode("turns");
 
-	private static readonly JsonEncodedText PropName_playerId = JsonEncodedText.Encode("playerId");
+	private static readonly JsonEncodedText PropName_buildType = JsonEncodedText.Encode("buildType");
 
 	private static readonly JsonEncodedText PropName_gameMode = JsonEncodedText.Encode("gameMode");
+
+	private static readonly JsonEncodedText PropName_playerId = JsonEncodedText.Encode("playerId");
 
 	private static readonly JsonEncodedText PropName_character = JsonEncodedText.Encode("character");
 
 	private static readonly JsonEncodedText PropName_numPlayers = JsonEncodedText.Encode("numPlayers");
 
 	private static readonly JsonEncodedText PropName_team = JsonEncodedText.Encode("team");
-
-	private static readonly JsonEncodedText PropName_buildType = JsonEncodedText.Encode("buildType");
 
 	private static readonly JsonEncodedText PropName_ascension = JsonEncodedText.Encode("ascension");
 
@@ -254,6 +257,11 @@ internal class MetricsSerializerContext : JsonSerializerContext, IJsonTypeInfoRe
 	/// Defines the source generated JSON serialization contract metadata for a given type.
 	/// </summary>
 	public JsonTypeInfo<EventChoiceMetric> EventChoiceMetric => _EventChoiceMetric ?? (_EventChoiceMetric = (JsonTypeInfo<EventChoiceMetric>)base.Options.GetTypeInfo(typeof(EventChoiceMetric)));
+
+	/// <summary>
+	/// Defines the source generated JSON serialization contract metadata for a given type.
+	/// </summary>
+	public JsonTypeInfo<GameModeMetric> GameModeMetric => _GameModeMetric ?? (_GameModeMetric = (JsonTypeInfo<GameModeMetric>)base.Options.GetTypeInfo(typeof(GameModeMetric)));
 
 	/// <summary>
 	/// Defines the source generated JSON serialization contract metadata for a given type.
@@ -1116,6 +1124,150 @@ internal class MetricsSerializerContext : JsonSerializerContext, IJsonTypeInfoRe
 		writer.WriteString(PropName_act, value.act);
 		writer.WriteString(PropName_picked, value.picked);
 		writer.WriteEndObject();
+	}
+
+	private JsonTypeInfo<GameModeMetric> Create_GameModeMetric(JsonSerializerOptions options)
+	{
+		if (!TryGetTypeInfoForRuntimeCustomConverter(options, out JsonTypeInfo<GameModeMetric> jsonTypeInfo))
+		{
+			JsonObjectInfoValues<GameModeMetric> jsonObjectInfoValues = new JsonObjectInfoValues<GameModeMetric>();
+			jsonObjectInfoValues.ObjectCreator = null;
+			jsonObjectInfoValues.ObjectWithParameterizedConstructorCreator = (object[] args) => new GameModeMetric
+			{
+				BuildId = (string)args[0],
+				BuildType = (string)args[1],
+				GameMode = (string)args[2]
+			};
+			jsonObjectInfoValues.PropertyMetadataInitializer = (JsonSerializerContext _) => GameModeMetricPropInit(options);
+			jsonObjectInfoValues.ConstructorParameterMetadataInitializer = GameModeMetricCtorParamInit;
+			jsonObjectInfoValues.ConstructorAttributeProviderFactory = () => typeof(GameModeMetric).GetConstructor(BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic, null, Array.Empty<Type>(), null);
+			jsonObjectInfoValues.SerializeHandler = GameModeMetricSerializeHandler;
+			JsonObjectInfoValues<GameModeMetric> objectInfo = jsonObjectInfoValues;
+			jsonTypeInfo = JsonMetadataServices.CreateObjectInfo(options, objectInfo);
+			jsonTypeInfo.NumberHandling = null;
+		}
+		jsonTypeInfo.OriginatingResolver = this;
+		return jsonTypeInfo;
+	}
+
+	private static JsonPropertyInfo[] GameModeMetricPropInit(JsonSerializerOptions options)
+	{
+		JsonPropertyInfo[] array = new JsonPropertyInfo[3];
+		JsonPropertyInfoValues<string> jsonPropertyInfoValues = new JsonPropertyInfoValues<string>();
+		jsonPropertyInfoValues.IsProperty = true;
+		jsonPropertyInfoValues.IsPublic = true;
+		jsonPropertyInfoValues.IsVirtual = false;
+		jsonPropertyInfoValues.DeclaringType = typeof(GameModeMetric);
+		jsonPropertyInfoValues.Converter = null;
+		jsonPropertyInfoValues.Getter = (object obj) => ((GameModeMetric)obj).BuildId;
+		jsonPropertyInfoValues.Setter = delegate
+		{
+			throw new InvalidOperationException("Setting init-only properties is not supported in source generation mode.");
+		};
+		jsonPropertyInfoValues.IgnoreCondition = null;
+		jsonPropertyInfoValues.HasJsonInclude = false;
+		jsonPropertyInfoValues.IsExtensionData = false;
+		jsonPropertyInfoValues.NumberHandling = null;
+		jsonPropertyInfoValues.PropertyName = "BuildId";
+		jsonPropertyInfoValues.JsonPropertyName = "buildId";
+		jsonPropertyInfoValues.AttributeProviderFactory = () => typeof(GameModeMetric).GetProperty("BuildId", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic, null, typeof(string), Array.Empty<Type>(), null);
+		JsonPropertyInfoValues<string> propertyInfo = jsonPropertyInfoValues;
+		array[0] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo);
+		array[0].IsRequired = true;
+		array[0].IsGetNullable = false;
+		array[0].IsSetNullable = false;
+		jsonPropertyInfoValues = new JsonPropertyInfoValues<string>();
+		jsonPropertyInfoValues.IsProperty = true;
+		jsonPropertyInfoValues.IsPublic = true;
+		jsonPropertyInfoValues.IsVirtual = false;
+		jsonPropertyInfoValues.DeclaringType = typeof(GameModeMetric);
+		jsonPropertyInfoValues.Converter = null;
+		jsonPropertyInfoValues.Getter = (object obj) => ((GameModeMetric)obj).BuildType;
+		jsonPropertyInfoValues.Setter = delegate
+		{
+			throw new InvalidOperationException("Setting init-only properties is not supported in source generation mode.");
+		};
+		jsonPropertyInfoValues.IgnoreCondition = null;
+		jsonPropertyInfoValues.HasJsonInclude = false;
+		jsonPropertyInfoValues.IsExtensionData = false;
+		jsonPropertyInfoValues.NumberHandling = null;
+		jsonPropertyInfoValues.PropertyName = "BuildType";
+		jsonPropertyInfoValues.JsonPropertyName = "buildType";
+		jsonPropertyInfoValues.AttributeProviderFactory = () => typeof(GameModeMetric).GetProperty("BuildType", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic, null, typeof(string), Array.Empty<Type>(), null);
+		JsonPropertyInfoValues<string> propertyInfo2 = jsonPropertyInfoValues;
+		array[1] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo2);
+		array[1].IsRequired = true;
+		array[1].IsGetNullable = false;
+		array[1].IsSetNullable = false;
+		jsonPropertyInfoValues = new JsonPropertyInfoValues<string>();
+		jsonPropertyInfoValues.IsProperty = true;
+		jsonPropertyInfoValues.IsPublic = true;
+		jsonPropertyInfoValues.IsVirtual = false;
+		jsonPropertyInfoValues.DeclaringType = typeof(GameModeMetric);
+		jsonPropertyInfoValues.Converter = null;
+		jsonPropertyInfoValues.Getter = (object obj) => ((GameModeMetric)obj).GameMode;
+		jsonPropertyInfoValues.Setter = delegate
+		{
+			throw new InvalidOperationException("Setting init-only properties is not supported in source generation mode.");
+		};
+		jsonPropertyInfoValues.IgnoreCondition = null;
+		jsonPropertyInfoValues.HasJsonInclude = false;
+		jsonPropertyInfoValues.IsExtensionData = false;
+		jsonPropertyInfoValues.NumberHandling = null;
+		jsonPropertyInfoValues.PropertyName = "GameMode";
+		jsonPropertyInfoValues.JsonPropertyName = "gameMode";
+		jsonPropertyInfoValues.AttributeProviderFactory = () => typeof(GameModeMetric).GetProperty("GameMode", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic, null, typeof(string), Array.Empty<Type>(), null);
+		JsonPropertyInfoValues<string> propertyInfo3 = jsonPropertyInfoValues;
+		array[2] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo3);
+		array[2].IsRequired = true;
+		array[2].IsGetNullable = false;
+		array[2].IsSetNullable = false;
+		return array;
+	}
+
+	private void GameModeMetricSerializeHandler(Utf8JsonWriter writer, GameModeMetric? value)
+	{
+		if (value == null)
+		{
+			writer.WriteNullValue();
+			return;
+		}
+		writer.WriteStartObject();
+		writer.WriteString(PropName_buildId, value.BuildId);
+		writer.WriteString(PropName_buildType, value.BuildType);
+		writer.WriteString(PropName_gameMode, value.GameMode);
+		writer.WriteEndObject();
+	}
+
+	private static JsonParameterInfoValues[] GameModeMetricCtorParamInit()
+	{
+		return new JsonParameterInfoValues[3]
+		{
+			new JsonParameterInfoValues
+			{
+				Name = "BuildId",
+				ParameterType = typeof(string),
+				Position = 0,
+				IsNullable = false,
+				IsMemberInitializer = true
+			},
+			new JsonParameterInfoValues
+			{
+				Name = "BuildType",
+				ParameterType = typeof(string),
+				Position = 1,
+				IsNullable = false,
+				IsMemberInitializer = true
+			},
+			new JsonParameterInfoValues
+			{
+				Name = "GameMode",
+				ParameterType = typeof(string),
+				Position = 2,
+				IsNullable = false,
+				IsMemberInitializer = true
+			}
+		};
 	}
 
 	private JsonTypeInfo<RunMetrics> Create_RunMetrics(JsonSerializerOptions options)
@@ -3121,6 +3273,10 @@ internal class MetricsSerializerContext : JsonSerializerContext, IJsonTypeInfoRe
 		if (type == typeof(EventChoiceMetric))
 		{
 			return Create_EventChoiceMetric(options);
+		}
+		if (type == typeof(GameModeMetric))
+		{
+			return Create_GameModeMetric(options);
 		}
 		if (type == typeof(RunMetrics))
 		{

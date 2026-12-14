@@ -57,7 +57,7 @@ public sealed class ShowOff : CardModel
 	{
 		new IntVar("BaseAim", 5m),
 		new PowerVar<AimPower>(CurrentAim),
-		new PowerVar<ShowOffPower>(2m)
+		new PowerVar<ShowOffPower>(3m)
 	});
 
 	public ShowOff()

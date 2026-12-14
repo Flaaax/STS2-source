@@ -77,7 +77,7 @@ public partial class NEpochChains : TextureRect
 	public void Unlock()
 	{
 		bool flag = SaveManager.Instance.PrefsSave.FastMode == FastModeType.Fast;
-		TaskHelper.RunSafely(Unlocking(flag ? (_duration * 0.5f) : _duration));
+		TaskHelper.RunSafely(Unlocking(flag ? (_duration * 0.4f) : _duration));
 	}
 
 	public async Task Unlocking(float duration)

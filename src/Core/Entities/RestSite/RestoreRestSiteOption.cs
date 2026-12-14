@@ -1,7 +1,9 @@
+using System.Collections.Generic;
 using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
 using Godot;
+using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.Helpers;
 using MegaCrit.Sts2.Core.Models;
@@ -14,7 +16,20 @@ namespace MegaCrit.Sts2.Core.Entities.RestSite;
 
 public class RestoreRestSiteOption : RestSiteOption
 {
+	private int _hpBeforeSelection;
+
 	public override string OptionId => "RESTORE";
+
+	public override IEnumerable<string> AssetPaths
+	{
+		get
+		{
+			List<string> list = new List<string>();
+			list.AddRange(base.AssetPaths);
+			list.AddRange(NWuppyReviveVfx.AssetPaths);
+			return new _003C_003Ez__ReadOnlyList<string>(list);
+		}
+	}
 
 	public override bool IsEnabled
 	{
@@ -40,16 +55,22 @@ public class RestoreRestSiteOption : RestSiteOption
 		{
 			if (relic is Wuppy wuppy)
 			{
+				_hpBeforeSelection = wuppy.CurrentHp;
 				wuppy.CurrentHp = wuppy.MaxHp;
 			}
 		}
 		return Task.FromResult(result: true);
 	}
 
-	public override Task DoLocalPostSelectVfx(CancellationToken ct = default(CancellationToken))
+	public override async Task DoLocalPostSelectVfx(CancellationToken ct = default(CancellationToken))
 	{
 		base.Owner.Relics.OfType<Wuppy>().FirstOrDefault()?.Flash();
-		return Task.CompletedTask;
+		if (_hpBeforeSelection == 0)
+		{
+			NWuppyReviveVfx nWuppyReviveVfx = NWuppyReviveVfx.ShowScreen();
+			await nWuppyReviveVfx.PlayAnimation();
+			await Cmd.Wait(0.25f, ct);
+		}
 	}
 
 	public override Task DoRemotePostSelectVfx()

@@ -49,7 +49,7 @@ public partial class NSpineSpriteBoneFollower : Node2D
 			}
 			else
 			{
-				base.GlobalPosition = base.GlobalPosition.Lerp(globalBoneTransform.Value.Origin, _interpolationSpeed);
+				base.GlobalPosition = base.GlobalPosition.Lerp(globalBoneTransform.Value.Origin, 1f - Mathf.Pow(1f - _interpolationSpeed, (float)delta * 60f));
 			}
 		}
 	}

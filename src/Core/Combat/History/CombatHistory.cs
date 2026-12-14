@@ -91,6 +91,11 @@ public class CombatHistory
 		Add(combatState, new EnergySpentEntry(amount, player, combatState.RoundNumber, combatState.CurrentSide, this, combatState.Players));
 	}
 
+	public void MelodiesLost(ICombatState combatState, Player player)
+	{
+		Add(combatState, new MelodiesLostEntry(player, combatState.RoundNumber, combatState.CurrentSide, this, combatState.Players));
+	}
+
 	public void MonsterPerformedMove(ICombatState combatState, MonsterModel monster, MoveState move, IEnumerable<Creature>? targets)
 	{
 		Add(combatState, new MonsterPerformedMoveEntry(monster, move, targets, combatState.RoundNumber, combatState.CurrentSide, this, combatState.Players));

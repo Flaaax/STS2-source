@@ -24,7 +24,7 @@ public sealed class SongPathPower : PowerModel
 
 	public override async Task AfterCardPlayed(PlayerChoiceContext choiceContext, CardPlay cardPlay)
 	{
-		if (cardPlay.Card.Owner == base.Owner.Player && cardPlay.Card.Tags.Contains(CardTag.Cho) && MelodyCmd.IsFirstPlayThisTurn(cardPlay, CardTag.Cho))
+		if (cardPlay.Card.Owner == base.Owner.Player && cardPlay.Card.Tags.Contains(CardTag.Cho) && MelodyCmd.IsFirstPlayOfMelody(cardPlay, CardTag.Cho))
 		{
 			Flash();
 			await CreatureCmd.GainBlock(base.Owner, base.Amount, ValueProp.Unpowered, null);

@@ -20,8 +20,8 @@ public class Timber : CardModel
 
 	protected override IEnumerable<DynamicVar> CanonicalVars => new global::_003C_003Ez__ReadOnlyArray<DynamicVar>(new DynamicVar[2]
 	{
-		new DamageVar(20m, ValueProp.Move),
-		new DamageVar("OnKillDamage", 30m, ValueProp.Move)
+		new DamageVar(22m, ValueProp.Move),
+		new DamageVar("OnKillDamage", 30m, ValueProp.Move | ValueProp.IsAoe)
 	});
 
 	public Timber()

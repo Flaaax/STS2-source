@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using System.Threading.Tasks;
 using Godot;
 using MegaCrit.Sts2.Core.Animation;
@@ -51,6 +52,8 @@ public sealed class CeremonialBeast : MonsterModel
 	private bool _inMidCharge;
 
 	private MoveState _beastCryState;
+
+	public override IEnumerable<string> AssetPaths => base.AssetPaths.Concat(NLineBurstVfx.AssetPaths);
 
 	public override int MinInitialHp => AscensionHelper.GetValueIfAscension(AscensionLevel.ToughEnemies, 262, 252) + (AscensionHelper.IsDread() ? 30 : 0);
 

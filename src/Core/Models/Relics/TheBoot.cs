@@ -23,7 +23,7 @@ public sealed class TheBoot : RelicModel
 		new DynamicVar("DamageThreshold", 4m)
 	});
 
-	public override decimal ModifyHpLostAfterOstyLate(Creature target, decimal amount, ValueProp props, Creature? dealer, CardModel? cardSource)
+	public override decimal ModifyHpLostAfterOstyLate(Creature target, decimal amount, ValueProp props, Creature? dealer, CardModel? cardSource, DamagePreviewTiming timing)
 	{
 		if (dealer != base.Owner.Creature && dealer != base.Owner.Osty)
 		{

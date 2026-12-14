@@ -170,6 +170,8 @@ internal class MegaCritSerializerContext : JsonSerializerContext, IJsonTypeInfoR
 
 	private JsonTypeInfo<CardStats>? _CardStats;
 
+	private JsonTypeInfo<CharacterModeStats>? _CharacterModeStats;
+
 	private JsonTypeInfo<CharacterStats>? _CharacterStats;
 
 	private JsonTypeInfo<EncounterStats>? _EncounterStats;
@@ -689,6 +691,11 @@ internal class MegaCritSerializerContext : JsonSerializerContext, IJsonTypeInfoR
 	/// Defines the source generated JSON serialization contract metadata for a given type.
 	/// </summary>
 	public JsonTypeInfo<CardStats> CardStats => _CardStats ?? (_CardStats = (JsonTypeInfo<CardStats>)base.Options.GetTypeInfo(typeof(CardStats)));
+
+	/// <summary>
+	/// Defines the source generated JSON serialization contract metadata for a given type.
+	/// </summary>
+	public JsonTypeInfo<CharacterModeStats> CharacterModeStats => _CharacterModeStats ?? (_CharacterModeStats = (JsonTypeInfo<CharacterModeStats>)base.Options.GetTypeInfo(typeof(CharacterModeStats)));
 
 	/// <summary>
 	/// Defines the source generated JSON serialization contract metadata for a given type.
@@ -1856,7 +1863,7 @@ internal class MegaCritSerializerContext : JsonSerializerContext, IJsonTypeInfoR
 
 	private static JsonPropertyInfo[] ModManifestPropInit(JsonSerializerOptions options)
 	{
-		JsonPropertyInfo[] array = new JsonPropertyInfo[10];
+		JsonPropertyInfo[] array = new JsonPropertyInfo[12];
 		JsonPropertyInfoValues<string> jsonPropertyInfoValues = new JsonPropertyInfoValues<string>();
 		jsonPropertyInfoValues.IsProperty = false;
 		jsonPropertyInfoValues.IsPublic = true;
@@ -1997,26 +2004,66 @@ internal class MegaCritSerializerContext : JsonSerializerContext, IJsonTypeInfoR
 		jsonPropertyInfoValues2.AttributeProviderFactory = () => typeof(ModManifest).GetField("hasDll", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic);
 		JsonPropertyInfoValues<bool> propertyInfo7 = jsonPropertyInfoValues2;
 		array[6] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo7);
-		JsonPropertyInfoValues<List<ModDependency>> jsonPropertyInfoValues3 = new JsonPropertyInfoValues<List<ModDependency>>();
+		JsonPropertyInfoValues<List<string>> jsonPropertyInfoValues3 = new JsonPropertyInfoValues<List<string>>();
 		jsonPropertyInfoValues3.IsProperty = false;
 		jsonPropertyInfoValues3.IsPublic = true;
 		jsonPropertyInfoValues3.IsVirtual = false;
 		jsonPropertyInfoValues3.DeclaringType = typeof(ModManifest);
 		jsonPropertyInfoValues3.Converter = null;
-		jsonPropertyInfoValues3.Getter = (object obj) => ((ModManifest)obj).dependencies;
-		jsonPropertyInfoValues3.Setter = delegate(object obj, List<ModDependency>? value)
+		jsonPropertyInfoValues3.Getter = (object obj) => ((ModManifest)obj).extraDlls;
+		jsonPropertyInfoValues3.Setter = delegate(object obj, List<string>? value)
 		{
-			((ModManifest)obj).dependencies = value;
+			((ModManifest)obj).extraDlls = value;
 		};
 		jsonPropertyInfoValues3.IgnoreCondition = null;
 		jsonPropertyInfoValues3.HasJsonInclude = false;
 		jsonPropertyInfoValues3.IsExtensionData = false;
 		jsonPropertyInfoValues3.NumberHandling = null;
-		jsonPropertyInfoValues3.PropertyName = "dependencies";
-		jsonPropertyInfoValues3.JsonPropertyName = "dependencies";
-		jsonPropertyInfoValues3.AttributeProviderFactory = () => typeof(ModManifest).GetField("dependencies", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic);
-		JsonPropertyInfoValues<List<ModDependency>> propertyInfo8 = jsonPropertyInfoValues3;
+		jsonPropertyInfoValues3.PropertyName = "extraDlls";
+		jsonPropertyInfoValues3.JsonPropertyName = "extra_dlls";
+		jsonPropertyInfoValues3.AttributeProviderFactory = () => typeof(ModManifest).GetField("extraDlls", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic);
+		JsonPropertyInfoValues<List<string>> propertyInfo8 = jsonPropertyInfoValues3;
 		array[7] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo8);
+		jsonPropertyInfoValues3 = new JsonPropertyInfoValues<List<string>>();
+		jsonPropertyInfoValues3.IsProperty = false;
+		jsonPropertyInfoValues3.IsPublic = true;
+		jsonPropertyInfoValues3.IsVirtual = false;
+		jsonPropertyInfoValues3.DeclaringType = typeof(ModManifest);
+		jsonPropertyInfoValues3.Converter = null;
+		jsonPropertyInfoValues3.Getter = (object obj) => ((ModManifest)obj).extraPcks;
+		jsonPropertyInfoValues3.Setter = delegate(object obj, List<string>? value)
+		{
+			((ModManifest)obj).extraPcks = value;
+		};
+		jsonPropertyInfoValues3.IgnoreCondition = null;
+		jsonPropertyInfoValues3.HasJsonInclude = false;
+		jsonPropertyInfoValues3.IsExtensionData = false;
+		jsonPropertyInfoValues3.NumberHandling = null;
+		jsonPropertyInfoValues3.PropertyName = "extraPcks";
+		jsonPropertyInfoValues3.JsonPropertyName = "extra_pcks";
+		jsonPropertyInfoValues3.AttributeProviderFactory = () => typeof(ModManifest).GetField("extraPcks", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic);
+		JsonPropertyInfoValues<List<string>> propertyInfo9 = jsonPropertyInfoValues3;
+		array[8] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo9);
+		JsonPropertyInfoValues<List<ModDependency>> jsonPropertyInfoValues4 = new JsonPropertyInfoValues<List<ModDependency>>();
+		jsonPropertyInfoValues4.IsProperty = false;
+		jsonPropertyInfoValues4.IsPublic = true;
+		jsonPropertyInfoValues4.IsVirtual = false;
+		jsonPropertyInfoValues4.DeclaringType = typeof(ModManifest);
+		jsonPropertyInfoValues4.Converter = null;
+		jsonPropertyInfoValues4.Getter = (object obj) => ((ModManifest)obj).dependencies;
+		jsonPropertyInfoValues4.Setter = delegate(object obj, List<ModDependency>? value)
+		{
+			((ModManifest)obj).dependencies = value;
+		};
+		jsonPropertyInfoValues4.IgnoreCondition = null;
+		jsonPropertyInfoValues4.HasJsonInclude = false;
+		jsonPropertyInfoValues4.IsExtensionData = false;
+		jsonPropertyInfoValues4.NumberHandling = null;
+		jsonPropertyInfoValues4.PropertyName = "dependencies";
+		jsonPropertyInfoValues4.JsonPropertyName = "dependencies";
+		jsonPropertyInfoValues4.AttributeProviderFactory = () => typeof(ModManifest).GetField("dependencies", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic);
+		JsonPropertyInfoValues<List<ModDependency>> propertyInfo10 = jsonPropertyInfoValues4;
+		array[9] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo10);
 		jsonPropertyInfoValues2 = new JsonPropertyInfoValues<bool>();
 		jsonPropertyInfoValues2.IsProperty = false;
 		jsonPropertyInfoValues2.IsPublic = true;
@@ -2035,8 +2082,8 @@ internal class MegaCritSerializerContext : JsonSerializerContext, IJsonTypeInfoR
 		jsonPropertyInfoValues2.PropertyName = "affectsGameplay";
 		jsonPropertyInfoValues2.JsonPropertyName = "affects_gameplay";
 		jsonPropertyInfoValues2.AttributeProviderFactory = () => typeof(ModManifest).GetField("affectsGameplay", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic);
-		JsonPropertyInfoValues<bool> propertyInfo9 = jsonPropertyInfoValues2;
-		array[8] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo9);
+		JsonPropertyInfoValues<bool> propertyInfo11 = jsonPropertyInfoValues2;
+		array[10] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo11);
 		jsonPropertyInfoValues = new JsonPropertyInfoValues<string>();
 		jsonPropertyInfoValues.IsProperty = false;
 		jsonPropertyInfoValues.IsPublic = true;
@@ -2055,8 +2102,8 @@ internal class MegaCritSerializerContext : JsonSerializerContext, IJsonTypeInfoR
 		jsonPropertyInfoValues.PropertyName = "minGameVersion";
 		jsonPropertyInfoValues.JsonPropertyName = "min_game_version";
 		jsonPropertyInfoValues.AttributeProviderFactory = () => typeof(ModManifest).GetField("minGameVersion", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic);
-		JsonPropertyInfoValues<string> propertyInfo10 = jsonPropertyInfoValues;
-		array[9] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo10);
+		JsonPropertyInfoValues<string> propertyInfo12 = jsonPropertyInfoValues;
+		array[11] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo12);
 		return array;
 	}
 
@@ -4476,7 +4523,7 @@ internal class MegaCritSerializerContext : JsonSerializerContext, IJsonTypeInfoR
 
 	private static JsonPropertyInfo[] RunHistoryPropInit(JsonSerializerOptions options)
 	{
-		JsonPropertyInfo[] array = new JsonPropertyInfo[17];
+		JsonPropertyInfo[] array = new JsonPropertyInfo[18];
 		JsonPropertyInfoValues<int> jsonPropertyInfoValues = new JsonPropertyInfoValues<int>();
 		jsonPropertyInfoValues.IsProperty = true;
 		jsonPropertyInfoValues.IsPublic = true;
@@ -4659,6 +4706,26 @@ internal class MegaCritSerializerContext : JsonSerializerContext, IJsonTypeInfoR
 		jsonPropertyInfoValues.AttributeProviderFactory = () => typeof(RunHistory).GetProperty("Ascension", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic, null, typeof(int), Array.Empty<Type>(), null);
 		JsonPropertyInfoValues<int> propertyInfo9 = jsonPropertyInfoValues;
 		array[8] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo9);
+		jsonPropertyInfoValues = new JsonPropertyInfoValues<int>();
+		jsonPropertyInfoValues.IsProperty = true;
+		jsonPropertyInfoValues.IsPublic = true;
+		jsonPropertyInfoValues.IsVirtual = false;
+		jsonPropertyInfoValues.DeclaringType = typeof(RunHistory);
+		jsonPropertyInfoValues.Converter = null;
+		jsonPropertyInfoValues.Getter = (object obj) => ((RunHistory)obj).DreadStreak;
+		jsonPropertyInfoValues.Setter = delegate(object obj, int value)
+		{
+			((RunHistory)obj).DreadStreak = value;
+		};
+		jsonPropertyInfoValues.IgnoreCondition = null;
+		jsonPropertyInfoValues.HasJsonInclude = false;
+		jsonPropertyInfoValues.IsExtensionData = false;
+		jsonPropertyInfoValues.NumberHandling = null;
+		jsonPropertyInfoValues.PropertyName = "DreadStreak";
+		jsonPropertyInfoValues.JsonPropertyName = "dread_streak";
+		jsonPropertyInfoValues.AttributeProviderFactory = () => typeof(RunHistory).GetProperty("DreadStreak", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic, null, typeof(int), Array.Empty<Type>(), null);
+		JsonPropertyInfoValues<int> propertyInfo10 = jsonPropertyInfoValues;
+		array[9] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo10);
 		jsonPropertyInfoValues5 = new JsonPropertyInfoValues<string>();
 		jsonPropertyInfoValues5.IsProperty = true;
 		jsonPropertyInfoValues5.IsPublic = true;
@@ -4677,10 +4744,10 @@ internal class MegaCritSerializerContext : JsonSerializerContext, IJsonTypeInfoR
 		jsonPropertyInfoValues5.PropertyName = "BuildId";
 		jsonPropertyInfoValues5.JsonPropertyName = "build_id";
 		jsonPropertyInfoValues5.AttributeProviderFactory = () => typeof(RunHistory).GetProperty("BuildId", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic, null, typeof(string), Array.Empty<Type>(), null);
-		JsonPropertyInfoValues<string> propertyInfo10 = jsonPropertyInfoValues5;
-		array[9] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo10);
-		array[9].IsGetNullable = false;
-		array[9].IsSetNullable = false;
+		JsonPropertyInfoValues<string> propertyInfo11 = jsonPropertyInfoValues5;
+		array[10] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo11);
+		array[10].IsGetNullable = false;
+		array[10].IsSetNullable = false;
 		jsonPropertyInfoValues4 = new JsonPropertyInfoValues<bool>();
 		jsonPropertyInfoValues4.IsProperty = true;
 		jsonPropertyInfoValues4.IsPublic = true;
@@ -4699,8 +4766,8 @@ internal class MegaCritSerializerContext : JsonSerializerContext, IJsonTypeInfoR
 		jsonPropertyInfoValues4.PropertyName = "WasAbandoned";
 		jsonPropertyInfoValues4.JsonPropertyName = "was_abandoned";
 		jsonPropertyInfoValues4.AttributeProviderFactory = () => typeof(RunHistory).GetProperty("WasAbandoned", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic, null, typeof(bool), Array.Empty<Type>(), null);
-		JsonPropertyInfoValues<bool> propertyInfo11 = jsonPropertyInfoValues4;
-		array[10] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo11);
+		JsonPropertyInfoValues<bool> propertyInfo12 = jsonPropertyInfoValues4;
+		array[11] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo12);
 		JsonPropertyInfoValues<ModelId> jsonPropertyInfoValues8 = new JsonPropertyInfoValues<ModelId>();
 		jsonPropertyInfoValues8.IsProperty = true;
 		jsonPropertyInfoValues8.IsPublic = true;
@@ -4719,10 +4786,10 @@ internal class MegaCritSerializerContext : JsonSerializerContext, IJsonTypeInfoR
 		jsonPropertyInfoValues8.PropertyName = "KilledByEncounter";
 		jsonPropertyInfoValues8.JsonPropertyName = "killed_by_encounter";
 		jsonPropertyInfoValues8.AttributeProviderFactory = () => typeof(RunHistory).GetProperty("KilledByEncounter", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic, null, typeof(ModelId), Array.Empty<Type>(), null);
-		JsonPropertyInfoValues<ModelId> propertyInfo12 = jsonPropertyInfoValues8;
-		array[11] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo12);
-		array[11].IsGetNullable = false;
-		array[11].IsSetNullable = false;
+		JsonPropertyInfoValues<ModelId> propertyInfo13 = jsonPropertyInfoValues8;
+		array[12] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo13);
+		array[12].IsGetNullable = false;
+		array[12].IsSetNullable = false;
 		jsonPropertyInfoValues8 = new JsonPropertyInfoValues<ModelId>();
 		jsonPropertyInfoValues8.IsProperty = true;
 		jsonPropertyInfoValues8.IsPublic = true;
@@ -4741,10 +4808,10 @@ internal class MegaCritSerializerContext : JsonSerializerContext, IJsonTypeInfoR
 		jsonPropertyInfoValues8.PropertyName = "KilledByEvent";
 		jsonPropertyInfoValues8.JsonPropertyName = "killed_by_event";
 		jsonPropertyInfoValues8.AttributeProviderFactory = () => typeof(RunHistory).GetProperty("KilledByEvent", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic, null, typeof(ModelId), Array.Empty<Type>(), null);
-		JsonPropertyInfoValues<ModelId> propertyInfo13 = jsonPropertyInfoValues8;
-		array[12] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo13);
-		array[12].IsGetNullable = false;
-		array[12].IsSetNullable = false;
+		JsonPropertyInfoValues<ModelId> propertyInfo14 = jsonPropertyInfoValues8;
+		array[13] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo14);
+		array[13].IsGetNullable = false;
+		array[13].IsSetNullable = false;
 		JsonPropertyInfoValues<List<RunHistoryPlayer>> jsonPropertyInfoValues9 = new JsonPropertyInfoValues<List<RunHistoryPlayer>>();
 		jsonPropertyInfoValues9.IsProperty = true;
 		jsonPropertyInfoValues9.IsPublic = true;
@@ -4763,10 +4830,10 @@ internal class MegaCritSerializerContext : JsonSerializerContext, IJsonTypeInfoR
 		jsonPropertyInfoValues9.PropertyName = "Players";
 		jsonPropertyInfoValues9.JsonPropertyName = "players";
 		jsonPropertyInfoValues9.AttributeProviderFactory = () => typeof(RunHistory).GetProperty("Players", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic, null, typeof(List<RunHistoryPlayer>), Array.Empty<Type>(), null);
-		JsonPropertyInfoValues<List<RunHistoryPlayer>> propertyInfo14 = jsonPropertyInfoValues9;
-		array[13] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo14);
-		array[13].IsGetNullable = false;
-		array[13].IsSetNullable = false;
+		JsonPropertyInfoValues<List<RunHistoryPlayer>> propertyInfo15 = jsonPropertyInfoValues9;
+		array[14] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo15);
+		array[14].IsGetNullable = false;
+		array[14].IsSetNullable = false;
 		JsonPropertyInfoValues<List<ModelId>> jsonPropertyInfoValues10 = new JsonPropertyInfoValues<List<ModelId>>();
 		jsonPropertyInfoValues10.IsProperty = true;
 		jsonPropertyInfoValues10.IsPublic = true;
@@ -4785,10 +4852,10 @@ internal class MegaCritSerializerContext : JsonSerializerContext, IJsonTypeInfoR
 		jsonPropertyInfoValues10.PropertyName = "Acts";
 		jsonPropertyInfoValues10.JsonPropertyName = "acts";
 		jsonPropertyInfoValues10.AttributeProviderFactory = () => typeof(RunHistory).GetProperty("Acts", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic, null, typeof(List<ModelId>), Array.Empty<Type>(), null);
-		JsonPropertyInfoValues<List<ModelId>> propertyInfo15 = jsonPropertyInfoValues10;
-		array[14] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo15);
-		array[14].IsGetNullable = false;
-		array[14].IsSetNullable = false;
+		JsonPropertyInfoValues<List<ModelId>> propertyInfo16 = jsonPropertyInfoValues10;
+		array[15] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo16);
+		array[15].IsGetNullable = false;
+		array[15].IsSetNullable = false;
 		JsonPropertyInfoValues<List<SerializableModifier>> jsonPropertyInfoValues11 = new JsonPropertyInfoValues<List<SerializableModifier>>();
 		jsonPropertyInfoValues11.IsProperty = true;
 		jsonPropertyInfoValues11.IsPublic = true;
@@ -4807,10 +4874,10 @@ internal class MegaCritSerializerContext : JsonSerializerContext, IJsonTypeInfoR
 		jsonPropertyInfoValues11.PropertyName = "Modifiers";
 		jsonPropertyInfoValues11.JsonPropertyName = "modifiers";
 		jsonPropertyInfoValues11.AttributeProviderFactory = () => typeof(RunHistory).GetProperty("Modifiers", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic, null, typeof(List<SerializableModifier>), Array.Empty<Type>(), null);
-		JsonPropertyInfoValues<List<SerializableModifier>> propertyInfo16 = jsonPropertyInfoValues11;
-		array[15] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo16);
-		array[15].IsGetNullable = false;
-		array[15].IsSetNullable = false;
+		JsonPropertyInfoValues<List<SerializableModifier>> propertyInfo17 = jsonPropertyInfoValues11;
+		array[16] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo17);
+		array[16].IsGetNullable = false;
+		array[16].IsSetNullable = false;
 		JsonPropertyInfoValues<List<List<MapPointHistoryEntry>>> jsonPropertyInfoValues12 = new JsonPropertyInfoValues<List<List<MapPointHistoryEntry>>>();
 		jsonPropertyInfoValues12.IsProperty = true;
 		jsonPropertyInfoValues12.IsPublic = true;
@@ -4829,10 +4896,10 @@ internal class MegaCritSerializerContext : JsonSerializerContext, IJsonTypeInfoR
 		jsonPropertyInfoValues12.PropertyName = "MapPointHistory";
 		jsonPropertyInfoValues12.JsonPropertyName = "map_point_history";
 		jsonPropertyInfoValues12.AttributeProviderFactory = () => typeof(RunHistory).GetProperty("MapPointHistory", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic, null, typeof(List<List<MapPointHistoryEntry>>), Array.Empty<Type>(), null);
-		JsonPropertyInfoValues<List<List<MapPointHistoryEntry>>> propertyInfo17 = jsonPropertyInfoValues12;
-		array[16] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo17);
-		array[16].IsGetNullable = false;
-		array[16].IsSetNullable = false;
+		JsonPropertyInfoValues<List<List<MapPointHistoryEntry>>> propertyInfo18 = jsonPropertyInfoValues12;
+		array[17] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo18);
+		array[17].IsGetNullable = false;
+		array[17].IsSetNullable = false;
 		return array;
 	}
 
@@ -5713,6 +5780,154 @@ internal class MegaCritSerializerContext : JsonSerializerContext, IJsonTypeInfoR
 		};
 	}
 
+	private JsonTypeInfo<CharacterModeStats> Create_CharacterModeStats(JsonSerializerOptions options)
+	{
+		if (!TryGetTypeInfoForRuntimeCustomConverter(options, out JsonTypeInfo<CharacterModeStats> jsonTypeInfo))
+		{
+			JsonObjectInfoValues<CharacterModeStats> objectInfo = new JsonObjectInfoValues<CharacterModeStats>
+			{
+				ObjectCreator = () => new CharacterModeStats(),
+				ObjectWithParameterizedConstructorCreator = null,
+				PropertyMetadataInitializer = (JsonSerializerContext _) => CharacterModeStatsPropInit(options),
+				ConstructorParameterMetadataInitializer = null,
+				ConstructorAttributeProviderFactory = () => typeof(CharacterModeStats).GetConstructor(BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic, null, Array.Empty<Type>(), null),
+				SerializeHandler = null
+			};
+			jsonTypeInfo = JsonMetadataServices.CreateObjectInfo(options, objectInfo);
+			jsonTypeInfo.NumberHandling = null;
+		}
+		jsonTypeInfo.OriginatingResolver = this;
+		return jsonTypeInfo;
+	}
+
+	private static JsonPropertyInfo[] CharacterModeStatsPropInit(JsonSerializerOptions options)
+	{
+		JsonPropertyInfo[] array = new JsonPropertyInfo[6];
+		JsonPropertyInfoValues<int> jsonPropertyInfoValues = new JsonPropertyInfoValues<int>();
+		jsonPropertyInfoValues.IsProperty = true;
+		jsonPropertyInfoValues.IsPublic = true;
+		jsonPropertyInfoValues.IsVirtual = false;
+		jsonPropertyInfoValues.DeclaringType = typeof(CharacterModeStats);
+		jsonPropertyInfoValues.Converter = null;
+		jsonPropertyInfoValues.Getter = (object obj) => ((CharacterModeStats)obj).TotalWins;
+		jsonPropertyInfoValues.Setter = delegate(object obj, int value)
+		{
+			((CharacterModeStats)obj).TotalWins = value;
+		};
+		jsonPropertyInfoValues.IgnoreCondition = null;
+		jsonPropertyInfoValues.HasJsonInclude = false;
+		jsonPropertyInfoValues.IsExtensionData = false;
+		jsonPropertyInfoValues.NumberHandling = null;
+		jsonPropertyInfoValues.PropertyName = "TotalWins";
+		jsonPropertyInfoValues.JsonPropertyName = "total_wins";
+		jsonPropertyInfoValues.AttributeProviderFactory = () => typeof(CharacterModeStats).GetProperty("TotalWins", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic, null, typeof(int), Array.Empty<Type>(), null);
+		JsonPropertyInfoValues<int> propertyInfo = jsonPropertyInfoValues;
+		array[0] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo);
+		jsonPropertyInfoValues = new JsonPropertyInfoValues<int>();
+		jsonPropertyInfoValues.IsProperty = true;
+		jsonPropertyInfoValues.IsPublic = true;
+		jsonPropertyInfoValues.IsVirtual = false;
+		jsonPropertyInfoValues.DeclaringType = typeof(CharacterModeStats);
+		jsonPropertyInfoValues.Converter = null;
+		jsonPropertyInfoValues.Getter = (object obj) => ((CharacterModeStats)obj).TotalLosses;
+		jsonPropertyInfoValues.Setter = delegate(object obj, int value)
+		{
+			((CharacterModeStats)obj).TotalLosses = value;
+		};
+		jsonPropertyInfoValues.IgnoreCondition = null;
+		jsonPropertyInfoValues.HasJsonInclude = false;
+		jsonPropertyInfoValues.IsExtensionData = false;
+		jsonPropertyInfoValues.NumberHandling = null;
+		jsonPropertyInfoValues.PropertyName = "TotalLosses";
+		jsonPropertyInfoValues.JsonPropertyName = "total_losses";
+		jsonPropertyInfoValues.AttributeProviderFactory = () => typeof(CharacterModeStats).GetProperty("TotalLosses", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic, null, typeof(int), Array.Empty<Type>(), null);
+		JsonPropertyInfoValues<int> propertyInfo2 = jsonPropertyInfoValues;
+		array[1] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo2);
+		JsonPropertyInfoValues<long> jsonPropertyInfoValues2 = new JsonPropertyInfoValues<long>();
+		jsonPropertyInfoValues2.IsProperty = true;
+		jsonPropertyInfoValues2.IsPublic = true;
+		jsonPropertyInfoValues2.IsVirtual = false;
+		jsonPropertyInfoValues2.DeclaringType = typeof(CharacterModeStats);
+		jsonPropertyInfoValues2.Converter = null;
+		jsonPropertyInfoValues2.Getter = (object obj) => ((CharacterModeStats)obj).FastestWinTime;
+		jsonPropertyInfoValues2.Setter = delegate(object obj, long value)
+		{
+			((CharacterModeStats)obj).FastestWinTime = value;
+		};
+		jsonPropertyInfoValues2.IgnoreCondition = null;
+		jsonPropertyInfoValues2.HasJsonInclude = false;
+		jsonPropertyInfoValues2.IsExtensionData = false;
+		jsonPropertyInfoValues2.NumberHandling = null;
+		jsonPropertyInfoValues2.PropertyName = "FastestWinTime";
+		jsonPropertyInfoValues2.JsonPropertyName = "fastest_win_time";
+		jsonPropertyInfoValues2.AttributeProviderFactory = () => typeof(CharacterModeStats).GetProperty("FastestWinTime", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic, null, typeof(long), Array.Empty<Type>(), null);
+		JsonPropertyInfoValues<long> propertyInfo3 = jsonPropertyInfoValues2;
+		array[2] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo3);
+		jsonPropertyInfoValues2 = new JsonPropertyInfoValues<long>();
+		jsonPropertyInfoValues2.IsProperty = true;
+		jsonPropertyInfoValues2.IsPublic = true;
+		jsonPropertyInfoValues2.IsVirtual = false;
+		jsonPropertyInfoValues2.DeclaringType = typeof(CharacterModeStats);
+		jsonPropertyInfoValues2.Converter = null;
+		jsonPropertyInfoValues2.Getter = (object obj) => ((CharacterModeStats)obj).BestWinStreak;
+		jsonPropertyInfoValues2.Setter = delegate(object obj, long value)
+		{
+			((CharacterModeStats)obj).BestWinStreak = value;
+		};
+		jsonPropertyInfoValues2.IgnoreCondition = null;
+		jsonPropertyInfoValues2.HasJsonInclude = false;
+		jsonPropertyInfoValues2.IsExtensionData = false;
+		jsonPropertyInfoValues2.NumberHandling = null;
+		jsonPropertyInfoValues2.PropertyName = "BestWinStreak";
+		jsonPropertyInfoValues2.JsonPropertyName = "best_win_streak";
+		jsonPropertyInfoValues2.AttributeProviderFactory = () => typeof(CharacterModeStats).GetProperty("BestWinStreak", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic, null, typeof(long), Array.Empty<Type>(), null);
+		JsonPropertyInfoValues<long> propertyInfo4 = jsonPropertyInfoValues2;
+		array[3] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo4);
+		jsonPropertyInfoValues2 = new JsonPropertyInfoValues<long>();
+		jsonPropertyInfoValues2.IsProperty = true;
+		jsonPropertyInfoValues2.IsPublic = true;
+		jsonPropertyInfoValues2.IsVirtual = false;
+		jsonPropertyInfoValues2.DeclaringType = typeof(CharacterModeStats);
+		jsonPropertyInfoValues2.Converter = null;
+		jsonPropertyInfoValues2.Getter = (object obj) => ((CharacterModeStats)obj).CurrentWinStreak;
+		jsonPropertyInfoValues2.Setter = delegate(object obj, long value)
+		{
+			((CharacterModeStats)obj).CurrentWinStreak = value;
+		};
+		jsonPropertyInfoValues2.IgnoreCondition = null;
+		jsonPropertyInfoValues2.HasJsonInclude = false;
+		jsonPropertyInfoValues2.IsExtensionData = false;
+		jsonPropertyInfoValues2.NumberHandling = null;
+		jsonPropertyInfoValues2.PropertyName = "CurrentWinStreak";
+		jsonPropertyInfoValues2.JsonPropertyName = "current_streak";
+		jsonPropertyInfoValues2.AttributeProviderFactory = () => typeof(CharacterModeStats).GetProperty("CurrentWinStreak", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic, null, typeof(long), Array.Empty<Type>(), null);
+		JsonPropertyInfoValues<long> propertyInfo5 = jsonPropertyInfoValues2;
+		array[4] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo5);
+		JsonPropertyInfoValues<List<BadgeStats>> jsonPropertyInfoValues3 = new JsonPropertyInfoValues<List<BadgeStats>>();
+		jsonPropertyInfoValues3.IsProperty = true;
+		jsonPropertyInfoValues3.IsPublic = true;
+		jsonPropertyInfoValues3.IsVirtual = false;
+		jsonPropertyInfoValues3.DeclaringType = typeof(CharacterModeStats);
+		jsonPropertyInfoValues3.Converter = null;
+		jsonPropertyInfoValues3.Getter = (object obj) => ((CharacterModeStats)obj).Badges;
+		jsonPropertyInfoValues3.Setter = delegate(object obj, List<BadgeStats>? value)
+		{
+			((CharacterModeStats)obj).Badges = value;
+		};
+		jsonPropertyInfoValues3.IgnoreCondition = null;
+		jsonPropertyInfoValues3.HasJsonInclude = false;
+		jsonPropertyInfoValues3.IsExtensionData = false;
+		jsonPropertyInfoValues3.NumberHandling = null;
+		jsonPropertyInfoValues3.PropertyName = "Badges";
+		jsonPropertyInfoValues3.JsonPropertyName = "badges";
+		jsonPropertyInfoValues3.AttributeProviderFactory = () => typeof(CharacterModeStats).GetProperty("Badges", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic, null, typeof(List<BadgeStats>), Array.Empty<Type>(), null);
+		JsonPropertyInfoValues<List<BadgeStats>> propertyInfo6 = jsonPropertyInfoValues3;
+		array[5] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo6);
+		array[5].IsGetNullable = false;
+		array[5].IsSetNullable = false;
+		return array;
+	}
+
 	private JsonTypeInfo<CharacterStats> Create_CharacterStats(JsonSerializerOptions options)
 	{
 		if (!TryGetTypeInfoForRuntimeCustomConverter(options, out JsonTypeInfo<CharacterStats> jsonTypeInfo))
@@ -5737,7 +5952,7 @@ internal class MegaCritSerializerContext : JsonSerializerContext, IJsonTypeInfoR
 
 	private static JsonPropertyInfo[] CharacterStatsPropInit(JsonSerializerOptions options)
 	{
-		JsonPropertyInfo[] array = new JsonPropertyInfo[20];
+		JsonPropertyInfo[] array = new JsonPropertyInfo[21];
 		JsonPropertyInfoValues<ModelId> jsonPropertyInfoValues = new JsonPropertyInfoValues<ModelId>();
 		jsonPropertyInfoValues.IsProperty = true;
 		jsonPropertyInfoValues.IsPublic = true;
@@ -5784,6 +5999,26 @@ internal class MegaCritSerializerContext : JsonSerializerContext, IJsonTypeInfoR
 		jsonPropertyInfoValues2.IsVirtual = false;
 		jsonPropertyInfoValues2.DeclaringType = typeof(CharacterStats);
 		jsonPropertyInfoValues2.Converter = null;
+		jsonPropertyInfoValues2.Getter = (object obj) => ((CharacterStats)obj).HighestAscensionWon;
+		jsonPropertyInfoValues2.Setter = delegate(object obj, int value)
+		{
+			((CharacterStats)obj).HighestAscensionWon = value;
+		};
+		jsonPropertyInfoValues2.IgnoreCondition = null;
+		jsonPropertyInfoValues2.HasJsonInclude = false;
+		jsonPropertyInfoValues2.IsExtensionData = false;
+		jsonPropertyInfoValues2.NumberHandling = null;
+		jsonPropertyInfoValues2.PropertyName = "HighestAscensionWon";
+		jsonPropertyInfoValues2.JsonPropertyName = "highest_ascension_won";
+		jsonPropertyInfoValues2.AttributeProviderFactory = () => typeof(CharacterStats).GetProperty("HighestAscensionWon", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic, null, typeof(int), Array.Empty<Type>(), null);
+		JsonPropertyInfoValues<int> propertyInfo3 = jsonPropertyInfoValues2;
+		array[2] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo3);
+		jsonPropertyInfoValues2 = new JsonPropertyInfoValues<int>();
+		jsonPropertyInfoValues2.IsProperty = true;
+		jsonPropertyInfoValues2.IsPublic = true;
+		jsonPropertyInfoValues2.IsVirtual = false;
+		jsonPropertyInfoValues2.DeclaringType = typeof(CharacterStats);
+		jsonPropertyInfoValues2.Converter = null;
 		jsonPropertyInfoValues2.Getter = (object obj) => ((CharacterStats)obj).PreferredAscension;
 		jsonPropertyInfoValues2.Setter = delegate(object obj, int value)
 		{
@@ -5796,108 +6031,140 @@ internal class MegaCritSerializerContext : JsonSerializerContext, IJsonTypeInfoR
 		jsonPropertyInfoValues2.PropertyName = "PreferredAscension";
 		jsonPropertyInfoValues2.JsonPropertyName = "preferred_ascension";
 		jsonPropertyInfoValues2.AttributeProviderFactory = () => typeof(CharacterStats).GetProperty("PreferredAscension", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic, null, typeof(int), Array.Empty<Type>(), null);
-		JsonPropertyInfoValues<int> propertyInfo3 = jsonPropertyInfoValues2;
-		array[2] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo3);
-		jsonPropertyInfoValues2 = new JsonPropertyInfoValues<int>();
-		jsonPropertyInfoValues2.IsProperty = true;
-		jsonPropertyInfoValues2.IsPublic = true;
-		jsonPropertyInfoValues2.IsVirtual = false;
-		jsonPropertyInfoValues2.DeclaringType = typeof(CharacterStats);
-		jsonPropertyInfoValues2.Converter = null;
-		jsonPropertyInfoValues2.Getter = (object obj) => ((CharacterStats)obj).TotalWins;
-		jsonPropertyInfoValues2.Setter = delegate(object obj, int value)
-		{
-			((CharacterStats)obj).TotalWins = value;
-		};
-		jsonPropertyInfoValues2.IgnoreCondition = null;
-		jsonPropertyInfoValues2.HasJsonInclude = false;
-		jsonPropertyInfoValues2.IsExtensionData = false;
-		jsonPropertyInfoValues2.NumberHandling = null;
-		jsonPropertyInfoValues2.PropertyName = "TotalWins";
-		jsonPropertyInfoValues2.JsonPropertyName = "total_wins";
-		jsonPropertyInfoValues2.AttributeProviderFactory = () => typeof(CharacterStats).GetProperty("TotalWins", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic, null, typeof(int), Array.Empty<Type>(), null);
 		JsonPropertyInfoValues<int> propertyInfo4 = jsonPropertyInfoValues2;
 		array[3] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo4);
-		jsonPropertyInfoValues2 = new JsonPropertyInfoValues<int>();
-		jsonPropertyInfoValues2.IsProperty = true;
-		jsonPropertyInfoValues2.IsPublic = true;
-		jsonPropertyInfoValues2.IsVirtual = false;
-		jsonPropertyInfoValues2.DeclaringType = typeof(CharacterStats);
-		jsonPropertyInfoValues2.Converter = null;
-		jsonPropertyInfoValues2.Getter = (object obj) => ((CharacterStats)obj).TotalLosses;
-		jsonPropertyInfoValues2.Setter = delegate(object obj, int value)
+		JsonPropertyInfoValues<CharacterModeStats> jsonPropertyInfoValues3 = new JsonPropertyInfoValues<CharacterModeStats>();
+		jsonPropertyInfoValues3.IsProperty = true;
+		jsonPropertyInfoValues3.IsPublic = true;
+		jsonPropertyInfoValues3.IsVirtual = false;
+		jsonPropertyInfoValues3.DeclaringType = typeof(CharacterStats);
+		jsonPropertyInfoValues3.Converter = null;
+		jsonPropertyInfoValues3.Getter = (object obj) => ((CharacterStats)obj).StandardStats;
+		jsonPropertyInfoValues3.Setter = delegate(object obj, CharacterModeStats? value)
 		{
-			((CharacterStats)obj).TotalLosses = value;
+			((CharacterStats)obj).StandardStats = value;
 		};
-		jsonPropertyInfoValues2.IgnoreCondition = null;
-		jsonPropertyInfoValues2.HasJsonInclude = false;
-		jsonPropertyInfoValues2.IsExtensionData = false;
-		jsonPropertyInfoValues2.NumberHandling = null;
-		jsonPropertyInfoValues2.PropertyName = "TotalLosses";
-		jsonPropertyInfoValues2.JsonPropertyName = "total_losses";
-		jsonPropertyInfoValues2.AttributeProviderFactory = () => typeof(CharacterStats).GetProperty("TotalLosses", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic, null, typeof(int), Array.Empty<Type>(), null);
-		JsonPropertyInfoValues<int> propertyInfo5 = jsonPropertyInfoValues2;
+		jsonPropertyInfoValues3.IgnoreCondition = null;
+		jsonPropertyInfoValues3.HasJsonInclude = false;
+		jsonPropertyInfoValues3.IsExtensionData = false;
+		jsonPropertyInfoValues3.NumberHandling = null;
+		jsonPropertyInfoValues3.PropertyName = "StandardStats";
+		jsonPropertyInfoValues3.JsonPropertyName = "standard_stats";
+		jsonPropertyInfoValues3.AttributeProviderFactory = () => typeof(CharacterStats).GetProperty("StandardStats", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic, null, typeof(CharacterModeStats), Array.Empty<Type>(), null);
+		JsonPropertyInfoValues<CharacterModeStats> propertyInfo5 = jsonPropertyInfoValues3;
 		array[4] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo5);
-		JsonPropertyInfoValues<long> jsonPropertyInfoValues3 = new JsonPropertyInfoValues<long>();
+		array[4].IsGetNullable = false;
+		array[4].IsSetNullable = false;
+		jsonPropertyInfoValues3 = new JsonPropertyInfoValues<CharacterModeStats>();
 		jsonPropertyInfoValues3.IsProperty = true;
 		jsonPropertyInfoValues3.IsPublic = true;
 		jsonPropertyInfoValues3.IsVirtual = false;
 		jsonPropertyInfoValues3.DeclaringType = typeof(CharacterStats);
 		jsonPropertyInfoValues3.Converter = null;
-		jsonPropertyInfoValues3.Getter = (object obj) => ((CharacterStats)obj).FastestWinTime;
-		jsonPropertyInfoValues3.Setter = delegate(object obj, long value)
+		jsonPropertyInfoValues3.Getter = (object obj) => ((CharacterStats)obj).StandardStatsMultiplayer;
+		jsonPropertyInfoValues3.Setter = delegate(object obj, CharacterModeStats? value)
 		{
-			((CharacterStats)obj).FastestWinTime = value;
+			((CharacterStats)obj).StandardStatsMultiplayer = value;
 		};
 		jsonPropertyInfoValues3.IgnoreCondition = null;
 		jsonPropertyInfoValues3.HasJsonInclude = false;
 		jsonPropertyInfoValues3.IsExtensionData = false;
 		jsonPropertyInfoValues3.NumberHandling = null;
-		jsonPropertyInfoValues3.PropertyName = "FastestWinTime";
-		jsonPropertyInfoValues3.JsonPropertyName = "fastest_win_time";
-		jsonPropertyInfoValues3.AttributeProviderFactory = () => typeof(CharacterStats).GetProperty("FastestWinTime", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic, null, typeof(long), Array.Empty<Type>(), null);
-		JsonPropertyInfoValues<long> propertyInfo6 = jsonPropertyInfoValues3;
+		jsonPropertyInfoValues3.PropertyName = "StandardStatsMultiplayer";
+		jsonPropertyInfoValues3.JsonPropertyName = "standard_stats_multiplayer";
+		jsonPropertyInfoValues3.AttributeProviderFactory = () => typeof(CharacterStats).GetProperty("StandardStatsMultiplayer", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic, null, typeof(CharacterModeStats), Array.Empty<Type>(), null);
+		JsonPropertyInfoValues<CharacterModeStats> propertyInfo6 = jsonPropertyInfoValues3;
 		array[5] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo6);
-		jsonPropertyInfoValues3 = new JsonPropertyInfoValues<long>();
+		array[5].IsGetNullable = false;
+		array[5].IsSetNullable = false;
+		jsonPropertyInfoValues3 = new JsonPropertyInfoValues<CharacterModeStats>();
 		jsonPropertyInfoValues3.IsProperty = true;
 		jsonPropertyInfoValues3.IsPublic = true;
 		jsonPropertyInfoValues3.IsVirtual = false;
 		jsonPropertyInfoValues3.DeclaringType = typeof(CharacterStats);
 		jsonPropertyInfoValues3.Converter = null;
-		jsonPropertyInfoValues3.Getter = (object obj) => ((CharacterStats)obj).BestWinStreak;
-		jsonPropertyInfoValues3.Setter = delegate(object obj, long value)
+		jsonPropertyInfoValues3.Getter = (object obj) => ((CharacterStats)obj).BlitzStats;
+		jsonPropertyInfoValues3.Setter = delegate(object obj, CharacterModeStats? value)
 		{
-			((CharacterStats)obj).BestWinStreak = value;
+			((CharacterStats)obj).BlitzStats = value;
 		};
 		jsonPropertyInfoValues3.IgnoreCondition = null;
 		jsonPropertyInfoValues3.HasJsonInclude = false;
 		jsonPropertyInfoValues3.IsExtensionData = false;
 		jsonPropertyInfoValues3.NumberHandling = null;
-		jsonPropertyInfoValues3.PropertyName = "BestWinStreak";
-		jsonPropertyInfoValues3.JsonPropertyName = "best_win_streak";
-		jsonPropertyInfoValues3.AttributeProviderFactory = () => typeof(CharacterStats).GetProperty("BestWinStreak", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic, null, typeof(long), Array.Empty<Type>(), null);
-		JsonPropertyInfoValues<long> propertyInfo7 = jsonPropertyInfoValues3;
+		jsonPropertyInfoValues3.PropertyName = "BlitzStats";
+		jsonPropertyInfoValues3.JsonPropertyName = "blitz_stats";
+		jsonPropertyInfoValues3.AttributeProviderFactory = () => typeof(CharacterStats).GetProperty("BlitzStats", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic, null, typeof(CharacterModeStats), Array.Empty<Type>(), null);
+		JsonPropertyInfoValues<CharacterModeStats> propertyInfo7 = jsonPropertyInfoValues3;
 		array[6] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo7);
-		jsonPropertyInfoValues3 = new JsonPropertyInfoValues<long>();
+		array[6].IsGetNullable = false;
+		array[6].IsSetNullable = false;
+		jsonPropertyInfoValues3 = new JsonPropertyInfoValues<CharacterModeStats>();
 		jsonPropertyInfoValues3.IsProperty = true;
 		jsonPropertyInfoValues3.IsPublic = true;
 		jsonPropertyInfoValues3.IsVirtual = false;
 		jsonPropertyInfoValues3.DeclaringType = typeof(CharacterStats);
 		jsonPropertyInfoValues3.Converter = null;
-		jsonPropertyInfoValues3.Getter = (object obj) => ((CharacterStats)obj).CurrentWinStreak;
-		jsonPropertyInfoValues3.Setter = delegate(object obj, long value)
+		jsonPropertyInfoValues3.Getter = (object obj) => ((CharacterStats)obj).BlitzStatsMultiplayer;
+		jsonPropertyInfoValues3.Setter = delegate(object obj, CharacterModeStats? value)
 		{
-			((CharacterStats)obj).CurrentWinStreak = value;
+			((CharacterStats)obj).BlitzStatsMultiplayer = value;
 		};
 		jsonPropertyInfoValues3.IgnoreCondition = null;
 		jsonPropertyInfoValues3.HasJsonInclude = false;
 		jsonPropertyInfoValues3.IsExtensionData = false;
 		jsonPropertyInfoValues3.NumberHandling = null;
-		jsonPropertyInfoValues3.PropertyName = "CurrentWinStreak";
-		jsonPropertyInfoValues3.JsonPropertyName = "current_streak";
-		jsonPropertyInfoValues3.AttributeProviderFactory = () => typeof(CharacterStats).GetProperty("CurrentWinStreak", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic, null, typeof(long), Array.Empty<Type>(), null);
-		JsonPropertyInfoValues<long> propertyInfo8 = jsonPropertyInfoValues3;
+		jsonPropertyInfoValues3.PropertyName = "BlitzStatsMultiplayer";
+		jsonPropertyInfoValues3.JsonPropertyName = "blitz_stats_multiplayer";
+		jsonPropertyInfoValues3.AttributeProviderFactory = () => typeof(CharacterStats).GetProperty("BlitzStatsMultiplayer", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic, null, typeof(CharacterModeStats), Array.Empty<Type>(), null);
+		JsonPropertyInfoValues<CharacterModeStats> propertyInfo8 = jsonPropertyInfoValues3;
 		array[7] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo8);
+		array[7].IsGetNullable = false;
+		array[7].IsSetNullable = false;
+		jsonPropertyInfoValues3 = new JsonPropertyInfoValues<CharacterModeStats>();
+		jsonPropertyInfoValues3.IsProperty = true;
+		jsonPropertyInfoValues3.IsPublic = true;
+		jsonPropertyInfoValues3.IsVirtual = false;
+		jsonPropertyInfoValues3.DeclaringType = typeof(CharacterStats);
+		jsonPropertyInfoValues3.Converter = null;
+		jsonPropertyInfoValues3.Getter = (object obj) => ((CharacterStats)obj).DreadStats;
+		jsonPropertyInfoValues3.Setter = delegate(object obj, CharacterModeStats? value)
+		{
+			((CharacterStats)obj).DreadStats = value;
+		};
+		jsonPropertyInfoValues3.IgnoreCondition = null;
+		jsonPropertyInfoValues3.HasJsonInclude = false;
+		jsonPropertyInfoValues3.IsExtensionData = false;
+		jsonPropertyInfoValues3.NumberHandling = null;
+		jsonPropertyInfoValues3.PropertyName = "DreadStats";
+		jsonPropertyInfoValues3.JsonPropertyName = "dread_stats";
+		jsonPropertyInfoValues3.AttributeProviderFactory = () => typeof(CharacterStats).GetProperty("DreadStats", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic, null, typeof(CharacterModeStats), Array.Empty<Type>(), null);
+		JsonPropertyInfoValues<CharacterModeStats> propertyInfo9 = jsonPropertyInfoValues3;
+		array[8] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo9);
+		array[8].IsGetNullable = false;
+		array[8].IsSetNullable = false;
+		jsonPropertyInfoValues3 = new JsonPropertyInfoValues<CharacterModeStats>();
+		jsonPropertyInfoValues3.IsProperty = true;
+		jsonPropertyInfoValues3.IsPublic = true;
+		jsonPropertyInfoValues3.IsVirtual = false;
+		jsonPropertyInfoValues3.DeclaringType = typeof(CharacterStats);
+		jsonPropertyInfoValues3.Converter = null;
+		jsonPropertyInfoValues3.Getter = (object obj) => ((CharacterStats)obj).DreadStatsMultiplayer;
+		jsonPropertyInfoValues3.Setter = delegate(object obj, CharacterModeStats? value)
+		{
+			((CharacterStats)obj).DreadStatsMultiplayer = value;
+		};
+		jsonPropertyInfoValues3.IgnoreCondition = null;
+		jsonPropertyInfoValues3.HasJsonInclude = false;
+		jsonPropertyInfoValues3.IsExtensionData = false;
+		jsonPropertyInfoValues3.NumberHandling = null;
+		jsonPropertyInfoValues3.PropertyName = "DreadStatsMultiplayer";
+		jsonPropertyInfoValues3.JsonPropertyName = "dread_stats_multiplayer";
+		jsonPropertyInfoValues3.AttributeProviderFactory = () => typeof(CharacterStats).GetProperty("DreadStatsMultiplayer", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic, null, typeof(CharacterModeStats), Array.Empty<Type>(), null);
+		JsonPropertyInfoValues<CharacterModeStats> propertyInfo10 = jsonPropertyInfoValues3;
+		array[9] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo10);
+		array[9].IsGetNullable = false;
+		array[9].IsSetNullable = false;
 		jsonPropertyInfoValues2 = new JsonPropertyInfoValues<int>();
 		jsonPropertyInfoValues2.IsProperty = true;
 		jsonPropertyInfoValues2.IsPublic = true;
@@ -5916,8 +6183,8 @@ internal class MegaCritSerializerContext : JsonSerializerContext, IJsonTypeInfoR
 		jsonPropertyInfoValues2.PropertyName = "BestSingleplayerDreadWinStreakThisVersion";
 		jsonPropertyInfoValues2.JsonPropertyName = "best_singleplayer_dread_win_streak_this_version";
 		jsonPropertyInfoValues2.AttributeProviderFactory = () => typeof(CharacterStats).GetProperty("BestSingleplayerDreadWinStreakThisVersion", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic, null, typeof(int), Array.Empty<Type>(), null);
-		JsonPropertyInfoValues<int> propertyInfo9 = jsonPropertyInfoValues2;
-		array[8] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo9);
+		JsonPropertyInfoValues<int> propertyInfo11 = jsonPropertyInfoValues2;
+		array[10] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo11);
 		JsonPropertyInfoValues<string> jsonPropertyInfoValues4 = new JsonPropertyInfoValues<string>();
 		jsonPropertyInfoValues4.IsProperty = true;
 		jsonPropertyInfoValues4.IsPublic = true;
@@ -5936,8 +6203,8 @@ internal class MegaCritSerializerContext : JsonSerializerContext, IJsonTypeInfoR
 		jsonPropertyInfoValues4.PropertyName = "BestSingleplayerDreadWinStreakThisVersionTag";
 		jsonPropertyInfoValues4.JsonPropertyName = "best_singleplayer_dread_win_streak_this_version_tag";
 		jsonPropertyInfoValues4.AttributeProviderFactory = () => typeof(CharacterStats).GetProperty("BestSingleplayerDreadWinStreakThisVersionTag", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic, null, typeof(string), Array.Empty<Type>(), null);
-		JsonPropertyInfoValues<string> propertyInfo10 = jsonPropertyInfoValues4;
-		array[9] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo10);
+		JsonPropertyInfoValues<string> propertyInfo12 = jsonPropertyInfoValues4;
+		array[11] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo12);
 		jsonPropertyInfoValues2 = new JsonPropertyInfoValues<int>();
 		jsonPropertyInfoValues2.IsProperty = true;
 		jsonPropertyInfoValues2.IsPublic = true;
@@ -5956,8 +6223,8 @@ internal class MegaCritSerializerContext : JsonSerializerContext, IJsonTypeInfoR
 		jsonPropertyInfoValues2.PropertyName = "BestSingleplayerDreadWinStreakOldVersion";
 		jsonPropertyInfoValues2.JsonPropertyName = "best_singleplayer_dread_win_streak_old_version";
 		jsonPropertyInfoValues2.AttributeProviderFactory = () => typeof(CharacterStats).GetProperty("BestSingleplayerDreadWinStreakOldVersion", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic, null, typeof(int), Array.Empty<Type>(), null);
-		JsonPropertyInfoValues<int> propertyInfo11 = jsonPropertyInfoValues2;
-		array[10] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo11);
+		JsonPropertyInfoValues<int> propertyInfo13 = jsonPropertyInfoValues2;
+		array[12] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo13);
 		jsonPropertyInfoValues4 = new JsonPropertyInfoValues<string>();
 		jsonPropertyInfoValues4.IsProperty = true;
 		jsonPropertyInfoValues4.IsPublic = true;
@@ -5976,8 +6243,8 @@ internal class MegaCritSerializerContext : JsonSerializerContext, IJsonTypeInfoR
 		jsonPropertyInfoValues4.PropertyName = "BestSingleplayerDreadWinStreakOldVersionTag";
 		jsonPropertyInfoValues4.JsonPropertyName = "best_singleplayer_dread_win_streak_old_version_tag";
 		jsonPropertyInfoValues4.AttributeProviderFactory = () => typeof(CharacterStats).GetProperty("BestSingleplayerDreadWinStreakOldVersionTag", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic, null, typeof(string), Array.Empty<Type>(), null);
-		JsonPropertyInfoValues<string> propertyInfo12 = jsonPropertyInfoValues4;
-		array[11] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo12);
+		JsonPropertyInfoValues<string> propertyInfo14 = jsonPropertyInfoValues4;
+		array[13] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo14);
 		jsonPropertyInfoValues2 = new JsonPropertyInfoValues<int>();
 		jsonPropertyInfoValues2.IsProperty = true;
 		jsonPropertyInfoValues2.IsPublic = true;
@@ -5996,8 +6263,8 @@ internal class MegaCritSerializerContext : JsonSerializerContext, IJsonTypeInfoR
 		jsonPropertyInfoValues2.PropertyName = "CurrentSingleplayerDreadWinStreak";
 		jsonPropertyInfoValues2.JsonPropertyName = "current_singleplayer_dread_win_streak";
 		jsonPropertyInfoValues2.AttributeProviderFactory = () => typeof(CharacterStats).GetProperty("CurrentSingleplayerDreadWinStreak", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic, null, typeof(int), Array.Empty<Type>(), null);
-		JsonPropertyInfoValues<int> propertyInfo13 = jsonPropertyInfoValues2;
-		array[12] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo13);
+		JsonPropertyInfoValues<int> propertyInfo15 = jsonPropertyInfoValues2;
+		array[14] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo15);
 		jsonPropertyInfoValues2 = new JsonPropertyInfoValues<int>();
 		jsonPropertyInfoValues2.IsProperty = true;
 		jsonPropertyInfoValues2.IsPublic = true;
@@ -6016,8 +6283,8 @@ internal class MegaCritSerializerContext : JsonSerializerContext, IJsonTypeInfoR
 		jsonPropertyInfoValues2.PropertyName = "BestMultiplayerDreadWinStreakThisVersion";
 		jsonPropertyInfoValues2.JsonPropertyName = "best_multiplayer_dread_win_streak_this_version";
 		jsonPropertyInfoValues2.AttributeProviderFactory = () => typeof(CharacterStats).GetProperty("BestMultiplayerDreadWinStreakThisVersion", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic, null, typeof(int), Array.Empty<Type>(), null);
-		JsonPropertyInfoValues<int> propertyInfo14 = jsonPropertyInfoValues2;
-		array[13] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo14);
+		JsonPropertyInfoValues<int> propertyInfo16 = jsonPropertyInfoValues2;
+		array[15] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo16);
 		jsonPropertyInfoValues4 = new JsonPropertyInfoValues<string>();
 		jsonPropertyInfoValues4.IsProperty = true;
 		jsonPropertyInfoValues4.IsPublic = true;
@@ -6036,8 +6303,8 @@ internal class MegaCritSerializerContext : JsonSerializerContext, IJsonTypeInfoR
 		jsonPropertyInfoValues4.PropertyName = "BestMultiplayerDreadWinStreakThisVersionTag";
 		jsonPropertyInfoValues4.JsonPropertyName = "best_multiplayer_dread_win_streak_this_version_tag";
 		jsonPropertyInfoValues4.AttributeProviderFactory = () => typeof(CharacterStats).GetProperty("BestMultiplayerDreadWinStreakThisVersionTag", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic, null, typeof(string), Array.Empty<Type>(), null);
-		JsonPropertyInfoValues<string> propertyInfo15 = jsonPropertyInfoValues4;
-		array[14] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo15);
+		JsonPropertyInfoValues<string> propertyInfo17 = jsonPropertyInfoValues4;
+		array[16] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo17);
 		jsonPropertyInfoValues2 = new JsonPropertyInfoValues<int>();
 		jsonPropertyInfoValues2.IsProperty = true;
 		jsonPropertyInfoValues2.IsPublic = true;
@@ -6056,8 +6323,8 @@ internal class MegaCritSerializerContext : JsonSerializerContext, IJsonTypeInfoR
 		jsonPropertyInfoValues2.PropertyName = "BestMultiplayerDreadWinStreakOldVersion";
 		jsonPropertyInfoValues2.JsonPropertyName = "best_multiplayer_dread_win_streak_old_version";
 		jsonPropertyInfoValues2.AttributeProviderFactory = () => typeof(CharacterStats).GetProperty("BestMultiplayerDreadWinStreakOldVersion", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic, null, typeof(int), Array.Empty<Type>(), null);
-		JsonPropertyInfoValues<int> propertyInfo16 = jsonPropertyInfoValues2;
-		array[15] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo16);
+		JsonPropertyInfoValues<int> propertyInfo18 = jsonPropertyInfoValues2;
+		array[17] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo18);
 		jsonPropertyInfoValues4 = new JsonPropertyInfoValues<string>();
 		jsonPropertyInfoValues4.IsProperty = true;
 		jsonPropertyInfoValues4.IsPublic = true;
@@ -6076,8 +6343,8 @@ internal class MegaCritSerializerContext : JsonSerializerContext, IJsonTypeInfoR
 		jsonPropertyInfoValues4.PropertyName = "BestMultiplayerDreadWinStreakOldVersionTag";
 		jsonPropertyInfoValues4.JsonPropertyName = "best_multiplayer_dread_win_streak_old_version_tag";
 		jsonPropertyInfoValues4.AttributeProviderFactory = () => typeof(CharacterStats).GetProperty("BestMultiplayerDreadWinStreakOldVersionTag", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic, null, typeof(string), Array.Empty<Type>(), null);
-		JsonPropertyInfoValues<string> propertyInfo17 = jsonPropertyInfoValues4;
-		array[16] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo17);
+		JsonPropertyInfoValues<string> propertyInfo19 = jsonPropertyInfoValues4;
+		array[18] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo19);
 		jsonPropertyInfoValues2 = new JsonPropertyInfoValues<int>();
 		jsonPropertyInfoValues2.IsProperty = true;
 		jsonPropertyInfoValues2.IsPublic = true;
@@ -6096,50 +6363,28 @@ internal class MegaCritSerializerContext : JsonSerializerContext, IJsonTypeInfoR
 		jsonPropertyInfoValues2.PropertyName = "CurrentMultiplayerDreadWinStreak";
 		jsonPropertyInfoValues2.JsonPropertyName = "current_multiplayer_dread_win_streak";
 		jsonPropertyInfoValues2.AttributeProviderFactory = () => typeof(CharacterStats).GetProperty("CurrentMultiplayerDreadWinStreak", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic, null, typeof(int), Array.Empty<Type>(), null);
-		JsonPropertyInfoValues<int> propertyInfo18 = jsonPropertyInfoValues2;
-		array[17] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo18);
-		jsonPropertyInfoValues3 = new JsonPropertyInfoValues<long>();
-		jsonPropertyInfoValues3.IsProperty = true;
-		jsonPropertyInfoValues3.IsPublic = true;
-		jsonPropertyInfoValues3.IsVirtual = false;
-		jsonPropertyInfoValues3.DeclaringType = typeof(CharacterStats);
-		jsonPropertyInfoValues3.Converter = null;
-		jsonPropertyInfoValues3.Getter = (object obj) => ((CharacterStats)obj).Playtime;
-		jsonPropertyInfoValues3.Setter = delegate(object obj, long value)
-		{
-			((CharacterStats)obj).Playtime = value;
-		};
-		jsonPropertyInfoValues3.IgnoreCondition = null;
-		jsonPropertyInfoValues3.HasJsonInclude = false;
-		jsonPropertyInfoValues3.IsExtensionData = false;
-		jsonPropertyInfoValues3.NumberHandling = null;
-		jsonPropertyInfoValues3.PropertyName = "Playtime";
-		jsonPropertyInfoValues3.JsonPropertyName = "playtime";
-		jsonPropertyInfoValues3.AttributeProviderFactory = () => typeof(CharacterStats).GetProperty("Playtime", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic, null, typeof(long), Array.Empty<Type>(), null);
-		JsonPropertyInfoValues<long> propertyInfo19 = jsonPropertyInfoValues3;
-		array[18] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo19);
-		JsonPropertyInfoValues<List<BadgeStats>> jsonPropertyInfoValues5 = new JsonPropertyInfoValues<List<BadgeStats>>();
+		JsonPropertyInfoValues<int> propertyInfo20 = jsonPropertyInfoValues2;
+		array[19] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo20);
+		JsonPropertyInfoValues<long> jsonPropertyInfoValues5 = new JsonPropertyInfoValues<long>();
 		jsonPropertyInfoValues5.IsProperty = true;
 		jsonPropertyInfoValues5.IsPublic = true;
 		jsonPropertyInfoValues5.IsVirtual = false;
 		jsonPropertyInfoValues5.DeclaringType = typeof(CharacterStats);
 		jsonPropertyInfoValues5.Converter = null;
-		jsonPropertyInfoValues5.Getter = (object obj) => ((CharacterStats)obj).Badges;
-		jsonPropertyInfoValues5.Setter = delegate(object obj, List<BadgeStats>? value)
+		jsonPropertyInfoValues5.Getter = (object obj) => ((CharacterStats)obj).Playtime;
+		jsonPropertyInfoValues5.Setter = delegate(object obj, long value)
 		{
-			((CharacterStats)obj).Badges = value;
+			((CharacterStats)obj).Playtime = value;
 		};
 		jsonPropertyInfoValues5.IgnoreCondition = null;
 		jsonPropertyInfoValues5.HasJsonInclude = false;
 		jsonPropertyInfoValues5.IsExtensionData = false;
 		jsonPropertyInfoValues5.NumberHandling = null;
-		jsonPropertyInfoValues5.PropertyName = "Badges";
-		jsonPropertyInfoValues5.JsonPropertyName = "badges";
-		jsonPropertyInfoValues5.AttributeProviderFactory = () => typeof(CharacterStats).GetProperty("Badges", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic, null, typeof(List<BadgeStats>), Array.Empty<Type>(), null);
-		JsonPropertyInfoValues<List<BadgeStats>> propertyInfo20 = jsonPropertyInfoValues5;
-		array[19] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo20);
-		array[19].IsGetNullable = false;
-		array[19].IsSetNullable = false;
+		jsonPropertyInfoValues5.PropertyName = "Playtime";
+		jsonPropertyInfoValues5.JsonPropertyName = "playtime";
+		jsonPropertyInfoValues5.AttributeProviderFactory = () => typeof(CharacterStats).GetProperty("Playtime", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic, null, typeof(long), Array.Empty<Type>(), null);
+		JsonPropertyInfoValues<long> propertyInfo21 = jsonPropertyInfoValues5;
+		array[20] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo21);
 		return array;
 	}
 
@@ -10667,7 +10912,7 @@ internal class MegaCritSerializerContext : JsonSerializerContext, IJsonTypeInfoR
 
 	private static JsonPropertyInfo[] SerializableProgressPropInit(JsonSerializerOptions options)
 	{
-		JsonPropertyInfo[] array = new JsonPropertyInfo[45];
+		JsonPropertyInfo[] array = new JsonPropertyInfo[40];
 		JsonPropertyInfoValues<int> jsonPropertyInfoValues = new JsonPropertyInfoValues<int>();
 		jsonPropertyInfoValues.IsProperty = true;
 		jsonPropertyInfoValues.IsPublic = true;
@@ -11514,91 +11759,6 @@ internal class MegaCritSerializerContext : JsonSerializerContext, IJsonTypeInfoR
 		jsonPropertyInfoValues15.AttributeProviderFactory = () => typeof(SerializableProgress).GetProperty("PendingMultiplayerDreadWinStreakResult", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic, null, typeof(PendingDreadWinStreakResult), Array.Empty<Type>(), null);
 		JsonPropertyInfoValues<PendingDreadWinStreakResult> propertyInfo40 = jsonPropertyInfoValues15;
 		array[39] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo40);
-		jsonPropertyInfoValues = new JsonPropertyInfoValues<int>();
-		jsonPropertyInfoValues.IsProperty = true;
-		jsonPropertyInfoValues.IsPublic = true;
-		jsonPropertyInfoValues.IsVirtual = false;
-		jsonPropertyInfoValues.DeclaringType = typeof(SerializableProgress);
-		jsonPropertyInfoValues.Converter = null;
-		jsonPropertyInfoValues.Getter = null;
-		jsonPropertyInfoValues.Setter = null;
-		jsonPropertyInfoValues.IgnoreCondition = JsonIgnoreCondition.Always;
-		jsonPropertyInfoValues.HasJsonInclude = false;
-		jsonPropertyInfoValues.IsExtensionData = false;
-		jsonPropertyInfoValues.NumberHandling = null;
-		jsonPropertyInfoValues.PropertyName = "Wins";
-		jsonPropertyInfoValues.JsonPropertyName = null;
-		jsonPropertyInfoValues.AttributeProviderFactory = () => typeof(SerializableProgress).GetProperty("Wins", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic, null, typeof(int), Array.Empty<Type>(), null);
-		JsonPropertyInfoValues<int> propertyInfo41 = jsonPropertyInfoValues;
-		array[40] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo41);
-		jsonPropertyInfoValues = new JsonPropertyInfoValues<int>();
-		jsonPropertyInfoValues.IsProperty = true;
-		jsonPropertyInfoValues.IsPublic = true;
-		jsonPropertyInfoValues.IsVirtual = false;
-		jsonPropertyInfoValues.DeclaringType = typeof(SerializableProgress);
-		jsonPropertyInfoValues.Converter = null;
-		jsonPropertyInfoValues.Getter = null;
-		jsonPropertyInfoValues.Setter = null;
-		jsonPropertyInfoValues.IgnoreCondition = JsonIgnoreCondition.Always;
-		jsonPropertyInfoValues.HasJsonInclude = false;
-		jsonPropertyInfoValues.IsExtensionData = false;
-		jsonPropertyInfoValues.NumberHandling = null;
-		jsonPropertyInfoValues.PropertyName = "Losses";
-		jsonPropertyInfoValues.JsonPropertyName = null;
-		jsonPropertyInfoValues.AttributeProviderFactory = () => typeof(SerializableProgress).GetProperty("Losses", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic, null, typeof(int), Array.Empty<Type>(), null);
-		JsonPropertyInfoValues<int> propertyInfo42 = jsonPropertyInfoValues;
-		array[41] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo42);
-		jsonPropertyInfoValues13 = new JsonPropertyInfoValues<long>();
-		jsonPropertyInfoValues13.IsProperty = true;
-		jsonPropertyInfoValues13.IsPublic = true;
-		jsonPropertyInfoValues13.IsVirtual = false;
-		jsonPropertyInfoValues13.DeclaringType = typeof(SerializableProgress);
-		jsonPropertyInfoValues13.Converter = null;
-		jsonPropertyInfoValues13.Getter = null;
-		jsonPropertyInfoValues13.Setter = null;
-		jsonPropertyInfoValues13.IgnoreCondition = JsonIgnoreCondition.Always;
-		jsonPropertyInfoValues13.HasJsonInclude = false;
-		jsonPropertyInfoValues13.IsExtensionData = false;
-		jsonPropertyInfoValues13.NumberHandling = null;
-		jsonPropertyInfoValues13.PropertyName = "FastestVictory";
-		jsonPropertyInfoValues13.JsonPropertyName = null;
-		jsonPropertyInfoValues13.AttributeProviderFactory = () => typeof(SerializableProgress).GetProperty("FastestVictory", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic, null, typeof(long), Array.Empty<Type>(), null);
-		JsonPropertyInfoValues<long> propertyInfo43 = jsonPropertyInfoValues13;
-		array[42] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo43);
-		jsonPropertyInfoValues13 = new JsonPropertyInfoValues<long>();
-		jsonPropertyInfoValues13.IsProperty = true;
-		jsonPropertyInfoValues13.IsPublic = true;
-		jsonPropertyInfoValues13.IsVirtual = false;
-		jsonPropertyInfoValues13.DeclaringType = typeof(SerializableProgress);
-		jsonPropertyInfoValues13.Converter = null;
-		jsonPropertyInfoValues13.Getter = null;
-		jsonPropertyInfoValues13.Setter = null;
-		jsonPropertyInfoValues13.IgnoreCondition = JsonIgnoreCondition.Always;
-		jsonPropertyInfoValues13.HasJsonInclude = false;
-		jsonPropertyInfoValues13.IsExtensionData = false;
-		jsonPropertyInfoValues13.NumberHandling = null;
-		jsonPropertyInfoValues13.PropertyName = "BestWinStreak";
-		jsonPropertyInfoValues13.JsonPropertyName = null;
-		jsonPropertyInfoValues13.AttributeProviderFactory = () => typeof(SerializableProgress).GetProperty("BestWinStreak", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic, null, typeof(long), Array.Empty<Type>(), null);
-		JsonPropertyInfoValues<long> propertyInfo44 = jsonPropertyInfoValues13;
-		array[43] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo44);
-		jsonPropertyInfoValues = new JsonPropertyInfoValues<int>();
-		jsonPropertyInfoValues.IsProperty = true;
-		jsonPropertyInfoValues.IsPublic = true;
-		jsonPropertyInfoValues.IsVirtual = false;
-		jsonPropertyInfoValues.DeclaringType = typeof(SerializableProgress);
-		jsonPropertyInfoValues.Converter = null;
-		jsonPropertyInfoValues.Getter = null;
-		jsonPropertyInfoValues.Setter = null;
-		jsonPropertyInfoValues.IgnoreCondition = JsonIgnoreCondition.Always;
-		jsonPropertyInfoValues.HasJsonInclude = false;
-		jsonPropertyInfoValues.IsExtensionData = false;
-		jsonPropertyInfoValues.NumberHandling = null;
-		jsonPropertyInfoValues.PropertyName = "NumberOfRuns";
-		jsonPropertyInfoValues.JsonPropertyName = null;
-		jsonPropertyInfoValues.AttributeProviderFactory = () => typeof(SerializableProgress).GetProperty("NumberOfRuns", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic, null, typeof(int), Array.Empty<Type>(), null);
-		JsonPropertyInfoValues<int> propertyInfo45 = jsonPropertyInfoValues;
-		array[44] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo45);
 		return array;
 	}
 
@@ -12944,7 +13104,7 @@ internal class MegaCritSerializerContext : JsonSerializerContext, IJsonTypeInfoR
 
 	private static JsonPropertyInfo[] SerializableUnlockStatePropInit(JsonSerializerOptions options)
 	{
-		JsonPropertyInfo[] array = new JsonPropertyInfo[3];
+		JsonPropertyInfo[] array = new JsonPropertyInfo[4];
 		JsonPropertyInfoValues<List<string>> jsonPropertyInfoValues = new JsonPropertyInfoValues<List<string>>();
 		jsonPropertyInfoValues.IsProperty = true;
 		jsonPropertyInfoValues.IsPublic = true;
@@ -13009,6 +13169,26 @@ internal class MegaCritSerializerContext : JsonSerializerContext, IJsonTypeInfoR
 		jsonPropertyInfoValues3.AttributeProviderFactory = () => typeof(SerializableUnlockState).GetProperty("NumberOfRuns", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic, null, typeof(int), Array.Empty<Type>(), null);
 		JsonPropertyInfoValues<int> propertyInfo3 = jsonPropertyInfoValues3;
 		array[2] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo3);
+		JsonPropertyInfoValues<int?> jsonPropertyInfoValues4 = new JsonPropertyInfoValues<int?>();
+		jsonPropertyInfoValues4.IsProperty = true;
+		jsonPropertyInfoValues4.IsPublic = true;
+		jsonPropertyInfoValues4.IsVirtual = false;
+		jsonPropertyInfoValues4.DeclaringType = typeof(SerializableUnlockState);
+		jsonPropertyInfoValues4.Converter = null;
+		jsonPropertyInfoValues4.Getter = (object obj) => ((SerializableUnlockState)obj).WongoPoints;
+		jsonPropertyInfoValues4.Setter = delegate(object obj, int? value)
+		{
+			((SerializableUnlockState)obj).WongoPoints = value;
+		};
+		jsonPropertyInfoValues4.IgnoreCondition = null;
+		jsonPropertyInfoValues4.HasJsonInclude = false;
+		jsonPropertyInfoValues4.IsExtensionData = false;
+		jsonPropertyInfoValues4.NumberHandling = null;
+		jsonPropertyInfoValues4.PropertyName = "WongoPoints";
+		jsonPropertyInfoValues4.JsonPropertyName = "wongo_points";
+		jsonPropertyInfoValues4.AttributeProviderFactory = () => typeof(SerializableUnlockState).GetProperty("WongoPoints", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic, null, typeof(int?), Array.Empty<Type>(), null);
+		JsonPropertyInfoValues<int?> propertyInfo4 = jsonPropertyInfoValues4;
+		array[3] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo4);
 		return array;
 	}
 
@@ -14388,6 +14568,10 @@ internal class MegaCritSerializerContext : JsonSerializerContext, IJsonTypeInfoR
 		if (type == typeof(CardStats))
 		{
 			return Create_CardStats(options);
+		}
+		if (type == typeof(CharacterModeStats))
+		{
+			return Create_CharacterModeStats(options);
 		}
 		if (type == typeof(CharacterStats))
 		{

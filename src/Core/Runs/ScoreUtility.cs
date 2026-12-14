@@ -136,6 +136,10 @@ public static class ScoreUtility
 	/// </summary>
 	public static List<Badge> GetBadges(SerializableRun run, ulong playerId, bool won)
 	{
+		if (run.GameMode == GameMode.Blitz)
+		{
+			return new List<Badge>();
+		}
 		List<Badge> list = new List<Badge>();
 		foreach (Badge item in BadgePool.CreateAll(run, playerId, won))
 		{

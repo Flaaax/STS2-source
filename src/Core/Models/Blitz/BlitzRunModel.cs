@@ -91,7 +91,7 @@ public sealed class BlitzRunModel : RunModel
 	{
 		if (room.RoomType == RoomType.Monster)
 		{
-			rewards.Add(new CardReward(GetCardRewardOptions(player, CardRarity.Common), 3, player));
+			rewards.Add(new CardReward(GetCardRewardOptions(player, room.RoomType), 3, player));
 			if (room is CombatRoom combatRoom && !combatRoom.Encounter.IsWeak)
 			{
 				rewards.Add(new PotionReward(player));
@@ -99,7 +99,7 @@ public sealed class BlitzRunModel : RunModel
 		}
 		else if (room.RoomType == RoomType.Elite)
 		{
-			rewards.Add(new CardReward(GetCardRewardOptions(player, CardRarity.Uncommon), 3, player));
+			rewards.Add(new CardReward(GetCardRewardOptions(player, room.RoomType), 3, player));
 			rewards.Add(new RelicReward(player));
 			rewards.Add(new RelicReward(player));
 		}
@@ -109,7 +109,7 @@ public sealed class BlitzRunModel : RunModel
 			{
 				return false;
 			}
-			rewards.Add(new CardReward(GetCardRewardOptions(player, CardRarity.Rare), 3, player));
+			rewards.Add(new CardReward(GetCardRewardOptions(player, room.RoomType), 3, player));
 			rewards.Add(new PotionReward(player));
 		}
 		return true;
@@ -121,8 +121,15 @@ public sealed class BlitzRunModel : RunModel
 	/// <see cref="F:MegaCrit.Sts2.Core.Runs.CardCreationFlags.IsFromCombat" /> is what that method upgrades on, so it marks these rewards as
 	/// the ones the fight itself handed out.
 	/// </summary>
-	private static CardCreationOptions GetCardRewardOptions(Player player, CardRarity rarity)
+	public static CardCreationOptions GetCardRewardOptions(Player player, RoomType roomType)
 	{
+		CardRarity rarity = roomType switch
+		{
+			RoomType.Monster => CardRarity.Common, 
+			RoomType.Elite => CardRarity.Uncommon, 
+			RoomType.Boss => CardRarity.Rare, 
+			_ => throw new ArgumentOutOfRangeException("roomType", roomType, null), 
+		};
 		return CardCreationOptions.ForNonCombatWithUniformOdds(new global::_003C_003Ez__ReadOnlySingleElementList<CardPoolModel>(player.Character.CardPool), (CardModel c) => c.Rarity == rarity).WithFlags(CardCreationFlags.NoUpgradeRoll | CardCreationFlags.IsFromCombat);
 	}
 

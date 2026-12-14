@@ -43,6 +43,12 @@ public static class ScenarioLog
 		}
 	}
 
+	/// <summary>Whether <paramref name="text" /> is a line this log wrote to the game log.</summary>
+	public static bool IsOwnLine(string text)
+	{
+		return text.StartsWith("[Scenario]", StringComparison.Ordinal);
+	}
+
 	public static void Info(string message)
 	{
 		string text = "[Scenario] " + message;

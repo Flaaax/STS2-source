@@ -89,9 +89,9 @@ public class CardReward : Reward
 
 	private int OptionCount { get; }
 
-	private CardCreationOptions Options { get; }
+	public CardCreationOptions Options { get; }
 
-	private CardCreationOptions RerollOptions { get; }
+	public CardCreationOptions RerollOptions { get; }
 
 	public bool CanReroll { get; set; }
 

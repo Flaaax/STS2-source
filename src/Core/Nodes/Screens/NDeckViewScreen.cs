@@ -85,16 +85,15 @@ public partial class NDeckViewScreen : NCardsViewScreen
 		_typeSorter.SetHue(shaderMaterial);
 		_costSorter.SetHue(shaderMaterial);
 		_alphabetSorter.SetHue(shaderMaterial);
-		ConnectSignals();
-		DisplayCards();
 		Control[] array = new Control[4] { _obtainedSorter, _typeSorter, _costSorter, _alphabetSorter };
 		for (int i = 0; i < array.Length; i++)
 		{
 			array[i].FocusNeighborTop = array[i].GetPath();
-			array[i].FocusNeighborBottom = ((_grid.DefaultFocusedControl != null) ? _grid.DefaultFocusedControl.GetPath() : array[i].GetPath());
 			array[i].FocusNeighborLeft = ((i > 0) ? array[i - 1].GetPath() : array[i].GetPath());
 			array[i].FocusNeighborRight = ((i < array.Length - 1) ? array[i + 1].GetPath() : array[i].GetPath());
 		}
+		ConnectSignals();
+		DisplayCards();
 	}
 
 	protected override void ConnectSignals()
@@ -200,13 +199,23 @@ public partial class NDeckViewScreen : NCardsViewScreen
 		_grid.YOffset = 100;
 		_grid.SetCards(_cards, _pile.Type, _sortingPriority);
 		IEnumerable<NGridCardHolder> topRowOfCardNodes = _grid.GetTopRowOfCardNodes();
-		if (topRowOfCardNodes == null)
+		if (topRowOfCardNodes != null)
 		{
-			return;
+			foreach (NGridCardHolder item in topRowOfCardNodes)
+			{
+				item.FocusNeighborTop = _obtainedSorter.GetPath();
+			}
 		}
-		foreach (NGridCardHolder item in topRowOfCardNodes)
+		UpdateSorterToGridNavigation();
+	}
+
+	private void UpdateSorterToGridNavigation()
+	{
+		Control[] array = new Control[4] { _obtainedSorter, _typeSorter, _costSorter, _alphabetSorter };
+		Control[] array2 = array;
+		foreach (Control control in array2)
 		{
-			item.FocusNeighborTop = _obtainedSorter.GetPath();
+			control.FocusNeighborBottom = ((_grid.FocusedControlFromTopBar != null) ? _grid.FocusedControlFromTopBar.GetPath() : control.GetPath());
 		}
 	}
 

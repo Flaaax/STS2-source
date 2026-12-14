@@ -3,8 +3,8 @@
     {
       "image": "relic_atlas.png",
       "size": {
-        "w": 2576,
-        "h": 1040
+        "w": 3496,
+        "h": 784
       },
       "sprites": [
         {
@@ -88,9 +88,25 @@
           "pixel_hash": "1357fc5ea9254846"
         },
         {
-          "filename": "black_star.png",
+          "filename": "storyteller.png",
           "region": {
             "x": 452,
+            "y": 4,
+            "w": 82,
+            "h": 82
+          },
+          "margin": {
+            "x": 2,
+            "y": 2,
+            "w": 3,
+            "h": 3
+          },
+          "pixel_hash": "3123e2c5aa74d277"
+        },
+        {
+          "filename": "black_star.png",
+          "region": {
+            "x": 544,
             "y": 4,
             "w": 81,
             "h": 82
@@ -106,7 +122,7 @@
         {
           "filename": "frozen_eye.png",
           "region": {
-            "x": 544,
+            "x": 636,
             "y": 4,
             "w": 81,
             "h": 82
@@ -122,7 +138,7 @@
         {
           "filename": "shuriken.png",
           "region": {
-            "x": 636,
+            "x": 728,
             "y": 4,
             "w": 81,
             "h": 82
@@ -138,7 +154,7 @@
         {
           "filename": "galactic_dust.png",
           "region": {
-            "x": 728,
+            "x": 820,
             "y": 4,
             "w": 80,
             "h": 82
@@ -154,7 +170,7 @@
         {
           "filename": "dream_catcher.png",
           "region": {
-            "x": 816,
+            "x": 908,
             "y": 4,
             "w": 79,
             "h": 82
@@ -170,7 +186,7 @@
         {
           "filename": "rainbow_ring.png",
           "region": {
-            "x": 904,
+            "x": 996,
             "y": 4,
             "w": 78,
             "h": 82
@@ -186,7 +202,7 @@
         {
           "filename": "amphorae.png",
           "region": {
-            "x": 992,
+            "x": 1084,
             "y": 4,
             "w": 77,
             "h": 82
@@ -202,7 +218,7 @@
         {
           "filename": "bound_phylactery.png",
           "region": {
-            "x": 1080,
+            "x": 1172,
             "y": 4,
             "w": 77,
             "h": 82
@@ -218,7 +234,7 @@
         {
           "filename": "ice_cream.png",
           "region": {
-            "x": 1168,
+            "x": 1260,
             "y": 4,
             "w": 76,
             "h": 82
@@ -234,7 +250,7 @@
         {
           "filename": "iron_club.png",
           "region": {
-            "x": 1252,
+            "x": 1344,
             "y": 4,
             "w": 76,
             "h": 82
@@ -250,7 +266,7 @@
         {
           "filename": "fake_lees_waffle.png",
           "region": {
-            "x": 1336,
+            "x": 1428,
             "y": 4,
             "w": 75,
             "h": 82
@@ -266,7 +282,7 @@
         {
           "filename": "mummified_hand.png",
           "region": {
-            "x": 1420,
+            "x": 1512,
             "y": 4,
             "w": 75,
             "h": 82
@@ -282,7 +298,7 @@
         {
           "filename": "anchor.png",
           "region": {
-            "x": 1504,
+            "x": 1596,
             "y": 4,
             "w": 74,
             "h": 82
@@ -298,7 +314,7 @@
         {
           "filename": "old_coin.png",
           "region": {
-            "x": 1588,
+            "x": 1680,
             "y": 4,
             "w": 74,
             "h": 82
@@ -314,7 +330,7 @@
         {
           "filename": "tezcataras_candle.png",
           "region": {
-            "x": 1672,
+            "x": 1764,
             "y": 4,
             "w": 67,
             "h": 82
@@ -330,7 +346,7 @@
         {
           "filename": "fresnel_lens.png",
           "region": {
-            "x": 1748,
+            "x": 1840,
             "y": 4,
             "w": 63,
             "h": 82
@@ -346,7 +362,7 @@
         {
           "filename": "bird_faced_urn.png",
           "region": {
-            "x": 1820,
+            "x": 1912,
             "y": 4,
             "w": 54,
             "h": 82
@@ -362,7 +378,7 @@
         {
           "filename": "happy_flower.png",
           "region": {
-            "x": 1884,
+            "x": 1976,
             "y": 4,
             "w": 54,
             "h": 82
@@ -378,7 +394,7 @@
         {
           "filename": "choices_paradox.png",
           "region": {
-            "x": 1948,
+            "x": 2040,
             "y": 4,
             "w": 84,
             "h": 81
@@ -394,7 +410,7 @@
         {
           "filename": "diagram.png",
           "region": {
-            "x": 2040,
+            "x": 2132,
             "y": 4,
             "w": 84,
             "h": 81
@@ -410,7 +426,7 @@
         {
           "filename": "joss_paper.png",
           "region": {
-            "x": 2132,
+            "x": 2224,
             "y": 4,
             "w": 82,
             "h": 81
@@ -426,7 +442,7 @@
         {
           "filename": "lizard_tail.png",
           "region": {
-            "x": 2224,
+            "x": 2316,
             "y": 4,
             "w": 82,
             "h": 81
@@ -442,7 +458,7 @@
         {
           "filename": "book_of_five_rings.png",
           "region": {
-            "x": 2316,
+            "x": 2408,
             "y": 4,
             "w": 81,
             "h": 81
@@ -458,7 +474,7 @@
         {
           "filename": "candelabra.png",
           "region": {
-            "x": 2408,
+            "x": 2500,
             "y": 4,
             "w": 81,
             "h": 81
@@ -474,8 +490,8 @@
         {
           "filename": "captains_wheel.png",
           "region": {
-            "x": 4,
-            "y": 96,
+            "x": 2592,
+            "y": 4,
             "w": 81,
             "h": 81
           },
@@ -490,8 +506,8 @@
         {
           "filename": "ink_bottle.png",
           "region": {
-            "x": 96,
-            "y": 96,
+            "x": 2684,
+            "y": 4,
             "w": 81,
             "h": 81
           },
@@ -506,8 +522,8 @@
         {
           "filename": "juzu_bracelet.png",
           "region": {
-            "x": 188,
-            "y": 96,
+            "x": 2776,
+            "y": 4,
             "w": 81,
             "h": 81
           },
@@ -522,8 +538,8 @@
         {
           "filename": "kunai.png",
           "region": {
-            "x": 280,
-            "y": 96,
+            "x": 2868,
+            "y": 4,
             "w": 81,
             "h": 81
           },
@@ -538,8 +554,8 @@
         {
           "filename": "lords_parasol.png",
           "region": {
-            "x": 372,
-            "y": 96,
+            "x": 2960,
+            "y": 4,
             "w": 81,
             "h": 81
           },
@@ -554,8 +570,8 @@
         {
           "filename": "music_box.png",
           "region": {
-            "x": 464,
-            "y": 96,
+            "x": 3052,
+            "y": 4,
             "w": 81,
             "h": 81
           },
@@ -568,26 +584,10 @@
           "pixel_hash": "95397064a1ade9a7"
         },
         {
-          "filename": "song_bow.png",
-          "region": {
-            "x": 556,
-            "y": 96,
-            "w": 81,
-            "h": 81
-          },
-          "margin": {
-            "x": 2,
-            "y": 2,
-            "w": 4,
-            "h": 4
-          },
-          "pixel_hash": "bc3073270eb78f0b"
-        },
-        {
           "filename": "parrying_shield.png",
           "region": {
-            "x": 648,
-            "y": 96,
+            "x": 3144,
+            "y": 4,
             "w": 81,
             "h": 81
           },
@@ -602,8 +602,8 @@
         {
           "filename": "precarious_shears.png",
           "region": {
-            "x": 740,
-            "y": 96,
+            "x": 3236,
+            "y": 4,
             "w": 81,
             "h": 81
           },
@@ -618,8 +618,8 @@
         {
           "filename": "ring_of_the_snake.png",
           "region": {
-            "x": 832,
-            "y": 96,
+            "x": 3328,
+            "y": 4,
             "w": 81,
             "h": 81
           },
@@ -632,9 +632,25 @@
           "pixel_hash": "c766581061e1662f"
         },
         {
+          "filename": "song_bow.png",
+          "region": {
+            "x": 4,
+            "y": 96,
+            "w": 81,
+            "h": 81
+          },
+          "margin": {
+            "x": 2,
+            "y": 2,
+            "w": 4,
+            "h": 4
+          },
+          "pixel_hash": "293646d5122f9b54"
+        },
+        {
           "filename": "vitruvian_minion.png",
           "region": {
-            "x": 924,
+            "x": 96,
             "y": 96,
             "w": 81,
             "h": 81
@@ -650,7 +666,7 @@
         {
           "filename": "whispering_earring.png",
           "region": {
-            "x": 1016,
+            "x": 188,
             "y": 96,
             "w": 81,
             "h": 81
@@ -664,9 +680,25 @@
           "pixel_hash": "343533a5b7f0789d"
         },
         {
+          "filename": "conductors_baton.png",
+          "region": {
+            "x": 280,
+            "y": 96,
+            "w": 80,
+            "h": 81
+          },
+          "margin": {
+            "x": 2,
+            "y": 2,
+            "w": 5,
+            "h": 4
+          },
+          "pixel_hash": "572658aa736b2f6e"
+        },
+        {
           "filename": "dingy_rug.png",
           "region": {
-            "x": 1108,
+            "x": 368,
             "y": 96,
             "w": 80,
             "h": 81
@@ -682,7 +714,7 @@
         {
           "filename": "fake_blood_vial.png",
           "region": {
-            "x": 1196,
+            "x": 456,
             "y": 96,
             "w": 80,
             "h": 81
@@ -698,7 +730,7 @@
         {
           "filename": "fake_snecko_eye.png",
           "region": {
-            "x": 1284,
+            "x": 544,
             "y": 96,
             "w": 80,
             "h": 81
@@ -714,7 +746,7 @@
         {
           "filename": "fiddle.png",
           "region": {
-            "x": 1372,
+            "x": 632,
             "y": 96,
             "w": 80,
             "h": 81
@@ -730,7 +762,7 @@
         {
           "filename": "letter_opener.png",
           "region": {
-            "x": 1460,
+            "x": 720,
             "y": 96,
             "w": 80,
             "h": 81
@@ -746,7 +778,7 @@
         {
           "filename": "nunchaku.png",
           "region": {
-            "x": 1548,
+            "x": 808,
             "y": 96,
             "w": 80,
             "h": 81
@@ -762,7 +794,7 @@
         {
           "filename": "ringing_triangle.png",
           "region": {
-            "x": 1636,
+            "x": 896,
             "y": 96,
             "w": 80,
             "h": 81
@@ -778,7 +810,7 @@
         {
           "filename": "shovel.png",
           "region": {
-            "x": 1724,
+            "x": 984,
             "y": 96,
             "w": 80,
             "h": 81
@@ -794,7 +826,7 @@
         {
           "filename": "tanxs_whistle.png",
           "region": {
-            "x": 1812,
+            "x": 1072,
             "y": 96,
             "w": 80,
             "h": 81
@@ -810,7 +842,7 @@
         {
           "filename": "the_courier.png",
           "region": {
-            "x": 1900,
+            "x": 1160,
             "y": 96,
             "w": 80,
             "h": 81
@@ -824,9 +856,25 @@
           "pixel_hash": "d57b3b3e774d2a33"
         },
         {
+          "filename": "twine.png",
+          "region": {
+            "x": 1248,
+            "y": 96,
+            "w": 80,
+            "h": 81
+          },
+          "margin": {
+            "x": 4,
+            "y": 2,
+            "w": 5,
+            "h": 4
+          },
+          "pixel_hash": "f9e030d7d9ffe9c4"
+        },
+        {
           "filename": "bug_buddy.png",
           "region": {
-            "x": 1988,
+            "x": 1336,
             "y": 96,
             "w": 79,
             "h": 81
@@ -842,7 +890,7 @@
         {
           "filename": "chandelier.png",
           "region": {
-            "x": 2076,
+            "x": 1424,
             "y": 96,
             "w": 79,
             "h": 81
@@ -858,7 +906,7 @@
         {
           "filename": "fishing_rod.png",
           "region": {
-            "x": 2164,
+            "x": 1512,
             "y": 96,
             "w": 79,
             "h": 81
@@ -874,7 +922,7 @@
         {
           "filename": "fyshing_float.png",
           "region": {
-            "x": 2252,
+            "x": 1600,
             "y": 96,
             "w": 79,
             "h": 81
@@ -890,7 +938,7 @@
         {
           "filename": "planisphere.png",
           "region": {
-            "x": 2340,
+            "x": 1688,
             "y": 96,
             "w": 79,
             "h": 81
@@ -906,7 +954,7 @@
         {
           "filename": "beating_remnant.png",
           "region": {
-            "x": 2428,
+            "x": 1776,
             "y": 96,
             "w": 78,
             "h": 81
@@ -922,8 +970,8 @@
         {
           "filename": "bellows.png",
           "region": {
-            "x": 4,
-            "y": 188,
+            "x": 1864,
+            "y": 96,
             "w": 78,
             "h": 81
           },
@@ -938,8 +986,8 @@
         {
           "filename": "darkstone_periapt.png",
           "region": {
-            "x": 92,
-            "y": 188,
+            "x": 1952,
+            "y": 96,
             "w": 78,
             "h": 81
           },
@@ -954,8 +1002,8 @@
         {
           "filename": "intimidating_helmet.png",
           "region": {
-            "x": 180,
-            "y": 188,
+            "x": 2040,
+            "y": 96,
             "w": 78,
             "h": 81
           },
@@ -970,8 +1018,8 @@
         {
           "filename": "mr_struggles.png",
           "region": {
-            "x": 268,
-            "y": 188,
+            "x": 2128,
+            "y": 96,
             "w": 78,
             "h": 81
           },
@@ -984,10 +1032,26 @@
           "pixel_hash": "88c7a56d73620fe7"
         },
         {
+          "filename": "ocarina.png",
+          "region": {
+            "x": 2216,
+            "y": 96,
+            "w": 78,
+            "h": 81
+          },
+          "margin": {
+            "x": 4,
+            "y": 2,
+            "w": 7,
+            "h": 4
+          },
+          "pixel_hash": "3e35f17d0f845177"
+        },
+        {
           "filename": "razor_tooth.png",
           "region": {
-            "x": 356,
-            "y": 188,
+            "x": 2304,
+            "y": 96,
             "w": 78,
             "h": 81
           },
@@ -1002,8 +1066,8 @@
         {
           "filename": "sai.png",
           "region": {
-            "x": 444,
-            "y": 188,
+            "x": 2392,
+            "y": 96,
             "w": 78,
             "h": 81
           },
@@ -1018,8 +1082,8 @@
         {
           "filename": "tri_boomerang.png",
           "region": {
-            "x": 532,
-            "y": 188,
+            "x": 2480,
+            "y": 96,
             "w": 78,
             "h": 81
           },
@@ -1034,8 +1098,8 @@
         {
           "filename": "dollys_mirror.png",
           "region": {
-            "x": 620,
-            "y": 188,
+            "x": 2568,
+            "y": 96,
             "w": 77,
             "h": 81
           },
@@ -1050,8 +1114,8 @@
         {
           "filename": "inaccurate_ephemeris.png",
           "region": {
-            "x": 708,
-            "y": 188,
+            "x": 2656,
+            "y": 96,
             "w": 77,
             "h": 81
           },
@@ -1066,8 +1130,8 @@
         {
           "filename": "paels_growth.png",
           "region": {
-            "x": 796,
-            "y": 188,
+            "x": 2744,
+            "y": 96,
             "w": 76,
             "h": 81
           },
@@ -1082,8 +1146,8 @@
         {
           "filename": "red_skull.png",
           "region": {
-            "x": 880,
-            "y": 188,
+            "x": 2828,
+            "y": 96,
             "w": 76,
             "h": 81
           },
@@ -1098,8 +1162,8 @@
         {
           "filename": "daughter_of_the_wind.png",
           "region": {
-            "x": 964,
-            "y": 188,
+            "x": 2912,
+            "y": 96,
             "w": 75,
             "h": 81
           },
@@ -1114,8 +1178,8 @@
         {
           "filename": "lunar_pastry.png",
           "region": {
-            "x": 1048,
-            "y": 188,
+            "x": 2996,
+            "y": 96,
             "w": 75,
             "h": 81
           },
@@ -1130,8 +1194,8 @@
         {
           "filename": "paels_claw.png",
           "region": {
-            "x": 1132,
-            "y": 188,
+            "x": 3080,
+            "y": 96,
             "w": 75,
             "h": 81
           },
@@ -1146,8 +1210,8 @@
         {
           "filename": "permafrost.png",
           "region": {
-            "x": 1216,
-            "y": 188,
+            "x": 3164,
+            "y": 96,
             "w": 75,
             "h": 81
           },
@@ -1162,8 +1226,8 @@
         {
           "filename": "fake_anchor.png",
           "region": {
-            "x": 1300,
-            "y": 188,
+            "x": 3248,
+            "y": 96,
             "w": 74,
             "h": 81
           },
@@ -1178,7 +1242,7 @@
         {
           "filename": "burning_blood.png",
           "region": {
-            "x": 2500,
+            "x": 3420,
             "y": 4,
             "w": 71,
             "h": 81
@@ -1194,8 +1258,8 @@
         {
           "filename": "divine_destiny.png",
           "region": {
-            "x": 1384,
-            "y": 188,
+            "x": 3332,
+            "y": 96,
             "w": 71,
             "h": 81
           },
@@ -1210,8 +1274,8 @@
         {
           "filename": "divine_right.png",
           "region": {
-            "x": 1464,
-            "y": 188,
+            "x": 3412,
+            "y": 96,
             "w": 71,
             "h": 81
           },
@@ -1226,7 +1290,7 @@
         {
           "filename": "preserved_fog.png",
           "region": {
-            "x": 1544,
+            "x": 4,
             "y": 188,
             "w": 69,
             "h": 81
@@ -1242,7 +1306,7 @@
         {
           "filename": "pointed_hat.png",
           "region": {
-            "x": 1624,
+            "x": 84,
             "y": 188,
             "w": 66,
             "h": 81
@@ -1258,7 +1322,7 @@
         {
           "filename": "power_cell.png",
           "region": {
-            "x": 1700,
+            "x": 160,
             "y": 188,
             "w": 66,
             "h": 81
@@ -1274,7 +1338,7 @@
         {
           "filename": "toxic_egg.png",
           "region": {
-            "x": 1776,
+            "x": 236,
             "y": 188,
             "w": 66,
             "h": 81
@@ -1290,7 +1354,7 @@
         {
           "filename": "mercury_hourglass.png",
           "region": {
-            "x": 1852,
+            "x": 312,
             "y": 188,
             "w": 65,
             "h": 81
@@ -1306,7 +1370,7 @@
         {
           "filename": "metronome.png",
           "region": {
-            "x": 1928,
+            "x": 388,
             "y": 188,
             "w": 63,
             "h": 81
@@ -1322,7 +1386,7 @@
         {
           "filename": "pear.png",
           "region": {
-            "x": 2000,
+            "x": 460,
             "y": 188,
             "w": 62,
             "h": 81
@@ -1338,7 +1402,7 @@
         {
           "filename": "game_piece.png",
           "region": {
-            "x": 2072,
+            "x": 532,
             "y": 188,
             "w": 60,
             "h": 81
@@ -1354,7 +1418,7 @@
         {
           "filename": "ivory_tile.png",
           "region": {
-            "x": 2140,
+            "x": 600,
             "y": 188,
             "w": 58,
             "h": 81
@@ -1370,7 +1434,7 @@
         {
           "filename": "prayer_wheel.png",
           "region": {
-            "x": 2208,
+            "x": 668,
             "y": 188,
             "w": 57,
             "h": 81
@@ -1386,8 +1450,8 @@
         {
           "filename": "fake_happy_flower.png",
           "region": {
-            "x": 2516,
-            "y": 96,
+            "x": 736,
+            "y": 188,
             "w": 54,
             "h": 81
           },
@@ -1402,7 +1466,7 @@
         {
           "filename": "everburning_effigy.png",
           "region": {
-            "x": 2276,
+            "x": 800,
             "y": 188,
             "w": 46,
             "h": 81
@@ -1418,7 +1482,7 @@
         {
           "filename": "meat_cleaver.png",
           "region": {
-            "x": 2332,
+            "x": 856,
             "y": 188,
             "w": 82,
             "h": 80
@@ -1434,7 +1498,7 @@
         {
           "filename": "fake_strike_dummy.png",
           "region": {
-            "x": 2424,
+            "x": 948,
             "y": 188,
             "w": 81,
             "h": 80
@@ -1450,8 +1514,8 @@
         {
           "filename": "fur_coat.png",
           "region": {
-            "x": 2332,
-            "y": 276,
+            "x": 1040,
+            "y": 188,
             "w": 81,
             "h": 80
           },
@@ -1466,8 +1530,8 @@
         {
           "filename": "glitter.png",
           "region": {
-            "x": 2424,
-            "y": 276,
+            "x": 1132,
+            "y": 188,
             "w": 81,
             "h": 80
           },
@@ -1482,8 +1546,8 @@
         {
           "filename": "hand_drill.png",
           "region": {
-            "x": 4,
-            "y": 280,
+            "x": 1224,
+            "y": 188,
             "w": 81,
             "h": 80
           },
@@ -1498,8 +1562,8 @@
         {
           "filename": "neows_lament.png",
           "region": {
-            "x": 96,
-            "y": 280,
+            "x": 1316,
+            "y": 188,
             "w": 81,
             "h": 80
           },
@@ -1514,8 +1578,8 @@
         {
           "filename": "neows_sacrifice.png",
           "region": {
-            "x": 188,
-            "y": 280,
+            "x": 1408,
+            "y": 188,
             "w": 81,
             "h": 80
           },
@@ -1530,8 +1594,8 @@
         {
           "filename": "orrery.png",
           "region": {
-            "x": 280,
-            "y": 280,
+            "x": 1500,
+            "y": 188,
             "w": 81,
             "h": 80
           },
@@ -1546,8 +1610,8 @@
         {
           "filename": "runic_cube.png",
           "region": {
-            "x": 372,
-            "y": 280,
+            "x": 1592,
+            "y": 188,
             "w": 81,
             "h": 80
           },
@@ -1562,8 +1626,8 @@
         {
           "filename": "self_forming_clay.png",
           "region": {
-            "x": 464,
-            "y": 280,
+            "x": 1684,
+            "y": 188,
             "w": 81,
             "h": 80
           },
@@ -1578,8 +1642,8 @@
         {
           "filename": "snecko_eye.png",
           "region": {
-            "x": 556,
-            "y": 280,
+            "x": 1776,
+            "y": 188,
             "w": 81,
             "h": 80
           },
@@ -1594,8 +1658,8 @@
         {
           "filename": "vakuus_cape.png",
           "region": {
-            "x": 648,
-            "y": 280,
+            "x": 1868,
+            "y": 188,
             "w": 81,
             "h": 80
           },
@@ -1610,8 +1674,8 @@
         {
           "filename": "very_hot_cocoa.png",
           "region": {
-            "x": 740,
-            "y": 280,
+            "x": 1960,
+            "y": 188,
             "w": 81,
             "h": 80
           },
@@ -1626,8 +1690,8 @@
         {
           "filename": "wongos_mystery_ticket.png",
           "region": {
-            "x": 832,
-            "y": 280,
+            "x": 2052,
+            "y": 188,
             "w": 81,
             "h": 80
           },
@@ -1642,8 +1706,8 @@
         {
           "filename": "alchemical_coffer.png",
           "region": {
-            "x": 924,
-            "y": 280,
+            "x": 2144,
+            "y": 188,
             "w": 80,
             "h": 80
           },
@@ -1658,8 +1722,8 @@
         {
           "filename": "blood_vial.png",
           "region": {
-            "x": 1012,
-            "y": 280,
+            "x": 2232,
+            "y": 188,
             "w": 80,
             "h": 80
           },
@@ -1674,8 +1738,8 @@
         {
           "filename": "burning_sticks.png",
           "region": {
-            "x": 1100,
-            "y": 280,
+            "x": 2320,
+            "y": 188,
             "w": 80,
             "h": 80
           },
@@ -1690,8 +1754,8 @@
         {
           "filename": "distinguished_cape.png",
           "region": {
-            "x": 1188,
-            "y": 280,
+            "x": 2408,
+            "y": 188,
             "w": 80,
             "h": 80
           },
@@ -1706,8 +1770,8 @@
         {
           "filename": "miniature_cannon.png",
           "region": {
-            "x": 1276,
-            "y": 280,
+            "x": 2496,
+            "y": 188,
             "w": 80,
             "h": 80
           },
@@ -1722,8 +1786,8 @@
         {
           "filename": "neows_bones.png",
           "region": {
-            "x": 1364,
-            "y": 280,
+            "x": 2584,
+            "y": 188,
             "w": 80,
             "h": 80
           },
@@ -1738,8 +1802,8 @@
         {
           "filename": "scroll_boxes.png",
           "region": {
-            "x": 1452,
-            "y": 280,
+            "x": 2672,
+            "y": 188,
             "w": 80,
             "h": 80
           },
@@ -1754,8 +1818,8 @@
         {
           "filename": "unsettling_lamp.png",
           "region": {
-            "x": 1540,
-            "y": 280,
+            "x": 2760,
+            "y": 188,
             "w": 80,
             "h": 80
           },
@@ -1770,8 +1834,8 @@
         {
           "filename": "festive_popper.png",
           "region": {
-            "x": 1628,
-            "y": 280,
+            "x": 2848,
+            "y": 188,
             "w": 79,
             "h": 80
           },
@@ -1786,8 +1850,8 @@
         {
           "filename": "festive_popper_open.png",
           "region": {
-            "x": 1716,
-            "y": 280,
+            "x": 2936,
+            "y": 188,
             "w": 79,
             "h": 80
           },
@@ -1802,8 +1866,8 @@
         {
           "filename": "hefty_tablet.png",
           "region": {
-            "x": 1804,
-            "y": 280,
+            "x": 3024,
+            "y": 188,
             "w": 79,
             "h": 80
           },
@@ -1818,8 +1882,8 @@
         {
           "filename": "helical_dart.png",
           "region": {
-            "x": 1892,
-            "y": 280,
+            "x": 3112,
+            "y": 188,
             "w": 79,
             "h": 80
           },
@@ -1834,8 +1898,8 @@
         {
           "filename": "lasting_candy.png",
           "region": {
-            "x": 1980,
-            "y": 280,
+            "x": 3200,
+            "y": 188,
             "w": 79,
             "h": 80
           },
@@ -1850,8 +1914,8 @@
         {
           "filename": "punch_dagger.png",
           "region": {
-            "x": 2068,
-            "y": 280,
+            "x": 3288,
+            "y": 188,
             "w": 79,
             "h": 80
           },
@@ -1866,8 +1930,8 @@
         {
           "filename": "runic_capacitor.png",
           "region": {
-            "x": 2156,
-            "y": 280,
+            "x": 3376,
+            "y": 188,
             "w": 79,
             "h": 80
           },
@@ -1882,8 +1946,8 @@
         {
           "filename": "thread_and_needle.png",
           "region": {
-            "x": 2244,
-            "y": 280,
+            "x": 856,
+            "y": 276,
             "w": 79,
             "h": 80
           },
@@ -1898,8 +1962,8 @@
         {
           "filename": "calling_bell.png",
           "region": {
-            "x": 2332,
-            "y": 364,
+            "x": 944,
+            "y": 276,
             "w": 78,
             "h": 80
           },
@@ -1914,8 +1978,8 @@
         {
           "filename": "ring_of_the_drake.png",
           "region": {
-            "x": 2420,
-            "y": 364,
+            "x": 1032,
+            "y": 276,
             "w": 78,
             "h": 80
           },
@@ -1930,8 +1994,8 @@
         {
           "filename": "venerable_tea_set.png",
           "region": {
-            "x": 4,
-            "y": 368,
+            "x": 1120,
+            "y": 276,
             "w": 78,
             "h": 80
           },
@@ -1944,10 +2008,26 @@
           "pixel_hash": "69e82b35fc6a3e99"
         },
         {
+          "filename": "whittling_knife.png",
+          "region": {
+            "x": 1208,
+            "y": 276,
+            "w": 78,
+            "h": 80
+          },
+          "margin": {
+            "x": 4,
+            "y": 2,
+            "w": 7,
+            "h": 5
+          },
+          "pixel_hash": "23c2d52b9d32bf3a"
+        },
+        {
           "filename": "blessed_antler.png",
           "region": {
-            "x": 92,
-            "y": 368,
+            "x": 1296,
+            "y": 276,
             "w": 77,
             "h": 80
           },
@@ -1962,8 +2042,8 @@
         {
           "filename": "phial_holster.png",
           "region": {
-            "x": 180,
-            "y": 368,
+            "x": 1384,
+            "y": 276,
             "w": 77,
             "h": 80
           },
@@ -1978,8 +2058,8 @@
         {
           "filename": "sparkling_rouge.png",
           "region": {
-            "x": 268,
-            "y": 368,
+            "x": 1472,
+            "y": 276,
             "w": 77,
             "h": 80
           },
@@ -1994,8 +2074,8 @@
         {
           "filename": "winged_boots.png",
           "region": {
-            "x": 356,
-            "y": 368,
+            "x": 1560,
+            "y": 276,
             "w": 77,
             "h": 80
           },
@@ -2010,8 +2090,8 @@
         {
           "filename": "matryoshka.png",
           "region": {
-            "x": 444,
-            "y": 368,
+            "x": 1648,
+            "y": 276,
             "w": 76,
             "h": 80
           },
@@ -2026,8 +2106,8 @@
         {
           "filename": "phylactery_unbound.png",
           "region": {
-            "x": 528,
-            "y": 368,
+            "x": 1732,
+            "y": 276,
             "w": 76,
             "h": 80
           },
@@ -2042,8 +2122,8 @@
         {
           "filename": "strawberry.png",
           "region": {
-            "x": 612,
-            "y": 368,
+            "x": 1816,
+            "y": 276,
             "w": 76,
             "h": 80
           },
@@ -2058,8 +2138,8 @@
         {
           "filename": "claws.png",
           "region": {
-            "x": 696,
-            "y": 368,
+            "x": 1900,
+            "y": 276,
             "w": 75,
             "h": 80
           },
@@ -2074,8 +2154,8 @@
         {
           "filename": "lost_soul.png",
           "region": {
-            "x": 780,
-            "y": 368,
+            "x": 1984,
+            "y": 276,
             "w": 75,
             "h": 80
           },
@@ -2090,8 +2170,8 @@
         {
           "filename": "spiked_gauntlets.png",
           "region": {
-            "x": 864,
-            "y": 368,
+            "x": 2068,
+            "y": 276,
             "w": 75,
             "h": 80
           },
@@ -2106,8 +2186,8 @@
         {
           "filename": "unceasing_top.png",
           "region": {
-            "x": 948,
-            "y": 368,
+            "x": 2152,
+            "y": 276,
             "w": 75,
             "h": 80
           },
@@ -2120,10 +2200,26 @@
           "pixel_hash": "5eef5357ae6f7f37"
         },
         {
+          "filename": "bizarre_lamp.png",
+          "region": {
+            "x": 2236,
+            "y": 276,
+            "w": 74,
+            "h": 80
+          },
+          "margin": {
+            "x": 6,
+            "y": 3,
+            "w": 11,
+            "h": 5
+          },
+          "pixel_hash": "da1c34d550e07a8b"
+        },
+        {
           "filename": "oversized_watch.png",
           "region": {
-            "x": 1032,
-            "y": 368,
+            "x": 2320,
+            "y": 276,
             "w": 74,
             "h": 80
           },
@@ -2138,8 +2234,8 @@
         {
           "filename": "blood_soaked_rose.png",
           "region": {
-            "x": 1116,
-            "y": 368,
+            "x": 2404,
+            "y": 276,
             "w": 73,
             "h": 80
           },
@@ -2154,8 +2250,8 @@
         {
           "filename": "pomander.png",
           "region": {
-            "x": 1200,
-            "y": 368,
+            "x": 2488,
+            "y": 276,
             "w": 72,
             "h": 80
           },
@@ -2170,8 +2266,8 @@
         {
           "filename": "sword_of_jade.png",
           "region": {
-            "x": 1280,
-            "y": 368,
+            "x": 2568,
+            "y": 276,
             "w": 72,
             "h": 80
           },
@@ -2186,8 +2282,8 @@
         {
           "filename": "sword_of_stone.png",
           "region": {
-            "x": 1360,
-            "y": 368,
+            "x": 2648,
+            "y": 276,
             "w": 72,
             "h": 80
           },
@@ -2202,8 +2298,8 @@
         {
           "filename": "girya.png",
           "region": {
-            "x": 1440,
-            "y": 368,
+            "x": 2728,
+            "y": 276,
             "w": 66,
             "h": 80
           },
@@ -2218,8 +2314,8 @@
         {
           "filename": "frozen_egg.png",
           "region": {
-            "x": 1516,
-            "y": 368,
+            "x": 2804,
+            "y": 276,
             "w": 65,
             "h": 80
           },
@@ -2234,8 +2330,8 @@
         {
           "filename": "lantern.png",
           "region": {
-            "x": 2508,
-            "y": 364,
+            "x": 2880,
+            "y": 276,
             "w": 64,
             "h": 80
           },
@@ -2250,8 +2346,8 @@
         {
           "filename": "signet_ring.png",
           "region": {
-            "x": 1592,
-            "y": 368,
+            "x": 2952,
+            "y": 276,
             "w": 63,
             "h": 80
           },
@@ -2266,8 +2362,8 @@
         {
           "filename": "lava_lamp.png",
           "region": {
-            "x": 1664,
-            "y": 368,
+            "x": 3024,
+            "y": 276,
             "w": 62,
             "h": 80
           },
@@ -2282,8 +2378,8 @@
         {
           "filename": "fencing_manual.png",
           "region": {
-            "x": 1736,
-            "y": 368,
+            "x": 3096,
+            "y": 276,
             "w": 59,
             "h": 80
           },
@@ -2298,8 +2394,8 @@
         {
           "filename": "royal_stamp.png",
           "region": {
-            "x": 1804,
-            "y": 368,
+            "x": 3164,
+            "y": 276,
             "w": 59,
             "h": 80
           },
@@ -2314,8 +2410,8 @@
         {
           "filename": "blue_candle.png",
           "region": {
-            "x": 2516,
-            "y": 188,
+            "x": 3232,
+            "y": 276,
             "w": 53,
             "h": 80
           },
@@ -2330,8 +2426,8 @@
         {
           "filename": "fake_venerable_tea_set.png",
           "region": {
-            "x": 1872,
-            "y": 368,
+            "x": 3296,
+            "y": 276,
             "w": 81,
             "h": 79
           },
@@ -2346,8 +2442,8 @@
         {
           "filename": "gremlin_horn.png",
           "region": {
-            "x": 1964,
-            "y": 368,
+            "x": 3388,
+            "y": 276,
             "w": 81,
             "h": 79
           },
@@ -2362,8 +2458,8 @@
         {
           "filename": "kusarigama.png",
           "region": {
-            "x": 2056,
-            "y": 368,
+            "x": 4,
+            "y": 280,
             "w": 81,
             "h": 79
           },
@@ -2378,8 +2474,8 @@
         {
           "filename": "lees_waffle.png",
           "region": {
-            "x": 2148,
-            "y": 368,
+            "x": 96,
+            "y": 280,
             "w": 81,
             "h": 79
           },
@@ -2394,8 +2490,8 @@
         {
           "filename": "looming_fruit.png",
           "region": {
-            "x": 2240,
-            "y": 368,
+            "x": 188,
+            "y": 280,
             "w": 81,
             "h": 79
           },
@@ -2410,8 +2506,8 @@
         {
           "filename": "preserved_insect.png",
           "region": {
-            "x": 2332,
-            "y": 452,
+            "x": 280,
+            "y": 280,
             "w": 81,
             "h": 79
           },
@@ -2426,8 +2522,8 @@
         {
           "filename": "sere_talon.png",
           "region": {
-            "x": 2424,
-            "y": 452,
+            "x": 372,
+            "y": 280,
             "w": 81,
             "h": 79
           },
@@ -2442,8 +2538,8 @@
         {
           "filename": "strike_dummy.png",
           "region": {
-            "x": 4,
-            "y": 456,
+            "x": 464,
+            "y": 280,
             "w": 81,
             "h": 79
           },
@@ -2458,8 +2554,8 @@
         {
           "filename": "white_star.png",
           "region": {
-            "x": 96,
-            "y": 456,
+            "x": 556,
+            "y": 280,
             "w": 81,
             "h": 79
           },
@@ -2474,8 +2570,8 @@
         {
           "filename": "arcane_scroll.png",
           "region": {
-            "x": 188,
-            "y": 456,
+            "x": 648,
+            "y": 280,
             "w": 80,
             "h": 79
           },
@@ -2490,8 +2586,8 @@
         {
           "filename": "charons_ashes.png",
           "region": {
-            "x": 276,
-            "y": 456,
+            "x": 736,
+            "y": 280,
             "w": 80,
             "h": 79
           },
@@ -2506,8 +2602,8 @@
         {
           "filename": "medicinal_pouch.png",
           "region": {
-            "x": 364,
-            "y": 456,
+            "x": 824,
+            "y": 364,
             "w": 80,
             "h": 79
           },
@@ -2522,8 +2618,8 @@
         {
           "filename": "neows_torment.png",
           "region": {
-            "x": 452,
-            "y": 456,
+            "x": 912,
+            "y": 364,
             "w": 80,
             "h": 79
           },
@@ -2538,8 +2634,8 @@
         {
           "filename": "parrying_dagger.png",
           "region": {
-            "x": 540,
-            "y": 456,
+            "x": 1000,
+            "y": 364,
             "w": 80,
             "h": 79
           },
@@ -2554,8 +2650,8 @@
         {
           "filename": "pendulum.png",
           "region": {
-            "x": 628,
-            "y": 456,
+            "x": 1088,
+            "y": 364,
             "w": 80,
             "h": 79
           },
@@ -2570,8 +2666,8 @@
         {
           "filename": "silken_tress.png",
           "region": {
-            "x": 716,
-            "y": 456,
+            "x": 1176,
+            "y": 364,
             "w": 80,
             "h": 79
           },
@@ -2586,8 +2682,8 @@
         {
           "filename": "symbiotic_virus.png",
           "region": {
-            "x": 804,
-            "y": 456,
+            "x": 1264,
+            "y": 364,
             "w": 80,
             "h": 79
           },
@@ -2602,8 +2698,8 @@
         {
           "filename": "throwing_axe.png",
           "region": {
-            "x": 892,
-            "y": 456,
+            "x": 1352,
+            "y": 364,
             "w": 80,
             "h": 79
           },
@@ -2618,8 +2714,8 @@
         {
           "filename": "biiig_hug.png",
           "region": {
-            "x": 980,
-            "y": 456,
+            "x": 1440,
+            "y": 364,
             "w": 79,
             "h": 79
           },
@@ -2634,8 +2730,8 @@
         {
           "filename": "booming_conch.png",
           "region": {
-            "x": 1068,
-            "y": 456,
+            "x": 1528,
+            "y": 364,
             "w": 79,
             "h": 79
           },
@@ -2650,8 +2746,8 @@
         {
           "filename": "brilliant_scarf.png",
           "region": {
-            "x": 1156,
-            "y": 456,
+            "x": 1616,
+            "y": 364,
             "w": 79,
             "h": 79
           },
@@ -2666,8 +2762,8 @@
         {
           "filename": "demon_tongue.png",
           "region": {
-            "x": 1244,
-            "y": 456,
+            "x": 1704,
+            "y": 364,
             "w": 79,
             "h": 79
           },
@@ -2682,8 +2778,8 @@
         {
           "filename": "dowsing_rod.png",
           "region": {
-            "x": 1332,
-            "y": 456,
+            "x": 1792,
+            "y": 364,
             "w": 79,
             "h": 79
           },
@@ -2698,8 +2794,8 @@
         {
           "filename": "large_capsule.png",
           "region": {
-            "x": 1420,
-            "y": 456,
+            "x": 1880,
+            "y": 364,
             "w": 79,
             "h": 79
           },
@@ -2714,8 +2810,8 @@
         {
           "filename": "lava_rock.png",
           "region": {
-            "x": 1508,
-            "y": 456,
+            "x": 1968,
+            "y": 364,
             "w": 79,
             "h": 79
           },
@@ -2730,8 +2826,8 @@
         {
           "filename": "leafy_poultice.png",
           "region": {
-            "x": 1596,
-            "y": 456,
+            "x": 2056,
+            "y": 364,
             "w": 79,
             "h": 79
           },
@@ -2746,8 +2842,8 @@
         {
           "filename": "pandoras_box.png",
           "region": {
-            "x": 1684,
-            "y": 456,
+            "x": 2144,
+            "y": 364,
             "w": 79,
             "h": 79
           },
@@ -2762,8 +2858,8 @@
         {
           "filename": "sand_castle.png",
           "region": {
-            "x": 1772,
-            "y": 456,
+            "x": 2232,
+            "y": 364,
             "w": 79,
             "h": 79
           },
@@ -2778,8 +2874,8 @@
         {
           "filename": "golden_pearl.png",
           "region": {
-            "x": 1860,
-            "y": 456,
+            "x": 2320,
+            "y": 364,
             "w": 78,
             "h": 79
           },
@@ -2794,8 +2890,8 @@
         {
           "filename": "kaleidoscope.png",
           "region": {
-            "x": 1948,
-            "y": 456,
+            "x": 2408,
+            "y": 364,
             "w": 78,
             "h": 79
           },
@@ -2810,8 +2906,8 @@
         {
           "filename": "ninja_scroll.png",
           "region": {
-            "x": 2036,
-            "y": 456,
+            "x": 2496,
+            "y": 364,
             "w": 78,
             "h": 79
           },
@@ -2826,8 +2922,8 @@
         {
           "filename": "sturdy_clamp.png",
           "region": {
-            "x": 2124,
-            "y": 456,
+            "x": 2584,
+            "y": 364,
             "w": 77,
             "h": 79
           },
@@ -2842,8 +2938,8 @@
         {
           "filename": "vambrace.png",
           "region": {
-            "x": 2212,
-            "y": 456,
+            "x": 2672,
+            "y": 364,
             "w": 77,
             "h": 79
           },
@@ -2858,8 +2954,8 @@
         {
           "filename": "driftwood.png",
           "region": {
-            "x": 2300,
-            "y": 540,
+            "x": 2760,
+            "y": 364,
             "w": 76,
             "h": 79
           },
@@ -2874,8 +2970,8 @@
         {
           "filename": "paels_tears.png",
           "region": {
-            "x": 2384,
-            "y": 540,
+            "x": 2844,
+            "y": 364,
             "w": 76,
             "h": 79
           },
@@ -2890,8 +2986,8 @@
         {
           "filename": "sozu.png",
           "region": {
-            "x": 2468,
-            "y": 540,
+            "x": 2928,
+            "y": 364,
             "w": 76,
             "h": 79
           },
@@ -2906,8 +3002,8 @@
         {
           "filename": "bookmark.png",
           "region": {
-            "x": 4,
-            "y": 544,
+            "x": 3012,
+            "y": 364,
             "w": 75,
             "h": 79
           },
@@ -2922,8 +3018,8 @@
         {
           "filename": "silver_crucible.png",
           "region": {
-            "x": 88,
-            "y": 544,
+            "x": 3096,
+            "y": 364,
             "w": 74,
             "h": 79
           },
@@ -2938,8 +3034,8 @@
         {
           "filename": "red_mask.png",
           "region": {
-            "x": 172,
-            "y": 544,
+            "x": 3180,
+            "y": 364,
             "w": 73,
             "h": 79
           },
@@ -2954,8 +3050,8 @@
         {
           "filename": "paels_tooth.png",
           "region": {
-            "x": 256,
-            "y": 544,
+            "x": 3264,
+            "y": 364,
             "w": 69,
             "h": 79
           },
@@ -2970,8 +3066,8 @@
         {
           "filename": "neows_talisman.png",
           "region": {
-            "x": 336,
-            "y": 544,
+            "x": 3344,
+            "y": 364,
             "w": 68,
             "h": 79
           },
@@ -2986,8 +3082,8 @@
         {
           "filename": "black_blood.png",
           "region": {
-            "x": 412,
-            "y": 544,
+            "x": 3420,
+            "y": 364,
             "w": 66,
             "h": 79
           },
@@ -3002,8 +3098,8 @@
         {
           "filename": "mini_regent.png",
           "region": {
-            "x": 488,
-            "y": 544,
+            "x": 4,
+            "y": 368,
             "w": 66,
             "h": 79
           },
@@ -3018,8 +3114,8 @@
         {
           "filename": "molten_egg.png",
           "region": {
-            "x": 564,
-            "y": 544,
+            "x": 80,
+            "y": 368,
             "w": 65,
             "h": 79
           },
@@ -3034,8 +3130,8 @@
         {
           "filename": "screaming_flagon.png",
           "region": {
-            "x": 640,
-            "y": 544,
+            "x": 156,
+            "y": 368,
             "w": 64,
             "h": 79
           },
@@ -3050,8 +3146,8 @@
         {
           "filename": "empty_cage.png",
           "region": {
-            "x": 712,
-            "y": 544,
+            "x": 228,
+            "y": 368,
             "w": 62,
             "h": 79
           },
@@ -3066,8 +3162,8 @@
         {
           "filename": "lost_wisp.png",
           "region": {
-            "x": 2516,
-            "y": 276,
+            "x": 300,
+            "y": 368,
             "w": 55,
             "h": 79
           },
@@ -3082,8 +3178,8 @@
         {
           "filename": "paels_wing.png",
           "region": {
-            "x": 784,
-            "y": 544,
+            "x": 364,
+            "y": 368,
             "w": 83,
             "h": 78
           },
@@ -3098,8 +3194,8 @@
         {
           "filename": "big_mushroom.png",
           "region": {
-            "x": 876,
-            "y": 544,
+            "x": 456,
+            "y": 368,
             "w": 82,
             "h": 78
           },
@@ -3114,8 +3210,8 @@
         {
           "filename": "centennial_puzzle.png",
           "region": {
-            "x": 968,
-            "y": 544,
+            "x": 548,
+            "y": 368,
             "w": 82,
             "h": 78
           },
@@ -3130,8 +3226,8 @@
         {
           "filename": "mysterious_cocoon.png",
           "region": {
-            "x": 1060,
-            "y": 544,
+            "x": 640,
+            "y": 368,
             "w": 82,
             "h": 78
           },
@@ -3146,8 +3242,8 @@
         {
           "filename": "toy_box.png",
           "region": {
-            "x": 1152,
-            "y": 544,
+            "x": 732,
+            "y": 368,
             "w": 82,
             "h": 78
           },
@@ -3162,8 +3258,8 @@
         {
           "filename": "archaic_tooth.png",
           "region": {
-            "x": 1244,
-            "y": 544,
+            "x": 824,
+            "y": 452,
             "w": 81,
             "h": 78
           },
@@ -3178,8 +3274,8 @@
         {
           "filename": "bone_flute.png",
           "region": {
-            "x": 1336,
-            "y": 544,
+            "x": 916,
+            "y": 452,
             "w": 81,
             "h": 78
           },
@@ -3194,8 +3290,8 @@
         {
           "filename": "fake_merchants_rug.png",
           "region": {
-            "x": 1428,
-            "y": 544,
+            "x": 1008,
+            "y": 452,
             "w": 81,
             "h": 78
           },
@@ -3210,8 +3306,8 @@
         {
           "filename": "massive_scroll.png",
           "region": {
-            "x": 1520,
-            "y": 544,
+            "x": 1100,
+            "y": 452,
             "w": 81,
             "h": 78
           },
@@ -3226,8 +3322,8 @@
         {
           "filename": "meat_on_the_bone.png",
           "region": {
-            "x": 1612,
-            "y": 544,
+            "x": 1192,
+            "y": 452,
             "w": 81,
             "h": 78
           },
@@ -3242,8 +3338,8 @@
         {
           "filename": "potion_belt.png",
           "region": {
-            "x": 1704,
-            "y": 544,
+            "x": 1284,
+            "y": 452,
             "w": 81,
             "h": 78
           },
@@ -3258,8 +3354,8 @@
         {
           "filename": "infused_core.png",
           "region": {
-            "x": 1796,
-            "y": 544,
+            "x": 1376,
+            "y": 452,
             "w": 80,
             "h": 78
           },
@@ -3274,8 +3370,8 @@
         {
           "filename": "looming_fruit_2.png",
           "region": {
-            "x": 1884,
-            "y": 544,
+            "x": 1464,
+            "y": 452,
             "w": 80,
             "h": 78
           },
@@ -3290,8 +3386,8 @@
         {
           "filename": "tough_bandages.png",
           "region": {
-            "x": 1972,
-            "y": 544,
+            "x": 1552,
+            "y": 452,
             "w": 80,
             "h": 78
           },
@@ -3306,8 +3402,8 @@
         {
           "filename": "war_hammer.png",
           "region": {
-            "x": 2060,
-            "y": 544,
+            "x": 1640,
+            "y": 452,
             "w": 80,
             "h": 78
           },
@@ -3322,8 +3418,8 @@
         {
           "filename": "beautiful_bracelet.png",
           "region": {
-            "x": 2148,
-            "y": 544,
+            "x": 1728,
+            "y": 452,
             "w": 79,
             "h": 78
           },
@@ -3338,8 +3434,8 @@
         {
           "filename": "cracked_core.png",
           "region": {
-            "x": 2236,
-            "y": 628,
+            "x": 1816,
+            "y": 452,
             "w": 79,
             "h": 78
           },
@@ -3354,8 +3450,8 @@
         {
           "filename": "eternal_feather.png",
           "region": {
-            "x": 2324,
-            "y": 628,
+            "x": 1904,
+            "y": 452,
             "w": 79,
             "h": 78
           },
@@ -3370,8 +3466,8 @@
         {
           "filename": "nutritious_oyster.png",
           "region": {
-            "x": 2412,
-            "y": 628,
+            "x": 1992,
+            "y": 452,
             "w": 79,
             "h": 78
           },
@@ -3386,8 +3482,8 @@
         {
           "filename": "vajra.png",
           "region": {
-            "x": 4,
-            "y": 632,
+            "x": 2080,
+            "y": 452,
             "w": 79,
             "h": 78
           },
@@ -3402,8 +3498,8 @@
         {
           "filename": "astrolabe.png",
           "region": {
-            "x": 92,
-            "y": 632,
+            "x": 2168,
+            "y": 452,
             "w": 78,
             "h": 78
           },
@@ -3418,8 +3514,8 @@
         {
           "filename": "pollinous_core.png",
           "region": {
-            "x": 180,
-            "y": 632,
+            "x": 2256,
+            "y": 452,
             "w": 78,
             "h": 78
           },
@@ -3434,8 +3530,8 @@
         {
           "filename": "bing_bong.png",
           "region": {
-            "x": 268,
-            "y": 632,
+            "x": 2344,
+            "y": 452,
             "w": 77,
             "h": 78
           },
@@ -3450,8 +3546,8 @@
         {
           "filename": "reptile_trinket.png",
           "region": {
-            "x": 356,
-            "y": 632,
+            "x": 2432,
+            "y": 452,
             "w": 77,
             "h": 78
           },
@@ -3466,8 +3562,8 @@
         {
           "filename": "seal_of_gold.png",
           "region": {
-            "x": 444,
-            "y": 632,
+            "x": 2520,
+            "y": 452,
             "w": 77,
             "h": 78
           },
@@ -3482,8 +3578,8 @@
         {
           "filename": "symbiote.png",
           "region": {
-            "x": 532,
-            "y": 632,
+            "x": 2608,
+            "y": 452,
             "w": 77,
             "h": 78
           },
@@ -3498,8 +3594,8 @@
         {
           "filename": "yummy_cookie_defect.png",
           "region": {
-            "x": 620,
-            "y": 632,
+            "x": 2696,
+            "y": 452,
             "w": 77,
             "h": 78
           },
@@ -3514,8 +3610,8 @@
         {
           "filename": "new_leaf.png",
           "region": {
-            "x": 708,
-            "y": 632,
+            "x": 2784,
+            "y": 452,
             "w": 76,
             "h": 78
           },
@@ -3530,8 +3626,8 @@
         {
           "filename": "paper_krane.png",
           "region": {
-            "x": 792,
-            "y": 632,
+            "x": 2868,
+            "y": 452,
             "w": 76,
             "h": 78
           },
@@ -3546,8 +3642,8 @@
         {
           "filename": "yummy_cookie_necro.png",
           "region": {
-            "x": 876,
-            "y": 632,
+            "x": 2952,
+            "y": 452,
             "w": 76,
             "h": 78
           },
@@ -3562,8 +3658,8 @@
         {
           "filename": "mystic_lighter.png",
           "region": {
-            "x": 2500,
-            "y": 628,
+            "x": 3036,
+            "y": 452,
             "w": 72,
             "h": 78
           },
@@ -3578,8 +3674,8 @@
         {
           "filename": "ghost_seed.png",
           "region": {
-            "x": 960,
-            "y": 632,
+            "x": 3116,
+            "y": 452,
             "w": 71,
             "h": 78
           },
@@ -3594,8 +3690,8 @@
         {
           "filename": "ruined_helmet.png",
           "region": {
-            "x": 1040,
-            "y": 632,
+            "x": 3196,
+            "y": 452,
             "w": 67,
             "h": 78
           },
@@ -3610,8 +3706,8 @@
         {
           "filename": "chemical_x.png",
           "region": {
-            "x": 1116,
-            "y": 632,
+            "x": 3272,
+            "y": 452,
             "w": 63,
             "h": 78
           },
@@ -3626,8 +3722,8 @@
         {
           "filename": "amethyst_aubergine.png",
           "region": {
-            "x": 1188,
-            "y": 632,
+            "x": 3344,
+            "y": 452,
             "w": 81,
             "h": 77
           },
@@ -3642,8 +3738,8 @@
         {
           "filename": "fake_mango.png",
           "region": {
-            "x": 1280,
-            "y": 632,
+            "x": 4,
+            "y": 456,
             "w": 81,
             "h": 77
           },
@@ -3658,8 +3754,8 @@
         {
           "filename": "meal_ticket.png",
           "region": {
-            "x": 1372,
-            "y": 632,
+            "x": 96,
+            "y": 456,
             "w": 81,
             "h": 77
           },
@@ -3674,8 +3770,8 @@
         {
           "filename": "paels_blood.png",
           "region": {
-            "x": 1464,
-            "y": 632,
+            "x": 188,
+            "y": 456,
             "w": 81,
             "h": 77
           },
@@ -3690,8 +3786,8 @@
         {
           "filename": "singing_bowl.png",
           "region": {
-            "x": 1556,
-            "y": 632,
+            "x": 280,
+            "y": 456,
             "w": 81,
             "h": 77
           },
@@ -3706,8 +3802,8 @@
         {
           "filename": "sling_of_courage.png",
           "region": {
-            "x": 1648,
-            "y": 632,
+            "x": 372,
+            "y": 456,
             "w": 81,
             "h": 77
           },
@@ -3722,8 +3818,8 @@
         {
           "filename": "toasty_mittens.png",
           "region": {
-            "x": 1740,
-            "y": 632,
+            "x": 464,
+            "y": 456,
             "w": 81,
             "h": 77
           },
@@ -3738,8 +3834,8 @@
         {
           "filename": "undulating_mass.png",
           "region": {
-            "x": 1832,
-            "y": 632,
+            "x": 556,
+            "y": 456,
             "w": 81,
             "h": 77
           },
@@ -3754,8 +3850,8 @@
         {
           "filename": "bronze_scales.png",
           "region": {
-            "x": 1924,
-            "y": 632,
+            "x": 648,
+            "y": 456,
             "w": 80,
             "h": 77
           },
@@ -3770,8 +3866,8 @@
         {
           "filename": "cursed_pearl.png",
           "region": {
-            "x": 2012,
-            "y": 632,
+            "x": 736,
+            "y": 456,
             "w": 80,
             "h": 77
           },
@@ -3786,8 +3882,8 @@
         {
           "filename": "pen_nib.png",
           "region": {
-            "x": 2100,
-            "y": 632,
+            "x": 824,
+            "y": 540,
             "w": 80,
             "h": 77
           },
@@ -3802,8 +3898,8 @@
         {
           "filename": "delicate_frond.png",
           "region": {
-            "x": 2188,
-            "y": 716,
+            "x": 912,
+            "y": 540,
             "w": 79,
             "h": 77
           },
@@ -3816,10 +3912,26 @@
           "pixel_hash": "589d7eac4c37a657"
         },
         {
+          "filename": "fertilizer.png",
+          "region": {
+            "x": 1000,
+            "y": 540,
+            "w": 79,
+            "h": 77
+          },
+          "margin": {
+            "x": 3,
+            "y": 5,
+            "w": 6,
+            "h": 8
+          },
+          "pixel_hash": "5e392bb30b4dda4c"
+        },
+        {
           "filename": "stone_humidifier.png",
           "region": {
-            "x": 2276,
-            "y": 716,
+            "x": 1088,
+            "y": 540,
             "w": 79,
             "h": 77
           },
@@ -3834,8 +3946,8 @@
         {
           "filename": "cloak_clasp.png",
           "region": {
-            "x": 2364,
-            "y": 716,
+            "x": 1176,
+            "y": 540,
             "w": 78,
             "h": 77
           },
@@ -3850,8 +3962,8 @@
         {
           "filename": "yummy_cookie_fool.png",
           "region": {
-            "x": 2452,
-            "y": 716,
+            "x": 1264,
+            "y": 540,
             "w": 78,
             "h": 77
           },
@@ -3866,8 +3978,8 @@
         {
           "filename": "electric_shrymp.png",
           "region": {
-            "x": 4,
-            "y": 720,
+            "x": 1352,
+            "y": 540,
             "w": 77,
             "h": 77
           },
@@ -3882,8 +3994,8 @@
         {
           "filename": "lapis_lazuli.png",
           "region": {
-            "x": 92,
-            "y": 720,
+            "x": 1440,
+            "y": 540,
             "w": 77,
             "h": 77
           },
@@ -3898,8 +4010,8 @@
         {
           "filename": "radiant_pearl.png",
           "region": {
-            "x": 180,
-            "y": 720,
+            "x": 1528,
+            "y": 540,
             "w": 74,
             "h": 77
           },
@@ -3914,8 +4026,8 @@
         {
           "filename": "kifuda.png",
           "region": {
-            "x": 264,
-            "y": 720,
+            "x": 1612,
+            "y": 540,
             "w": 73,
             "h": 77
           },
@@ -3930,8 +4042,8 @@
         {
           "filename": "storybook.png",
           "region": {
-            "x": 348,
-            "y": 720,
+            "x": 1696,
+            "y": 540,
             "w": 73,
             "h": 77
           },
@@ -3946,8 +4058,8 @@
         {
           "filename": "cursed_kettle.png",
           "region": {
-            "x": 432,
-            "y": 720,
+            "x": 1780,
+            "y": 540,
             "w": 82,
             "h": 76
           },
@@ -3962,8 +4074,8 @@
         {
           "filename": "gambling_chip.png",
           "region": {
-            "x": 524,
-            "y": 720,
+            "x": 1872,
+            "y": 540,
             "w": 81,
             "h": 76
           },
@@ -3978,8 +4090,8 @@
         {
           "filename": "miniature_tent.png",
           "region": {
-            "x": 616,
-            "y": 720,
+            "x": 1964,
+            "y": 540,
             "w": 81,
             "h": 76
           },
@@ -3994,8 +4106,8 @@
         {
           "filename": "precise_scissors.png",
           "region": {
-            "x": 708,
-            "y": 720,
+            "x": 2056,
+            "y": 540,
             "w": 81,
             "h": 76
           },
@@ -4010,8 +4122,8 @@
         {
           "filename": "pumpkin_candle.png",
           "region": {
-            "x": 800,
-            "y": 720,
+            "x": 2148,
+            "y": 540,
             "w": 81,
             "h": 76
           },
@@ -4026,8 +4138,8 @@
         {
           "filename": "tuning_fork.png",
           "region": {
-            "x": 892,
-            "y": 720,
+            "x": 2240,
+            "y": 540,
             "w": 81,
             "h": 76
           },
@@ -4042,8 +4154,8 @@
         {
           "filename": "white_beast_statue.png",
           "region": {
-            "x": 984,
-            "y": 720,
+            "x": 2332,
+            "y": 540,
             "w": 81,
             "h": 76
           },
@@ -4058,8 +4170,8 @@
         {
           "filename": "data_disk.png",
           "region": {
-            "x": 1076,
-            "y": 720,
+            "x": 2424,
+            "y": 540,
             "w": 80,
             "h": 76
           },
@@ -4074,8 +4186,8 @@
         {
           "filename": "dusty_tome.png",
           "region": {
-            "x": 1164,
-            "y": 720,
+            "x": 2512,
+            "y": 540,
             "w": 80,
             "h": 76
           },
@@ -4090,8 +4202,8 @@
         {
           "filename": "mango.png",
           "region": {
-            "x": 1252,
-            "y": 720,
+            "x": 2600,
+            "y": 540,
             "w": 80,
             "h": 76
           },
@@ -4106,8 +4218,8 @@
         {
           "filename": "book_repair_knife.png",
           "region": {
-            "x": 1340,
-            "y": 720,
+            "x": 2688,
+            "y": 540,
             "w": 79,
             "h": 76
           },
@@ -4122,8 +4234,8 @@
         {
           "filename": "royal_scepter.png",
           "region": {
-            "x": 1428,
-            "y": 720,
+            "x": 2776,
+            "y": 540,
             "w": 79,
             "h": 76
           },
@@ -4138,8 +4250,8 @@
         {
           "filename": "wing_charm.png",
           "region": {
-            "x": 1516,
-            "y": 720,
+            "x": 2864,
+            "y": 540,
             "w": 76,
             "h": 76
           },
@@ -4154,8 +4266,8 @@
         {
           "filename": "stone_cracker.png",
           "region": {
-            "x": 1600,
-            "y": 720,
+            "x": 2948,
+            "y": 540,
             "w": 74,
             "h": 76
           },
@@ -4170,8 +4282,8 @@
         {
           "filename": "yummy_cookie_silent.png",
           "region": {
-            "x": 1684,
-            "y": 720,
+            "x": 3032,
+            "y": 540,
             "w": 74,
             "h": 76
           },
@@ -4186,8 +4298,8 @@
         {
           "filename": "pantograph.png",
           "region": {
-            "x": 1768,
-            "y": 720,
+            "x": 3116,
+            "y": 540,
             "w": 81,
             "h": 75
           },
@@ -4202,8 +4314,8 @@
         {
           "filename": "tungsten_rod.png",
           "region": {
-            "x": 1860,
-            "y": 720,
+            "x": 3208,
+            "y": 540,
             "w": 80,
             "h": 75
           },
@@ -4218,8 +4330,8 @@
         {
           "filename": "turnip.png",
           "region": {
-            "x": 1948,
-            "y": 720,
+            "x": 3296,
+            "y": 540,
             "w": 79,
             "h": 75
           },
@@ -4234,8 +4346,8 @@
         {
           "filename": "undying_sigil.png",
           "region": {
-            "x": 2036,
-            "y": 720,
+            "x": 3384,
+            "y": 540,
             "w": 78,
             "h": 75
           },
@@ -4250,8 +4362,8 @@
         {
           "filename": "ostys_devotion.png",
           "region": {
-            "x": 432,
-            "y": 804,
+            "x": 4,
+            "y": 544,
             "w": 77,
             "h": 75
           },
@@ -4266,8 +4378,8 @@
         {
           "filename": "dragon_fruit.png",
           "region": {
-            "x": 4,
-            "y": 808,
+            "x": 92,
+            "y": 544,
             "w": 74,
             "h": 75
           },
@@ -4282,8 +4394,8 @@
         {
           "filename": "yummy_cookie_regent.png",
           "region": {
-            "x": 88,
-            "y": 808,
+            "x": 176,
+            "y": 544,
             "w": 71,
             "h": 75
           },
@@ -4298,8 +4410,8 @@
         {
           "filename": "battle_horn.png",
           "region": {
-            "x": 168,
-            "y": 808,
+            "x": 256,
+            "y": 544,
             "w": 82,
             "h": 74
           },
@@ -4314,8 +4426,8 @@
         {
           "filename": "medical_kit.png",
           "region": {
-            "x": 260,
-            "y": 808,
+            "x": 348,
+            "y": 544,
             "w": 82,
             "h": 74
           },
@@ -4330,8 +4442,8 @@
         {
           "filename": "paels_blob.png",
           "region": {
-            "x": 520,
-            "y": 804,
+            "x": 440,
+            "y": 544,
             "w": 82,
             "h": 74
           },
@@ -4346,8 +4458,8 @@
         {
           "filename": "bag_of_preparation.png",
           "region": {
-            "x": 612,
-            "y": 804,
+            "x": 532,
+            "y": 544,
             "w": 81,
             "h": 74
           },
@@ -4362,8 +4474,8 @@
         {
           "filename": "bagh_nakh.png",
           "region": {
-            "x": 704,
-            "y": 804,
+            "x": 624,
+            "y": 544,
             "w": 81,
             "h": 74
           },
@@ -4378,8 +4490,8 @@
         {
           "filename": "petrified_toad.png",
           "region": {
-            "x": 796,
-            "y": 804,
+            "x": 716,
+            "y": 544,
             "w": 81,
             "h": 74
           },
@@ -4394,8 +4506,8 @@
         {
           "filename": "royal_poison.png",
           "region": {
-            "x": 888,
-            "y": 804,
+            "x": 1780,
+            "y": 624,
             "w": 81,
             "h": 74
           },
@@ -4410,8 +4522,8 @@
         {
           "filename": "stone_calendar.png",
           "region": {
-            "x": 980,
-            "y": 804,
+            "x": 1872,
+            "y": 624,
             "w": 81,
             "h": 74
           },
@@ -4426,8 +4538,8 @@
         {
           "filename": "regal_pillow.png",
           "region": {
-            "x": 1072,
-            "y": 804,
+            "x": 1964,
+            "y": 624,
             "w": 80,
             "h": 74
           },
@@ -4442,8 +4554,8 @@
         {
           "filename": "soup_recipe.png",
           "region": {
-            "x": 1160,
-            "y": 804,
+            "x": 2052,
+            "y": 624,
             "w": 79,
             "h": 74
           },
@@ -4458,8 +4570,8 @@
         {
           "filename": "yummy_cookie_ironclad.png",
           "region": {
-            "x": 1248,
-            "y": 804,
+            "x": 2140,
+            "y": 624,
             "w": 79,
             "h": 74
           },
@@ -4474,8 +4586,8 @@
         {
           "filename": "philosophers_stone.png",
           "region": {
-            "x": 1336,
-            "y": 804,
+            "x": 2228,
+            "y": 624,
             "w": 78,
             "h": 74
           },
@@ -4490,8 +4602,8 @@
         {
           "filename": "velvet_choker.png",
           "region": {
-            "x": 1424,
-            "y": 804,
+            "x": 2316,
+            "y": 624,
             "w": 75,
             "h": 74
           },
@@ -4506,8 +4618,8 @@
         {
           "filename": "touch_of_orobas.png",
           "region": {
-            "x": 352,
-            "y": 808,
+            "x": 2400,
+            "y": 624,
             "w": 69,
             "h": 74
           },
@@ -4522,8 +4634,8 @@
         {
           "filename": "chosen_cheese.png",
           "region": {
-            "x": 1508,
-            "y": 804,
+            "x": 2480,
+            "y": 624,
             "w": 81,
             "h": 73
           },
@@ -4538,8 +4650,8 @@
         {
           "filename": "jeweled_mask.png",
           "region": {
-            "x": 1600,
-            "y": 804,
+            "x": 2572,
+            "y": 624,
             "w": 80,
             "h": 73
           },
@@ -4554,8 +4666,8 @@
         {
           "filename": "nutritious_soup.png",
           "region": {
-            "x": 1688,
-            "y": 804,
+            "x": 2660,
+            "y": 624,
             "w": 80,
             "h": 73
           },
@@ -4570,8 +4682,8 @@
         {
           "filename": "snecko_skull.png",
           "region": {
-            "x": 1776,
-            "y": 804,
+            "x": 2748,
+            "y": 624,
             "w": 80,
             "h": 73
           },
@@ -4586,8 +4698,8 @@
         {
           "filename": "golden_compass.png",
           "region": {
-            "x": 1864,
-            "y": 804,
+            "x": 2836,
+            "y": 624,
             "w": 78,
             "h": 73
           },
@@ -4602,8 +4714,8 @@
         {
           "filename": "gold_plated_cables.png",
           "region": {
-            "x": 1952,
-            "y": 804,
+            "x": 2924,
+            "y": 624,
             "w": 74,
             "h": 73
           },
@@ -4618,8 +4730,8 @@
         {
           "filename": "paels_eye.png",
           "region": {
-            "x": 2036,
-            "y": 804,
+            "x": 3008,
+            "y": 624,
             "w": 73,
             "h": 73
           },
@@ -4634,8 +4746,8 @@
         {
           "filename": "small_capsule.png",
           "region": {
-            "x": 2120,
-            "y": 804,
+            "x": 3092,
+            "y": 624,
             "w": 66,
             "h": 73
           },
@@ -4650,8 +4762,8 @@
         {
           "filename": "byrdpip.png",
           "region": {
-            "x": 2196,
-            "y": 804,
+            "x": 3168,
+            "y": 624,
             "w": 81,
             "h": 72
           },
@@ -4666,8 +4778,8 @@
         {
           "filename": "runic_pyramid.png",
           "region": {
-            "x": 2288,
-            "y": 804,
+            "x": 3260,
+            "y": 624,
             "w": 81,
             "h": 72
           },
@@ -4682,8 +4794,8 @@
         {
           "filename": "tiny_mailbox.png",
           "region": {
-            "x": 2380,
-            "y": 804,
+            "x": 3352,
+            "y": 624,
             "w": 81,
             "h": 72
           },
@@ -4698,8 +4810,8 @@
         {
           "filename": "wongo_customer_appreciation_badge.png",
           "region": {
-            "x": 2472,
-            "y": 804,
+            "x": 4,
+            "y": 628,
             "w": 81,
             "h": 72
           },
@@ -4714,8 +4826,8 @@
         {
           "filename": "big_hat.png",
           "region": {
-            "x": 2196,
-            "y": 884,
+            "x": 96,
+            "y": 628,
             "w": 80,
             "h": 72
           },
@@ -4730,8 +4842,8 @@
         {
           "filename": "cauldron.png",
           "region": {
-            "x": 2284,
-            "y": 884,
+            "x": 184,
+            "y": 628,
             "w": 80,
             "h": 72
           },
@@ -4746,8 +4858,8 @@
         {
           "filename": "brimstone.png",
           "region": {
-            "x": 2372,
-            "y": 884,
+            "x": 272,
+            "y": 628,
             "w": 79,
             "h": 72
           },
@@ -4762,8 +4874,8 @@
         {
           "filename": "lost_coffer.png",
           "region": {
-            "x": 2460,
-            "y": 884,
+            "x": 360,
+            "y": 628,
             "w": 79,
             "h": 72
           },
@@ -4778,8 +4890,8 @@
         {
           "filename": "orange_dough.png",
           "region": {
-            "x": 432,
-            "y": 888,
+            "x": 448,
+            "y": 628,
             "w": 78,
             "h": 72
           },
@@ -4794,8 +4906,8 @@
         {
           "filename": "regalite.png",
           "region": {
-            "x": 4,
-            "y": 892,
+            "x": 536,
+            "y": 628,
             "w": 78,
             "h": 72
           },
@@ -4810,8 +4922,8 @@
         {
           "filename": "tingsha.png",
           "region": {
-            "x": 92,
-            "y": 892,
+            "x": 624,
+            "y": 628,
             "w": 77,
             "h": 72
           },
@@ -4824,10 +4936,26 @@
           "pixel_hash": "16270a2c4fabb83b"
         },
         {
+          "filename": "exercise_mat.png",
+          "region": {
+            "x": 712,
+            "y": 628,
+            "w": 81,
+            "h": 71
+          },
+          "margin": {
+            "x": 2,
+            "y": 6,
+            "w": 4,
+            "h": 14
+          },
+          "pixel_hash": "9d8c2e0198fd58dd"
+        },
+        {
           "filename": "paels_legion.png",
           "region": {
-            "x": 180,
-            "y": 892,
+            "x": 804,
+            "y": 628,
             "w": 81,
             "h": 71
           },
@@ -4842,8 +4970,8 @@
         {
           "filename": "pocketwatch.png",
           "region": {
-            "x": 272,
-            "y": 892,
+            "x": 896,
+            "y": 628,
             "w": 81,
             "h": 71
           },
@@ -4858,8 +4986,8 @@
         {
           "filename": "prismatic_gem.png",
           "region": {
-            "x": 520,
-            "y": 888,
+            "x": 988,
+            "y": 628,
             "w": 81,
             "h": 71
           },
@@ -4874,8 +5002,8 @@
         {
           "filename": "twisted_funnel.png",
           "region": {
-            "x": 612,
-            "y": 888,
+            "x": 1080,
+            "y": 628,
             "w": 80,
             "h": 71
           },
@@ -4890,8 +5018,8 @@
         {
           "filename": "ember_tea.png",
           "region": {
-            "x": 700,
-            "y": 888,
+            "x": 1168,
+            "y": 628,
             "w": 77,
             "h": 71
           },
@@ -4906,8 +5034,8 @@
         {
           "filename": "glass_eye.png",
           "region": {
-            "x": 788,
-            "y": 888,
+            "x": 1256,
+            "y": 628,
             "w": 71,
             "h": 71
           },
@@ -4922,8 +5050,8 @@
         {
           "filename": "ornamental_fan.png",
           "region": {
-            "x": 868,
-            "y": 888,
+            "x": 1336,
+            "y": 628,
             "w": 81,
             "h": 70
           },
@@ -4938,8 +5066,8 @@
         {
           "filename": "paels_horn.png",
           "region": {
-            "x": 960,
-            "y": 888,
+            "x": 1428,
+            "y": 628,
             "w": 81,
             "h": 70
           },
@@ -4954,8 +5082,8 @@
         {
           "filename": "toolbox.png",
           "region": {
-            "x": 1052,
-            "y": 888,
+            "x": 1520,
+            "y": 628,
             "w": 81,
             "h": 70
           },
@@ -4970,8 +5098,8 @@
         {
           "filename": "torii.png",
           "region": {
-            "x": 1144,
-            "y": 888,
+            "x": 1612,
+            "y": 628,
             "w": 81,
             "h": 70
           },
@@ -4986,8 +5114,8 @@
         {
           "filename": "gorget.png",
           "region": {
-            "x": 1236,
-            "y": 888,
+            "x": 3168,
+            "y": 704,
             "w": 79,
             "h": 70
           },
@@ -5002,8 +5130,8 @@
         {
           "filename": "funerary_mask.png",
           "region": {
-            "x": 1324,
-            "y": 888,
+            "x": 3256,
+            "y": 704,
             "w": 75,
             "h": 70
           },
@@ -5018,8 +5146,8 @@
         {
           "filename": "toric_satisfaction.png",
           "region": {
-            "x": 1408,
-            "y": 888,
+            "x": 3340,
+            "y": 704,
             "w": 82,
             "h": 69
           },
@@ -5034,8 +5162,8 @@
         {
           "filename": "akabeko.png",
           "region": {
-            "x": 1500,
-            "y": 888,
+            "x": 4,
+            "y": 708,
             "w": 81,
             "h": 69
           },
@@ -5050,8 +5178,8 @@
         {
           "filename": "membership_card.png",
           "region": {
-            "x": 1592,
-            "y": 888,
+            "x": 96,
+            "y": 708,
             "w": 81,
             "h": 69
           },
@@ -5066,8 +5194,8 @@
         {
           "filename": "paper_phrog.png",
           "region": {
-            "x": 1684,
-            "y": 888,
+            "x": 188,
+            "y": 708,
             "w": 81,
             "h": 69
           },
@@ -5082,8 +5210,8 @@
         {
           "filename": "jewelry_box.png",
           "region": {
-            "x": 1776,
-            "y": 888,
+            "x": 280,
+            "y": 708,
             "w": 79,
             "h": 68
           },
@@ -5098,8 +5226,8 @@
         {
           "filename": "the_boot.png",
           "region": {
-            "x": 1864,
-            "y": 888,
+            "x": 368,
+            "y": 708,
             "w": 81,
             "h": 67
           },
@@ -5114,8 +5242,8 @@
         {
           "filename": "sea_glass.png",
           "region": {
-            "x": 1956,
-            "y": 888,
+            "x": 460,
+            "y": 708,
             "w": 79,
             "h": 67
           },
@@ -5130,8 +5258,8 @@
         {
           "filename": "whetstone.png",
           "region": {
-            "x": 2044,
-            "y": 888,
+            "x": 548,
+            "y": 708,
             "w": 78,
             "h": 67
           },
@@ -5146,8 +5274,8 @@
         {
           "filename": "history_course.png",
           "region": {
-            "x": 1776,
-            "y": 964,
+            "x": 636,
+            "y": 708,
             "w": 81,
             "h": 66
           },
@@ -5162,8 +5290,8 @@
         {
           "filename": "oddly_smooth_stone.png",
           "region": {
-            "x": 1868,
-            "y": 964,
+            "x": 728,
+            "y": 708,
             "w": 81,
             "h": 66
           },
@@ -5178,8 +5306,8 @@
         {
           "filename": "paper_lotus.png",
           "region": {
-            "x": 1960,
-            "y": 964,
+            "x": 820,
+            "y": 708,
             "w": 81,
             "h": 66
           },
@@ -5194,8 +5322,8 @@
         {
           "filename": "fake_orichalcum.png",
           "region": {
-            "x": 2052,
-            "y": 964,
+            "x": 912,
+            "y": 708,
             "w": 82,
             "h": 65
           },
@@ -5210,8 +5338,8 @@
         {
           "filename": "mangled_tiara.png",
           "region": {
-            "x": 2144,
-            "y": 964,
+            "x": 1004,
+            "y": 708,
             "w": 82,
             "h": 65
           },
@@ -5226,8 +5354,8 @@
         {
           "filename": "bowler_hat.png",
           "region": {
-            "x": 2236,
-            "y": 964,
+            "x": 1096,
+            "y": 708,
             "w": 81,
             "h": 65
           },
@@ -5242,8 +5370,8 @@
         {
           "filename": "orichalcum.png",
           "region": {
-            "x": 2328,
-            "y": 964,
+            "x": 1188,
+            "y": 708,
             "w": 81,
             "h": 65
           },
@@ -5258,8 +5386,8 @@
         {
           "filename": "the_abacus.png",
           "region": {
-            "x": 2420,
-            "y": 964,
+            "x": 1280,
+            "y": 708,
             "w": 80,
             "h": 65
           },
@@ -5274,8 +5402,8 @@
         {
           "filename": "emotion_chip.png",
           "region": {
-            "x": 364,
-            "y": 968,
+            "x": 1368,
+            "y": 708,
             "w": 78,
             "h": 65
           },
@@ -5290,8 +5418,8 @@
         {
           "filename": "maw_bank.png",
           "region": {
-            "x": 4,
-            "y": 972,
+            "x": 1456,
+            "y": 708,
             "w": 83,
             "h": 64
           },
@@ -5306,8 +5434,8 @@
         {
           "filename": "lead_paperweight.png",
           "region": {
-            "x": 96,
-            "y": 972,
+            "x": 1548,
+            "y": 708,
             "w": 79,
             "h": 64
           },
@@ -5322,8 +5450,8 @@
         {
           "filename": "stone_ring.png",
           "region": {
-            "x": 184,
-            "y": 972,
+            "x": 1636,
+            "y": 708,
             "w": 80,
             "h": 63
           },
@@ -5338,8 +5466,8 @@
         {
           "filename": "belt_buckle.png",
           "region": {
-            "x": 272,
-            "y": 972,
+            "x": 1724,
+            "y": 708,
             "w": 77,
             "h": 63
           },
@@ -5354,8 +5482,8 @@
         {
           "filename": "diamond_diadem.png",
           "region": {
-            "x": 452,
-            "y": 968,
+            "x": 1812,
+            "y": 708,
             "w": 77,
             "h": 63
           },
@@ -5370,8 +5498,8 @@
         {
           "filename": "ectoplasm.png",
           "region": {
-            "x": 540,
-            "y": 968,
+            "x": 1900,
+            "y": 708,
             "w": 77,
             "h": 63
           },
@@ -5386,8 +5514,8 @@
         {
           "filename": "crossbow.png",
           "region": {
-            "x": 628,
-            "y": 968,
+            "x": 1988,
+            "y": 708,
             "w": 81,
             "h": 62
           },
@@ -5402,8 +5530,8 @@
         {
           "filename": "bag_of_marbles.png",
           "region": {
-            "x": 720,
-            "y": 968,
+            "x": 2080,
+            "y": 708,
             "w": 80,
             "h": 60
           },
@@ -5418,8 +5546,8 @@
         {
           "filename": "bread.png",
           "region": {
-            "x": 808,
-            "y": 968,
+            "x": 2168,
+            "y": 708,
             "w": 80,
             "h": 60
           },
@@ -5434,8 +5562,8 @@
         {
           "filename": "gnarled_hammer.png",
           "region": {
-            "x": 896,
-            "y": 968,
+            "x": 2256,
+            "y": 708,
             "w": 78,
             "h": 58
           },
@@ -5450,8 +5578,8 @@
         {
           "filename": "nectar_tea.png",
           "region": {
-            "x": 984,
-            "y": 968,
+            "x": 2344,
+            "y": 708,
             "w": 77,
             "h": 58
           },
@@ -5466,8 +5594,8 @@
         {
           "filename": "art_of_war.png",
           "region": {
-            "x": 1072,
-            "y": 968,
+            "x": 2432,
+            "y": 708,
             "w": 81,
             "h": 57
           },
@@ -5482,8 +5610,8 @@
         {
           "filename": "ripple_basin.png",
           "region": {
-            "x": 1164,
-            "y": 968,
+            "x": 2524,
+            "y": 708,
             "w": 81,
             "h": 56
           },
@@ -5498,8 +5626,8 @@
         {
           "filename": "bone_tea.png",
           "region": {
-            "x": 1256,
-            "y": 968,
+            "x": 2616,
+            "y": 708,
             "w": 77,
             "h": 56
           },
@@ -5514,8 +5642,8 @@
         {
           "filename": "tea_of_discourtesy.png",
           "region": {
-            "x": 1344,
-            "y": 968,
+            "x": 2704,
+            "y": 708,
             "w": 77,
             "h": 56
           },
@@ -5530,8 +5658,8 @@
         {
           "filename": "circlet.png",
           "region": {
-            "x": 1432,
-            "y": 968,
+            "x": 2792,
+            "y": 708,
             "w": 82,
             "h": 53
           },
@@ -5546,8 +5674,8 @@
         {
           "filename": "war_paint.png",
           "region": {
-            "x": 1524,
-            "y": 968,
+            "x": 2884,
+            "y": 708,
             "w": 80,
             "h": 53
           },
@@ -5562,8 +5690,8 @@
         {
           "filename": "horn_cleat.png",
           "region": {
-            "x": 1612,
-            "y": 968,
+            "x": 2972,
+            "y": 708,
             "w": 81,
             "h": 51
           },

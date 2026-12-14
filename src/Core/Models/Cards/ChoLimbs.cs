@@ -35,9 +35,9 @@ public sealed class ChoLimbs : CardModel
 	{
 		get
 		{
-			if (!MelodyCmd.PlayedWahThisTurn(base.Owner))
+			if (!MelodyCmd.HasWahMelody(base.Owner))
 			{
-				return MelodyCmd.PlayedKiThisTurn(base.Owner);
+				return MelodyCmd.HasKiMelody(base.Owner);
 			}
 			return true;
 		}

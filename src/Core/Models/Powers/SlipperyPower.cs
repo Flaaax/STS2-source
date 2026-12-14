@@ -16,7 +16,7 @@ public sealed class SlipperyPower : PowerModel
 
 	public override bool ShouldScaleInMultiplayer => true;
 
-	public override decimal ModifyHpLostAfterOsty(Creature target, decimal amount, ValueProp props, Creature? dealer, CardModel? cardSource)
+	public override decimal ModifyHpLostAfterOsty(Creature target, decimal amount, ValueProp props, Creature? dealer, CardModel? cardSource, DamagePreviewTiming timing)
 	{
 		if (target != base.Owner)
 		{

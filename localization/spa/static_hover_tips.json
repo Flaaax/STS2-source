@@ -11,7 +11,6 @@
   "CARD_REWARD.title": "Recompensa de cartas",
   "CHANNELING.description": "Al Invocar un Orbe, este se coloca en el primer espacio libre. Si no tienes espacios libres, tu primer Orbe se [gold]Descarga[/gold] para hacer espacio.",
   "CHANNELING.title": "Invocar",
-  "CHO_MELODY.description": "Se activa si has jugado una carta «Cho» este turno.",
   "CHO_MELODY.title": "Melodía Cho",
   "COMPENDIUM.description": "Consulta todas las cartas, pociones y reliquias que hayas encontrado en la Torre.",
   "COMPENDIUM.title": "Compendio",
@@ -45,7 +44,6 @@
   "FORGE.title": "Forjar",
   "HIT_POINTS.description": "Si te quedas sin PV, mueres.",
   "HIT_POINTS.title": "Puntos de Vida (PV)",
-  "KI_MELODY.description": "Se activa si has jugado una carta «Ki» este turno.",
   "KI_MELODY.title": "Melodía Ki",
   "LINKED_REWARDS.description": "Solo puedes seleccionar [blue]1[/blue] de estas recompensas.",
   "LINKED_REWARDS.title": "Recompensas vinculadas",
@@ -107,6 +105,5 @@
   "TRANSFORM.description": "Al transformar una carta, esta se convierte en una carta aleatoria de cualquier rareza.",
   "TRANSFORM.title": "Transformar",
   "TURN_NUMBER.description": "Turno del combate en el que te encuentras.",
-  "WAH_MELODY.description": "Se activa si has jugado una carta «Wah» este turno.",
   "WAH_MELODY.title": "Melodía Wah"
 }

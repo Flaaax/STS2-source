@@ -10,8 +10,10 @@ using MegaCrit.Sts2.Core.Localization;
 using MegaCrit.Sts2.Core.Logging;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.Characters;
+using MegaCrit.Sts2.Core.Platform;
 using MegaCrit.Sts2.Core.Runs;
 using MegaCrit.Sts2.Core.Saves;
+using MegaCrit.Sts2.Core.Saves.Runs;
 
 namespace MegaCrit.Sts2.Core.Helpers;
 
@@ -210,6 +212,14 @@ public static class AscensionHelper
 	{
 		Player me = LocalContext.GetMe(runState);
 		return GetDreadStreak(me.Character, runState.Players.Count > 1, me.ExtraFields.IsPlayingRotatingCharacter);
+	}
+
+	public static int GetDreadStreak(SerializableRun run)
+	{
+		bool flag = run.Players.Count > 1;
+		ulong netId = (flag ? PlatformUtil.GetLocalPlayerId(run.PlatformType) : 1);
+		SerializablePlayer serializablePlayer = run.Players.FirstOrDefault((SerializablePlayer p) => p.NetId == netId) ?? throw new InvalidOperationException("Local player not found in serializable run.");
+		return GetDreadStreak(ModelDb.GetById<CharacterModel>(serializablePlayer.CharacterId), run.Players.Count > 1, serializablePlayer.ExtraFields.IsPlayingRotatingCharacter);
 	}
 
 	public static int GetDreadStreak(CharacterModel character, bool isMultiplayer, bool isRotating)

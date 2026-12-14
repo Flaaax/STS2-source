@@ -37,7 +37,7 @@ expand_mode = 1
 
 [node name="Glow" type="TextureRect" parent="Symbol"]
 unique_name_in_owner = true
-self_modulate = Color(1, 0, 0.6, 0.5019608)
+modulate = Color(1, 0, 0.6000004, 0.2509804)
 show_behind_parent = true
 layout_mode = 1
 anchors_preset = 15

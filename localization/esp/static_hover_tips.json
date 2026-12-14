@@ -11,7 +11,6 @@
   "CARD_REWARD.title": "Carta recompensa",
   "CHANNELING.description": "Al canalizar un orbe, este aparece en tu primer espacio vacío. Si no tienes espacios vacíos, tu primer orbe se [gold]descarga[/gold] de forma automática para liberar espacio.",
   "CHANNELING.title": "Canalización",
-  "CHO_MELODY.description": "Se activa si jugaste una carta “Cho” en este turno.",
   "CHO_MELODY.title": "Melodía Cho",
   "COMPENDIUM.description": "Muestra todas las cartas, pociones y reliquias que encontraste a lo largo de la Torre.",
   "COMPENDIUM.title": "Compendio",
@@ -45,7 +44,6 @@
   "FORGE.title": "Forjar",
   "HIT_POINTS.description": "Si te quedas sin PV, mueres.",
   "HIT_POINTS.title": "Puntos de vida (PV)",
-  "KI_MELODY.description": "Se activa si jugaste una carta “Ki” en este turno.",
   "KI_MELODY.title": "Melodía Ki",
   "LINKED_REWARDS.description": "Solo puedes elegir [blue]1[/blue] recompensa de este conjunto.",
   "LINKED_REWARDS.title": "Recompensas vinculadas",
@@ -107,6 +105,5 @@
   "TRANSFORM.description": "Las cartas que transformes se vuelven una carta al azar de cualquier tipo de rareza.",
   "TRANSFORM.title": "Transformación",
   "TURN_NUMBER.description": "El número de turno de este combate.",
-  "WAH_MELODY.description": "Se activa si jugaste una carta “Wah” en este turno.",
   "WAH_MELODY.title": "Melodía Wah"
 }

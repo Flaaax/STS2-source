@@ -51,7 +51,6 @@ public partial class NKiVfx : Node2D
 		{
 			item.Emitting = true;
 		}
-		SfxCmd.Play("event:/sfx/characters/fugitive/fugitive_ki");
 		TaskHelper.RunSafely(PlaySequence());
 	}
 

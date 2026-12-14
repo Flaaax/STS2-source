@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.Threading;
 using System.Threading.Tasks;
 using Godot;
@@ -22,6 +23,8 @@ public partial class NKinPriestGrenadeVfx : Node2D
 	private GpuParticles2D _explosionBase;
 
 	private readonly CancellationTokenSource _cancelToken = new CancellationTokenSource();
+
+	public static IEnumerable<string> AssetPaths => new global::_003C_003Ez__ReadOnlySingleElementList<string>(_scenePath);
 
 	public static NKinPriestGrenadeVfx? Create(Creature target)
 	{
@@ -53,6 +56,12 @@ public partial class NKinPriestGrenadeVfx : Node2D
 		TaskHelper.RunSafely(Play());
 	}
 
+	public override void _ExitTree()
+	{
+		base._ExitTree();
+		_cancelToken.Cancel();
+	}
+
 	private async Task Play()
 	{
 		NDebugAudioManager.Instance?.Play("blunt_attack.mp3");
@@ -61,5 +70,9 @@ public partial class NKinPriestGrenadeVfx : Node2D
 		await Task.Delay(100, _cancelToken.Token);
 		_cryptoParticles.SetEmitting(emitting: true);
 		await Task.Delay(5000, _cancelToken.Token);
+		if (!_cancelToken.IsCancellationRequested)
+		{
+			this.QueueFreeSafely();
+		}
 	}
 }

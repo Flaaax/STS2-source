@@ -88,7 +88,7 @@ public partial class NTargetingArrow : Node2D
 			}
 			else if (_currentArrowPos.HasValue)
 			{
-				_currentArrowPos = _currentArrowPos.Value.Lerp(_toPosition, (float)delta * 14f);
+				_currentArrowPos = _currentArrowPos.Value.Lerp(_toPosition, Mathf.Clamp((float)delta * 14f, 0f, 1f));
 				UpdateArrowPosition(_currentArrowPos.Value);
 			}
 		}

@@ -444,8 +444,9 @@ public partial class NMainMenu : Control, IScreenContext
 			{
 				Log.Info("Abandoning run from main menu");
 				SerializableRun saveData = _readRunSaveResult.SaveData;
+				int dreadStreak = AscensionHelper.GetDreadStreak(saveData);
 				SaveManager.Instance.UpdateProgressWithRunData(saveData, victory: false);
-				RunHistoryUtilities.CreateRunHistoryEntry(saveData, victory: false, isAbandoned: true, saveData.PlatformType);
+				RunHistoryUtilities.CreateRunHistoryEntry(saveData, victory: false, isAbandoned: true, dreadStreak, saveData.PlatformType);
 				if (saveData.DailyTime.HasValue)
 				{
 					int score = ScoreUtility.CalculateDailyScore(saveData, saveData.Players.First().NetId, isVictory: false);
@@ -468,7 +469,7 @@ public partial class NMainMenu : Control, IScreenContext
 
 	private void SingleplayerButtonPressed(NButton _)
 	{
-		if (SaveManager.Instance.Progress.NumberOfRuns > 0)
+		if (SaveManager.Instance.Progress.GetTotalNumberOfRuns() > 0)
 		{
 			OpenSingleplayerSubmenu();
 			return;

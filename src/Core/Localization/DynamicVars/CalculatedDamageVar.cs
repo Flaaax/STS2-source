@@ -66,7 +66,7 @@ public class CalculatedDamageVar : CalculatedVar
 			num = Hook.ModifyDamage(card.Owner.RunState, combatState, target, IsFromOsty ? card.Owner.Osty : card.Owner.Creature, num, Props, card, null, ModifyDamageHookType.All, previewMode, out IEnumerable<AbstractModel> _);
 			if (target != null)
 			{
-				List<DamageResult> damageResultsPreview = CreatureCmd.GetDamageResultsPreview(card.Owner.RunState, card.CombatState, target, num, Props, card.Owner.Creature, card);
+				List<DamageResult> damageResultsPreview = CreatureCmd.GetDamageResultsPreview(card.Owner.RunState, card.CombatState, target, num, Props, card.Owner.Creature, card, DamagePreviewTiming.Immediate);
 				num = damageResultsPreview.Sum((DamageResult d) => d.TotalDamage + d.OverkillDamage);
 			}
 			base.PreviewValue = Math.Max(num, 0m);

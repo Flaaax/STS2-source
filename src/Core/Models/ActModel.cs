@@ -242,6 +242,11 @@ public abstract class ActModel : AbstractModel
 	public bool HasSecondBoss => _rooms.HasSecondBoss;
 
 	/// <summary>
+	/// The boss whose dominion applies to this act in Dread.
+	/// </summary>
+	public EncounterModel DominionBossEncounter => RoomSet.DominionBoss(BossEncounter, SecondBossEncounter);
+
+	/// <summary>
 	/// The Ancient event that has been rolled for this mutable instance of the act.
 	/// </summary>
 	public AncientEventModel Ancient => _rooms.Ancient;

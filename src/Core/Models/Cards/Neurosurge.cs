@@ -18,11 +18,7 @@ public sealed class Neurosurge : CardModel
 		new CardsVar(2)
 	});
 
-	protected override IEnumerable<IHoverTip> ExtraHoverTips => new global::_003C_003Ez__ReadOnlyArray<IHoverTip>(new IHoverTip[2]
-	{
-		HoverTipFactory.FromPower<DoomPower>(),
-		base.EnergyHoverTip
-	});
+	protected override IEnumerable<IHoverTip> ExtraHoverTips => new global::_003C_003Ez__ReadOnlySingleElementList<IHoverTip>(HoverTipFactory.FromPower<DoomPower>());
 
 	public Neurosurge()
 		: base(0, CardType.Power, CardRarity.Rare, TargetType.Self)

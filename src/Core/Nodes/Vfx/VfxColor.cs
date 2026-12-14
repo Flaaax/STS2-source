@@ -17,5 +17,6 @@ public enum VfxColor
 	Orange,
 	Swamp,
 	DarkGray,
-	Fool
+	Fool,
+	Necrobinder
 }

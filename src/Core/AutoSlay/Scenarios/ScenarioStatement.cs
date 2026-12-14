@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 
 namespace MegaCrit.Sts2.Core.AutoSlay.Scenarios;
@@ -191,9 +192,206 @@ public abstract record ScenarioStatement
 	}
 
 	/// <summary>
+	/// `drop`: the owner leaves the run and stays on its main menu. When the owner is the host, the session ends
+	/// for everyone.
+	/// </summary>
+	public sealed record Drop : ScenarioStatement
+	{
+		/// <summary>
+		/// `drop`: the owner leaves the run and stays on its main menu. When the owner is the host, the session ends
+		/// for everyone.
+		/// </summary>
+		public Drop(int LineNumber)
+			: base(LineNumber)
+		{
+		}
+
+		[CompilerGenerated]
+		public void Deconstruct(out int LineNumber)
+		{
+			LineNumber = base.LineNumber;
+		}
+	}
+
+	/// <summary>
+	/// `hold`: the owner, a client, stops taking in game messages from the host. They queue up in arrival order.
+	/// </summary>
+	public sealed record Hold : ScenarioStatement
+	{
+		/// <summary>
+		/// `hold`: the owner, a client, stops taking in game messages from the host. They queue up in arrival order.
+		/// </summary>
+		public Hold(int LineNumber)
+			: base(LineNumber)
+		{
+		}
+
+		[CompilerGenerated]
+		public void Deconstruct(out int LineNumber)
+		{
+			LineNumber = base.LineNumber;
+		}
+	}
+
+	/// <summary>
+	/// `release`: the owner takes in everything that queued up since its `hold`, back to back, and the line is
+	/// finished when every action sent in the meantime has executed on it.
+	/// </summary>
+	public sealed record Release : ScenarioStatement
+	{
+		/// <summary>
+		/// `release`: the owner takes in everything that queued up since its `hold`, back to back, and the line is
+		/// finished when every action sent in the meantime has executed on it.
+		/// </summary>
+		public Release(int LineNumber)
+			: base(LineNumber)
+		{
+		}
+
+		[CompilerGenerated]
+		public void Deconstruct(out int LineNumber)
+		{
+			LineNumber = base.LineNumber;
+		}
+	}
+
+	/// <summary>
+	/// `crash`: the owner's process ends at once, with no disconnect sent. The other side finds out the way it
+	/// would for a crashed game or a cut cable. The owner takes no further part in the script.
+	/// </summary>
+	public sealed record Crash : ScenarioStatement
+	{
+		/// <summary>
+		/// `crash`: the owner's process ends at once, with no disconnect sent. The other side finds out the way it
+		/// would for a crashed game or a cut cable. The owner takes no further part in the script.
+		/// </summary>
+		public Crash(int LineNumber)
+			: base(LineNumber)
+		{
+		}
+
+		[CompilerGenerated]
+		public void Deconstruct(out int LineNumber)
+		{
+			LineNumber = base.LineNumber;
+		}
+	}
+
+	/// <summary>
+	/// `reload`: the host returns to the menu and hosts its multiplayer save, every other peer joins the loaded
+	/// lobby, and the run resumes from its last save. Owned by every peer that is still running.
+	/// </summary>
+	public sealed record Reload : ScenarioStatement
+	{
+		/// <summary>
+		/// `reload`: the host returns to the menu and hosts its multiplayer save, every other peer joins the loaded
+		/// lobby, and the run resumes from its last save. Owned by every peer that is still running.
+		/// </summary>
+		public Reload(int LineNumber)
+			: base(LineNumber)
+		{
+		}
+
+		[CompilerGenerated]
+		public void Deconstruct(out int LineNumber)
+		{
+			LineNumber = base.LineNumber;
+		}
+	}
+
+	/// <summary>
+	/// `wait peer-left &lt;peer&gt;`: until the owner's run no longer lists that peer as connected.
+	/// </summary>
+	public sealed record WaitForPeerLeft : ScenarioStatement
+	{
+		public int PeerIndex { get; init; }
+
+		/// <summary>
+		/// `wait peer-left &lt;peer&gt;`: until the owner's run no longer lists that peer as connected.
+		/// </summary>
+		public WaitForPeerLeft(int LineNumber, int PeerIndex)
+		{
+			this.PeerIndex = PeerIndex;
+			base._002Ector(LineNumber);
+		}
+
+		[CompilerGenerated]
+		public void Deconstruct(out int LineNumber, out int PeerIndex)
+		{
+			LineNumber = base.LineNumber;
+			PeerIndex = this.PeerIndex;
+		}
+	}
+
+	/// <summary>
+	/// `together` ... `end`: lines that start at the same step with no order between them, at most one per peer.
+	/// Multiplayer only.
+	/// </summary>
+	public sealed record Together : ScenarioStatement
+	{
+		public IReadOnlyList<ScenarioStatement> Lines { get; init; }
+
+		/// <summary>
+		/// `together` ... `end`: lines that start at the same step with no order between them, at most one per peer.
+		/// Multiplayer only.
+		/// </summary>
+		public Together(int LineNumber, IReadOnlyList<ScenarioStatement> Lines)
+		{
+			this.Lines = Lines;
+			base._002Ector(LineNumber);
+		}
+
+		[CompilerGenerated]
+		public void Deconstruct(out int LineNumber, out IReadOnlyList<ScenarioStatement> Lines)
+		{
+			LineNumber = base.LineNumber;
+			Lines = this.Lines;
+		}
+	}
+
+	/// <summary>
+	/// `expect in-sync`: every connected peer reaches the same point in the action stream and holds the same run
+	/// state. Multiplayer only.
+	/// </summary>
+	public sealed record ExpectInSync : ScenarioStatement
+	{
+		/// <summary>
+		/// `expect in-sync`: every connected peer reaches the same point in the action stream and holds the same run
+		/// state. Multiplayer only.
+		/// </summary>
+		public ExpectInSync(int LineNumber)
+			: base(LineNumber)
+		{
+		}
+
+		[CompilerGenerated]
+		public void Deconstruct(out int LineNumber)
+		{
+			LineNumber = base.LineNumber;
+		}
+	}
+
+	/// <summary>
 	/// 1-based line in the source file, used for every failure message.
 	/// </summary>
 	public int LineNumber { get; }
+
+	/// <summary>
+	/// The peers that execute this line in a multiplayer script. Empty in a singleplayer one.
+	/// </summary>
+	public ScenarioPeerSet Owners { get; init; }
+
+	/// <summary>
+	/// The peers connected to each other when this line runs, as the script itself determines it. Empty in a
+	/// singleplayer script.
+	/// </summary>
+	public ScenarioPeerSet Connected { get; init; }
+
+	/// <summary>
+	/// The peers that are holding back incoming game messages when this line runs. They are connected, but a line
+	/// that sends an action cannot wait for it to execute on them.
+	/// </summary>
+	public ScenarioPeerSet Held { get; init; }
 
 	private protected ScenarioStatement(int lineNumber)
 	{

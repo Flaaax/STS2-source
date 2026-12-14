@@ -102,7 +102,8 @@ public class AutoSlayer
 			[typeof(NChooseARelicSelection)] = new ChooseARelicScreenHandler(),
 			[typeof(NGameOverScreen)] = new GameOverScreenHandler(),
 			[typeof(NCrystalSphereScreen)] = new CrystalSphereScreenHandler(),
-			[typeof(NByrdEvolutionVfx)] = new ByrdEvolutionScreenHandler()
+			[typeof(NByrdEvolutionVfx)] = new RestSiteOverlayScreenHandler<NByrdEvolutionVfx>(),
+			[typeof(NWuppyReviveVfx)] = new RestSiteOverlayScreenHandler<NWuppyReviveVfx>()
 		};
 	}
 

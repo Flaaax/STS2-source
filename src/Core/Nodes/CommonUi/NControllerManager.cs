@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using System.Linq;
 using System.Threading.Tasks;
 using Godot;
 using MegaCrit.Sts2.addons.mega_text;
@@ -187,7 +186,21 @@ public partial class NControllerManager : Node
 	/// <param name="inputEvent"></param>
 	private void CheckForControllerInput(InputEvent inputEvent)
 	{
-		if (NGame.IsGameFocusedWindow() && Controller.AllControllerInputs.Any((StringName i) => inputEvent.IsActionPressed(i)))
+		if (!NGame.IsGameFocusedWindow())
+		{
+			return;
+		}
+		bool flag = false;
+		StringName[] allControllerInputs = Controller.AllControllerInputs;
+		foreach (StringName action in allControllerInputs)
+		{
+			if (inputEvent.IsActionPressed(action))
+			{
+				flag = true;
+				break;
+			}
+		}
+		if (flag)
 		{
 			InputType = InputType.Controller;
 			Viewport viewport = GetViewport();

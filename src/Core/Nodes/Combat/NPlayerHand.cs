@@ -1088,16 +1088,23 @@ public partial class NPlayerHand : Control
 		{
 			return;
 		}
-		List<NHandCardHolder> list = new List<NHandCardHolder>();
-		list.AddRange(ActiveHolders);
-		if (HasDraggedHolder)
-		{
-			list.Insert(_draggedHolderIndex, null);
-		}
+		List<NHandCardHolder> list = null;
 		for (int i = 0; i < _selectCardShortcuts.Length; i++)
 		{
 			StringName action = _selectCardShortcuts[i];
-			if (!input.IsActionPressed(action) || list.Count <= i)
+			if (!input.IsActionPressed(action))
+			{
+				continue;
+			}
+			if (list == null)
+			{
+				list = new List<NHandCardHolder>(ActiveHolders);
+				if (HasDraggedHolder)
+				{
+					list.Insert(_draggedHolderIndex, null);
+				}
+			}
+			if (list.Count <= i)
 			{
 				continue;
 			}

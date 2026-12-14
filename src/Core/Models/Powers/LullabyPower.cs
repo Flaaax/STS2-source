@@ -14,7 +14,10 @@ namespace MegaCrit.Sts2.Core.Models.Powers;
 
 public sealed class LullabyPower : PowerModel
 {
-	private bool _proccdThisTurn;
+	private class Data
+	{
+		public readonly HashSet<int> paidCompletions = new HashSet<int>();
+	}
 
 	public override PowerType Type => PowerType.Buff;
 
@@ -28,24 +31,17 @@ public sealed class LullabyPower : PowerModel
 		HoverTipFactory.Static(StaticHoverTip.KiMelody)
 	});
 
-	private bool ProccdThisTurn
+	protected override object InitInternalData()
 	{
-		get
-		{
-			return _proccdThisTurn;
-		}
-		set
-		{
-			AssertMutable();
-			_proccdThisTurn = value;
-		}
+		return new Data();
 	}
 
 	public override Task AfterApplied(Creature? applier, CardModel? cardSource)
 	{
-		if (MelodyCmd.PlayedChoThisTurn(base.Owner.Player) && MelodyCmd.PlayedWahThisTurn(base.Owner.Player) && MelodyCmd.PlayedKiThisTurn(base.Owner.Player))
+		int? num = MelodyCmd.AllMelodiesCompletion(base.Owner.Player);
+		if (num.HasValue)
 		{
-			ProccdThisTurn = true;
+			GetInternalData<Data>().paidCompletions.Add(num.Value);
 		}
 		return Task.CompletedTask;
 	}
@@ -56,17 +52,20 @@ public sealed class LullabyPower : PowerModel
 		{
 			return Task.CompletedTask;
 		}
-		ProccdThisTurn = false;
+		GetInternalData<Data>().paidCompletions.Clear();
 		return Task.CompletedTask;
 	}
 
 	public override async Task AfterCardPlayed(PlayerChoiceContext choiceContext, CardPlay cardPlay)
 	{
-		if (cardPlay.Card.Owner.Creature == base.Owner && CombatManager.Instance.IsInProgress && !ProccdThisTurn && MelodyCmd.PlayedChoThisTurn(base.Owner.Player) && MelodyCmd.PlayedWahThisTurn(base.Owner.Player) && MelodyCmd.PlayedKiThisTurn(base.Owner.Player))
+		if (cardPlay.Card.Owner.Creature == base.Owner && CombatManager.Instance.IsInProgress)
 		{
-			Flash();
-			ProccdThisTurn = true;
-			await CreatureCmd.GainBlock(base.Owner, base.Amount, ValueProp.Unpowered, null, fast: true);
+			int? num = MelodyCmd.AllMelodiesCompletion(cardPlay);
+			if (num.HasValue && GetInternalData<Data>().paidCompletions.Add(num.Value))
+			{
+				Flash();
+				await CreatureCmd.GainBlock(base.Owner, base.Amount, ValueProp.Unpowered, null, fast: true);
+			}
 		}
 	}
 }

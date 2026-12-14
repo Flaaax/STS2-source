@@ -51,6 +51,8 @@
   "LINKED_REWARDS.title": "Pilihan Terhubung",
   "MAP.description": "Lihat peta Babak saat ini.",
   "MAP.title": "Peta{Hotkey:choose(None):| ({})}",
+  "MELODY.description": "Aktif bila kamu memainkan sebuah kartu “Wah”, “Cho”, atau “Ki” giliran ini.",
+  "MELODY.title": "Melodi",
   "MONEY_POUCH.description": "Berapa banyak Emas yang kamu miliki. Emas adalah mata uang dalam Spire.",
   "MONEY_POUCH.title": "Emas",
   "NETWORK_PROBLEM_CLIENT.description": "Koneksimu ke host ([gold]{Player}[/gold]) buruk.\nMungkin ini sebab masalah internetmu atau mereka.",

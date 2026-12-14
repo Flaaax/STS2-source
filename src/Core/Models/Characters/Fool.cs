@@ -11,6 +11,7 @@ using MegaCrit.Sts2.Core.Models.Cards;
 using MegaCrit.Sts2.Core.Models.PotionPools;
 using MegaCrit.Sts2.Core.Models.RelicPools;
 using MegaCrit.Sts2.Core.Models.Relics;
+using MegaCrit.Sts2.Core.Nodes.Combat;
 using MegaCrit.Sts2.Core.Nodes.Vfx;
 
 namespace MegaCrit.Sts2.Core.Models.Characters;
@@ -68,6 +69,18 @@ public sealed class Fool : CharacterModel
 	});
 
 	public override IReadOnlyList<RelicModel> StartingRelics => new global::_003C_003Ez__ReadOnlySingleElementList<RelicModel>(ModelDb.Relic<SongBow>());
+
+	protected override IEnumerable<string> ExtraAssetPaths
+	{
+		get
+		{
+			List<string> list = new List<string>();
+			list.AddRange(NFoolArrowUi.AssetPaths);
+			list.AddRange(NFoolCombatSymbol.AssetPaths);
+			list.AddRange(NImpaledArrowVfx.AssetPaths);
+			return new _003C_003Ez__ReadOnlyList<string>(list);
+		}
+	}
 
 	public override float AttackAnimDelay => 0.15f;
 

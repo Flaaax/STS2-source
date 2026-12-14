@@ -153,7 +153,7 @@ public partial class NNormalMapPoint : NMapPoint
 			}
 			else
 			{
-				_iconContainer.Scale = _iconContainer.Scale.Lerp(Vector2.One, 0.5f);
+				_iconContainer.Scale = _iconContainer.Scale.Lerp(Vector2.One, 1f - Mathf.Pow(0.5f, (float)delta * 60f));
 			}
 		}
 	}

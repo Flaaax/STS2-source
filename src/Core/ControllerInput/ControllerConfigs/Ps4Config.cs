@@ -5,11 +5,7 @@ namespace MegaCrit.Sts2.Core.ControllerInput.ControllerConfigs;
 
 public class Ps4Config : ControllerConfig
 {
-	protected override string FolderPath => "atlases/controller_atlas.sprites/ps4";
-
-	public override ControllerMappingType ControllerMappingType => ControllerMappingType.Playstation;
-
-	public override Dictionary<string, StringName> SteamInputControllerMap => new Dictionary<string, StringName>
+	private static readonly Dictionary<string, StringName> _ps4SteamInputControllerMap = new Dictionary<string, StringName>
 	{
 		{
 			"Confirm",
@@ -88,6 +84,12 @@ public class Ps4Config : ControllerConfig
 			Controller.lStickPress
 		}
 	};
+
+	protected override string FolderPath => "atlases/controller_atlas.sprites/ps4";
+
+	public override ControllerMappingType ControllerMappingType => ControllerMappingType.Playstation;
+
+	public override Dictionary<string, StringName> SteamInputControllerMap => _ps4SteamInputControllerMap;
 
 	public override Dictionary<StringName, StringName> DefaultControllerInputMap => new Dictionary<StringName, StringName>
 	{

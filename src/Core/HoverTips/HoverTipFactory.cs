@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using Godot;
 using MegaCrit.Sts2.Core.Assets;
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
@@ -9,6 +10,7 @@ using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.Helpers;
 using MegaCrit.Sts2.Core.Localization;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
+using MegaCrit.Sts2.Core.Localization.Formatters;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.Cards;
 using MegaCrit.Sts2.Core.Models.Dread;
@@ -181,7 +183,35 @@ public static class HoverTipFactory
 			locString.Add(dynamicVar);
 			locString2.Add(dynamicVar);
 		}
-		return new HoverTip(locString, locString2);
+		List<Texture2D> list = MelodyIcons.GetIconPaths(tip).Select(PreloadManager.Cache.GetTexture2D).ToList();
+		HoverTip hoverTip = new HoverTip(locString, locString2, list.FirstOrDefault());
+		hoverTip.StaticTip = tip;
+		hoverTip.ExtraIcons = ((list.Count > 1) ? list.Skip(1).ToList() : null);
+		return hoverTip;
+	}
+
+	/// <summary>
+	/// If there's 2+ melodies, show the generic Melody tip.
+	/// </summary>
+	public static IEnumerable<IHoverTip> CombineMelodies(IEnumerable<IHoverTip> tips)
+	{
+		List<IHoverTip> list = tips.ToList();
+		int index = list.FindIndex(IsMelody);
+		if (list.Count(IsMelody) < 2)
+		{
+			return list;
+		}
+		list.RemoveAll(IsMelody);
+		list.Insert(index, Static(StaticHoverTip.Melody));
+		return list;
+		static bool IsMelody(IHoverTip tip)
+		{
+			if (tip is HoverTip { StaticTip: var staticTip } && (uint)(staticTip - 17) <= 2u)
+			{
+				return true;
+			}
+			return false;
+		}
 	}
 
 	public static IHoverTip ForEnergy(CardModel card)

@@ -401,7 +401,7 @@ public partial class NGameOverScreen : NClickableControl, IOverlayScreen, IScree
 		}
 		if (!GameModeHelper.AreAchievementsAndEpochsLockedForSerializableRun(run))
 		{
-			SaveBadgesToProgress(badges);
+			SaveBadgesToProgress(run, badges);
 			SaveManager.Instance.SaveProgressFile();
 		}
 		await Cmd.Wait(0.25f, _cts.Token);
@@ -415,12 +415,13 @@ public partial class NGameOverScreen : NClickableControl, IOverlayScreen, IScree
 	/// <summary>
 	/// Based on the badges you get, save them to the progress file.
 	/// </summary>
-	private void SaveBadgesToProgress(List<Badge> badgesToSave)
+	private void SaveBadgesToProgress(SerializableRun run, List<Badge> badgesToSave)
 	{
 		CharacterStats characterStats = SaveManager.Instance.Progress.CharacterStats[_localPlayer.Character.Id];
+		CharacterModeStats statsForMode = characterStats.GetStatsForMode(run.GameMode, run.Players.Count == 1);
 		foreach (Badge badge in badgesToSave)
 		{
-			BadgeStats badgeStats = characterStats.Badges.FirstOrDefault((BadgeStats b) => b.Id.Equals(badge.Id) && b.Rarity == badge.Rarity);
+			BadgeStats badgeStats = statsForMode.Badges.FirstOrDefault((BadgeStats b) => b.Id.Equals(badge.Id) && b.Rarity == badge.Rarity);
 			if (badgeStats == null)
 			{
 				BadgeStats item = new BadgeStats
@@ -429,7 +430,7 @@ public partial class NGameOverScreen : NClickableControl, IOverlayScreen, IScree
 					Count = 1,
 					Rarity = badge.Rarity
 				};
-				characterStats.Badges.Add(item);
+				statsForMode.Badges.Add(item);
 				Log.Info("You got a new badge: " + badge.Id);
 			}
 			else

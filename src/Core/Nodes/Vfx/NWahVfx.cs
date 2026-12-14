@@ -51,7 +51,6 @@ public partial class NWahVfx : Node2D
 		{
 			item.Emitting = true;
 		}
-		SfxCmd.Play("event:/sfx/characters/fugitive/fugitive_wa");
 		TaskHelper.RunSafely(PlaySequence());
 	}
 

@@ -118,7 +118,7 @@
   "PUNCH_OFF_EVENT_ENCOUNTER.title": "ボクシングロボ",
   "QUEEN_BOSS.loss": "[gold]{encounter}[/gold]は{character}の一部をコレクションに加えた。",
   "QUEEN_BOSS.title": "クイーン",
-  "RUBY_RAIDERS_NORMAL.loss": "{character}は[gold]{encounter}[/gold]のグループに跳びかかられた。",
+  "RUBY_RAIDERS_NORMAL.loss": "{character}は[gold]{encounter}[/gold]の集団に急襲された。",
   "RUBY_RAIDERS_NORMAL.title": "ルビーレイダーズ",
   "SCROLLS_OF_BITING_NORMAL.loss": "[gold]{encounter}[/gold]は{character}をズタズタに引き裂いた。",
   "SCROLLS_OF_BITING_NORMAL.title": "多数の噛みつきの巻物",

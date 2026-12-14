@@ -564,7 +564,8 @@ public class MigrationManager
 		}
 		catch (Exception ex4)
 		{
-			Log.Error("Unexpected error loading " + filePath + ": " + ex4.Message);
+			Log.Error($"Unexpected error loading {filePath}: {ex4}");
+			SentryService.CaptureException(ex4);
 			PreserveCorruptFile<T>(filePath, ReadSaveStatus.Unrecoverable);
 			return new ReadSaveResult<T>(ReadSaveStatus.Unrecoverable, ex4.Message);
 		}

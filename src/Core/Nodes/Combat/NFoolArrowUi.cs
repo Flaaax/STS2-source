@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using Godot;
 using MegaCrit.Sts2.Core.Assets;
 using MegaCrit.Sts2.Core.Entities.FoolArrows;
@@ -34,6 +35,8 @@ public partial class NFoolArrowUi : NClickableControl
 	private static readonly Vector2 _shotArrowScale = Vector2.One * 1.4f;
 
 	public ArrowSlot ArrowSlot => _arrowSlot;
+
+	public static IEnumerable<string> AssetPaths => new global::_003C_003Ez__ReadOnlySingleElementList<string>(_path);
 
 	public static NFoolArrowUi Create(ArrowSlot arrowSlot, int index)
 	{

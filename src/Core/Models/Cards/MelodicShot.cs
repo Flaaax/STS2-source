@@ -34,7 +34,7 @@ public sealed class MelodicShot : CardModel
 		new DamageVar(12m, ValueProp.Move | ValueProp.FromArrow),
 		new CalculationBaseVar(1m),
 		new CalculationExtraVar(1m),
-		new CalculatedHitCountVar("CalculatedHits").WithMultiplier((CardModel card, Creature? _) => MelodyCmd.MelodiesThisTurn(card.Owner))
+		new CalculatedHitCountVar("CalculatedHits").WithMultiplier((CardModel card, Creature? _) => MelodyCmd.MelodyCount(card.Owner))
 	});
 
 	public MelodicShot()

@@ -31,6 +31,7 @@ public class DamageVar : DynamicVar
 	{
 		decimal num = base.BaseValue;
 		EnchantmentModel enchantment = card.Enchantment;
+		Creature creature = (Props.HasFlag(ValueProp.IsAoe) ? null : target);
 		if (enchantment != null)
 		{
 			num += enchantment.EnchantDamageAdditive(num, Props);
@@ -42,10 +43,10 @@ public class DamageVar : DynamicVar
 		}
 		if (runGlobalHooks)
 		{
-			num = Hook.ModifyDamage(card.Owner.RunState, card.CombatState, target, card.Owner.Creature, base.BaseValue, Props, card, null, ModifyDamageHookType.All, previewMode, out IEnumerable<AbstractModel> _);
-			if (target != null)
+			num = Hook.ModifyDamage(card.Owner.RunState, card.CombatState, creature, card.Owner.Creature, base.BaseValue, Props, card, null, ModifyDamageHookType.All, previewMode, out IEnumerable<AbstractModel> _);
+			if (creature != null)
 			{
-				List<DamageResult> damageResultsPreview = CreatureCmd.GetDamageResultsPreview(card.Owner.RunState, card.CombatState, target, num, Props, card.Owner.Creature, card);
+				List<DamageResult> damageResultsPreview = CreatureCmd.GetDamageResultsPreview(card.Owner.RunState, card.CombatState, creature, num, Props, card.Owner.Creature, card, DamagePreviewTiming.Immediate);
 				num = damageResultsPreview.Sum((DamageResult d) => d.TotalDamage + d.OverkillDamage);
 			}
 		}

@@ -15,7 +15,7 @@ public sealed class FoolCardPool : CardPoolModel
 
 	public override string CardFrameMaterialPath => "card_frame_yellow";
 
-	public override Color DeckEntryCardColor => new Color("D62000");
+	public override Color DeckEntryCardColor => new Color("a98633");
 
 	public override Color EnergyOutlineColor => new Color("5a4411");
 

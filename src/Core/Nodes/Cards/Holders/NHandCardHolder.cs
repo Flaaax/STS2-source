@@ -19,12 +19,20 @@ namespace MegaCrit.Sts2.Core.Nodes.Cards.Holders;
 
 public partial class NHandCardHolder : NCardHolder
 {
+	/// <summary>
+	/// We have a separate focused and unfocused event for hand card holders so that they get received
+	/// by both mouse over and input map focusing... probably could use a different name though
+	/// </summary>
 	[Signal]
 	public delegate void HolderFocusedEventHandler(NHandCardHolder cardHolder);
 
 	[Signal]
 	public delegate void HolderUnfocusedEventHandler(NHandCardHolder cardHolder);
 
+	/// <summary>
+	/// We have unique events from mouse dragged and mouse released because Pressed typically fires
+	/// on mouse released.
+	/// </summary>
 	[Signal]
 	public delegate void HolderMouseClickedEventHandler(NCardHolder cardHolder);
 
@@ -280,7 +288,7 @@ public partial class NHandCardHolder : NCardHolder
 	{
 		while (!cancelToken.IsCancellationRequested)
 		{
-			base.RotationDegrees = Mathf.Lerp(base.RotationDegrees, _targetAngle, (float)GetProcessDeltaTime() * 10f);
+			base.RotationDegrees = Mathf.Lerp(base.RotationDegrees, _targetAngle, Mathf.Clamp((float)GetProcessDeltaTime() * 10f, 0f, 1f));
 			if (Mathf.Abs(base.RotationDegrees - _targetAngle) < 0.1f)
 			{
 				base.RotationDegrees = _targetAngle;
@@ -299,7 +307,7 @@ public partial class NHandCardHolder : NCardHolder
 	{
 		while (!cancelToken.IsCancellationRequested)
 		{
-			base.Scale = base.Scale.Lerp(_targetScale, (float)GetProcessDeltaTime() * 8f);
+			base.Scale = base.Scale.Lerp(_targetScale, Mathf.Clamp((float)GetProcessDeltaTime() * 8f, 0f, 1f));
 			if (Mathf.Abs(_targetScale.X - base.Scale.X) < 0.002f)
 			{
 				base.Scale = _targetScale;
@@ -318,7 +326,7 @@ public partial class NHandCardHolder : NCardHolder
 	{
 		while (!cancelToken.IsCancellationRequested)
 		{
-			base.Position = base.Position.Lerp(_targetPosition, (float)GetProcessDeltaTime() * 7f);
+			base.Position = base.Position.Lerp(_targetPosition, Mathf.Clamp((float)GetProcessDeltaTime() * 7f, 0f, 1f));
 			float num = Mathf.Abs(base.Position.X - _targetPosition.X);
 			if (!base.Hitbox.IsEnabled && num < 200f)
 			{

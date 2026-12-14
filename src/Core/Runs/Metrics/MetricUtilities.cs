@@ -34,6 +34,8 @@ public static class MetricUtilities
 
 	private const string _metricsSettingsDataEndpoint = "https://sts2-metric-upload.megacrit.com/record_settings/";
 
+	private const string _metricsGameModeEndpoint = "https://sts2-metric-upload.megacrit.com/record_gamemode/";
+
 	private const int _runLengthThreshold = 5;
 
 	private const int _blitzRunLengthThreshold = 3;
@@ -106,7 +108,7 @@ public static class MetricUtilities
 			Log.Info("Skipping metrics upload, run was abandoned.");
 			return;
 		}
-		if (SaveManager.Instance.Progress.NumberOfRuns <= 1)
+		if (SaveManager.Instance.Progress.GetTotalNumberOfRuns() <= 1)
 		{
 			Log.Info("Skipping metrics upload, this is our first run ever.");
 			return;
@@ -164,27 +166,24 @@ public static class MetricUtilities
 				where e.MapPointType == MapPointType.Ancient
 				where e.GetEntry(localPlayerId).AncientChoices.Count > 0
 				select new AncientMetric(e, e.GetEntry(localPlayerId))).ToList();
-			List<ActWinMetric> list2 = new List<ActWinMetric>();
-			List<EventChoiceMetric> list3 = new List<EventChoiceMetric>();
+			List<EventChoiceMetric> list2 = new List<EventChoiceMetric>();
 			for (int num = 0; num < run.MapPointHistory.Count; num++)
 			{
-				List<MapPointHistoryEntry> list4 = run.MapPointHistory[num];
-				foreach (MapPointHistoryEntry item in list4)
+				List<MapPointHistoryEntry> list3 = run.MapPointHistory[num];
+				foreach (MapPointHistoryEntry item in list3)
 				{
 					if (item.Rooms.First().RoomType == RoomType.Event && item.GetEntry(localPlayerId).EventChoices.Count != 0 && item.MapPointType != MapPointType.Ancient)
 					{
-						list3.Add(new EventChoiceMetric(item, localPlayerId, run.Acts[num]));
+						list2.Add(new EventChoiceMetric(item, localPlayerId, run.Acts[num]));
 					}
 				}
-				bool win = num < run.MapPointHistory.Count - 1 || isVictory;
-				list2.Add(new ActWinMetric(run.Acts[num].Id.Entry, win));
 			}
 			ProgressState progress = SaveManager.Instance.Progress;
 			RunMetrics run2 = new RunMetrics
 			{
 				Ascension = run.Ascension,
 				TotalPlaytime = progress.TotalPlaytime,
-				TotalWinRate = (float)progress.Wins / (float)progress.NumberOfRuns,
+				TotalWinRate = (float)progress.GetTotalNumberOfWins() / (float)progress.GetTotalNumberOfRuns(),
 				NumReloads = run.NumReloads,
 				BuildId = (ReleaseInfoManager.Instance.ReleaseInfo?.Version ?? "NON-RELEASE-VERSION"),
 				BuildType = PlatformUtil.GetPlatformBranch().ToName(),
@@ -201,9 +200,9 @@ public static class MetricUtilities
 				RunPlaytime = ((run.WinTime > 0) ? run.WinTime : run.RunTime),
 				Encounters = encounters,
 				CardChoices = cardChoices,
-				EventChoices = list3,
+				EventChoices = list2,
 				AncientChoices = ancientChoices,
-				ActWins = list2,
+				ActWins = BuildActWins(run, isVictory),
 				CampfireUpgrades = (from c in list.Where((MapPointHistoryEntry e) => e.MapPointType == MapPointType.RestSite).SelectMany((MapPointHistoryEntry e) => e.GetEntry(localPlayerId).UpgradedCards)
 					select c.Entry).ToList(),
 				RelicBuys = (from r in list.SelectMany((MapPointHistoryEntry e) => e.GetEntry(localPlayerId).BoughtRelics)
@@ -221,6 +220,36 @@ public static class MetricUtilities
 		{
 			LocManager.Instance.StopOverridingLanguageAsEnglish();
 		}
+	}
+
+	internal static List<ActWinMetric> BuildActWins(SerializableRun run, bool isVictory)
+	{
+		List<ActWinMetric> list = new List<ActWinMetric>();
+		for (int i = 0; i < run.MapPointHistory.Count; i++)
+		{
+			bool win = i < run.MapPointHistory.Count - 1 || isVictory;
+			list.Add(new ActWinMetric(GetActKey(run, run.Acts[i]), win));
+		}
+		return list;
+	}
+
+	/// <summary>
+	/// In Dread the act's boss sets the dominion for every fight before the boss, so the act key carries that boss
+	/// (e.g. HIVE_KAISER_CRAB_BOSS) and the act win/loss charts split by it.
+	/// </summary>
+	private static string GetActKey(SerializableRun run, SerializableActModel act)
+	{
+		string entry = act.Id.Entry;
+		if (run.GameMode != GameMode.Dread)
+		{
+			return entry;
+		}
+		SerializableRoomSet serializableRooms = act.SerializableRooms;
+		if (serializableRooms.BossId == null)
+		{
+			return entry;
+		}
+		return entry + "_" + RoomSet.DominionBoss<ModelId>(serializableRooms.BossId, serializableRooms.SecondBossId).Entry;
 	}
 
 	private static string GetGameModeString(GameMode gameMode)
@@ -250,7 +279,7 @@ public static class MetricUtilities
 			{
 				BuildId = (ReleaseInfoManager.Instance.ReleaseInfo?.Version ?? "NON-RELEASE-VERSION"),
 				Achievement = achievement.ToString(),
-				TotalRuns = SaveManager.Instance.Progress.NumberOfRuns,
+				TotalRuns = SaveManager.Instance.Progress.GetTotalNumberOfRuns(),
 				TotalPlaytime = SaveManager.Instance.Progress.TotalPlaytime,
 				TotalAchievements = SaveManager.Instance.Progress.UnlockedAchievements.Count
 			};
@@ -268,7 +297,7 @@ public static class MetricUtilities
 			{
 				BuildId = (ReleaseInfoManager.Instance.ReleaseInfo?.Version ?? "NON-RELEASE-VERSION"),
 				Epoch = epochId.Replace("_EPOCH", ""),
-				TotalRuns = SaveManager.Instance.Progress.NumberOfRuns,
+				TotalRuns = SaveManager.Instance.Progress.GetTotalNumberOfRuns(),
 				TotalPlaytime = SaveManager.Instance.Progress.TotalPlaytime,
 				TotalEpochs = SaveManager.Instance.Progress.Epochs.Count
 			};
@@ -313,6 +342,41 @@ public static class MetricUtilities
 			string json = JsonSerializer.Serialize(value, MetricsSerializerContext.Default.SettingsDataMetric);
 			Log.Info("Completed 5 runs! Uploading settings metrics");
 			TaskHelper.RunSafely(PutRequest("https://sts2-metric-upload.megacrit.com/record_settings/", json, "Settings data metrics"));
+		}
+	}
+
+	/// <summary>
+	/// Uploads which game mode a new run was started in. Called once when a new run starts, not when a saved run is
+	/// continued. A custom run is always CUSTOM, whatever game mode it was built on.
+	/// The server allows one upload per 5 minutes per IP, so a second run started inside that window gets a 429 and
+	/// is dropped.
+	/// </summary>
+	public static void UploadGameModeMetric(IRunState runState)
+	{
+		try
+		{
+			UploadGameModeMetricInternal(runState);
+		}
+		catch (Exception ex)
+		{
+			Log.Error("Failed to upload game mode metric: " + ex.Message + "\n" + ex.StackTrace);
+			SentryService.CaptureException(ex);
+		}
+	}
+
+	private static void UploadGameModeMetricInternal(IRunState runState)
+	{
+		if (ShouldUploadMetrics(isRunMetrics: false))
+		{
+			GameModeMetric gameModeMetric = new GameModeMetric
+			{
+				BuildId = (ReleaseInfoManager.Instance.ReleaseInfo?.Version ?? "NON-RELEASE-VERSION"),
+				BuildType = PlatformUtil.GetPlatformBranch().ToName(),
+				GameMode = (runState.IsCustomGame ? "CUSTOM" : GetGameModeString(runState.GameMode))
+			};
+			string json = JsonSerializer.Serialize(gameModeMetric, MetricsSerializerContext.Default.GameModeMetric);
+			Log.Info("Uploading game mode metric for game mode " + gameModeMetric.GameMode);
+			TaskHelper.RunSafely(PutRequest("https://sts2-metric-upload.megacrit.com/record_gamemode/", json, "Game mode " + gameModeMetric.GameMode));
 		}
 	}
 

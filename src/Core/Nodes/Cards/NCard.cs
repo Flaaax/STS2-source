@@ -612,8 +612,9 @@ public partial class NCard : Control, IPoolable
 		}
 		else
 		{
-			_starLabel.SetTextAutoSize(Model.GetStarCostWithModifiers().ToString());
-			_starIcon.Visible = Model.GetStarCostWithModifiers() >= 0;
+			int starCostWithModifiers = Model.GetStarCostWithModifiers();
+			_starLabel.SetTextAutoSize(starCostWithModifiers.ToString());
+			_starIcon.Visible = starCostWithModifiers >= 0;
 		}
 		UpdateStarCostColor(pileType);
 		if (pileType == PileType.Hand && !Model.CanPlay(out UnplayableReason reason, out AbstractModel _))

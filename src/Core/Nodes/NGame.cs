@@ -44,6 +44,7 @@ using MegaCrit.Sts2.Core.Platform.Steam;
 using MegaCrit.Sts2.Core.Random;
 using MegaCrit.Sts2.Core.Rooms;
 using MegaCrit.Sts2.Core.Runs;
+using MegaCrit.Sts2.Core.Runs.Metrics;
 using MegaCrit.Sts2.Core.Saves;
 using MegaCrit.Sts2.Core.Saves.Runs;
 using MegaCrit.Sts2.Core.Settings;
@@ -273,7 +274,7 @@ public partial class NGame : Control
 		AccountScopeUserDataMigrator.ArchiveLegacyData();
 		ProfileAccountScopeMigrator.MigrateToProfileScopedDirectories();
 		ProfileAccountScopeMigrator.ArchiveLegacyData();
-		Task cloudSavesTask = DoCloudSync();
+		Task cloudSavesTask = TaskHelper.RunSafely(DoCloudSync());
 		InitPools();
 		OneTimeInitialization.ExecuteEssential();
 		if (!IsNodeReady())
@@ -763,6 +764,10 @@ public partial class NGame : Control
 		RunState runState = RunState.CreateForNewRun(new global::_003C_003Ez__ReadOnlySingleElementList<Player>(player), acts.Select((ActModel a) => a.ToMutable()).ToList(), modifiers, gameMode, isCustomGame, ascensionLevel, seed);
 		RunManager.Instance.SetUpNewSingleplayer(runState, shouldSave, dailyTime);
 		await StartRun(runState);
+		if (shouldSave)
+		{
+			MetricUtilities.UploadGameModeMetric(runState);
+		}
 		return runState;
 	}
 
@@ -784,6 +789,10 @@ public partial class NGame : Control
 		RunState runState = RunState.CreateForNewRun(players, new _003C_003Ez__ReadOnlyList<ActModel>(list), modifiers, lobby.GameMode, lobby.IsCustom, ascensionLevel, seed);
 		RunManager.Instance.SetUpNewMultiplayer(runState, lobby, shouldSave, dailyTime);
 		await StartRun(runState);
+		if (shouldSave)
+		{
+			MetricUtilities.UploadGameModeMetric(runState);
+		}
 		return runState;
 	}
 

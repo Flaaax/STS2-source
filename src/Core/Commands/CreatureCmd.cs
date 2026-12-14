@@ -309,11 +309,11 @@ public static class CreatureCmd
 			IEnumerable<AbstractModel> modifiers;
 			decimal modifiedAmount = Hook.ModifyDamage(runState, combatState, originalTarget, dealer, amount, props, cardSource, cardPlay, modifyDamageHookType, CardPreviewMode.None, out modifiers);
 			await Hook.AfterModifyingDamageAmount(runState, combatState, cardSource, modifiers);
-			DamageResults damageResults = GetDamageResults(runState, combatState, originalTarget, modifiedAmount, props, dealer, cardSource, cardPlay);
+			DamageResults damageResults = GetDamageResults(runState, combatState, originalTarget, modifiedAmount, props, dealer, cardSource, DamagePreviewTiming.None);
 			foreach (DamageResult result in damageResults.AllResults())
 			{
 				Creature receiver = result.Receiver;
-				bool flag = modifiedAmount == 0m && receiver == (damageResults.preBlockRedirect?.Receiver ?? damageResults.unblockedRedirect?.Receiver);
+				bool flag = modifiedAmount == 0m && receiver == (damageResults.preBlockRedirect ?? damageResults.unblockedRedirect ?? damageResults.original).Receiver;
 				if (!(result.IntendedHpLoss > 0 || (result.WasFullyBlocked && result.BlockedDamage > 0) || flag))
 				{
 					continue;
@@ -332,6 +332,7 @@ public static class CreatureCmd
 				}
 			}
 			await Hook.BeforeDamageReceived(choiceContext, runState, combatState, originalTarget, modifiedAmount, props, dealer, cardSource);
+			damageResults = GetDamageResults(runState, combatState, originalTarget, modifiedAmount, props, dealer, cardSource, DamagePreviewTiming.None);
 			await ApplyDamageResults(runState, combatState, damageResults);
 			List<Task> hitTriggers = new List<Task>();
 			foreach (DamageResult item in damageResults.AllResults())
@@ -342,7 +343,7 @@ public static class CreatureCmd
 				{
 					CombatManager.Instance.History.DamageReceived(combatState, receiver2, dealer, item, cardSource);
 				}
-				bool flag2 = modifiedAmount == 0m && receiver2 == (damageResults.preBlockRedirect?.Receiver ?? damageResults.unblockedRedirect?.Receiver);
+				bool flag2 = modifiedAmount == 0m && receiver2 == (damageResults.preBlockRedirect ?? damageResults.unblockedRedirect ?? damageResults.original).Receiver;
 				if (item.WasFullyBlocked)
 				{
 					continue;
@@ -459,7 +460,7 @@ public static class CreatureCmd
 	}
 
 	/// <summary>
-	/// Obtain the resulting damage that would be done to the target if the card were played.
+	/// Obtain the resulting damage that would be done to the target.
 	/// </summary>
 	/// <param name="runState">The run state.</param>
 	/// <param name="combatState">The combat state.</param>
@@ -468,11 +469,12 @@ public static class CreatureCmd
 	/// <param name="props">The properties of the damage.</param>
 	/// <param name="dealer">The dealer of the damage.</param>
 	/// <param name="cardSource">The card that will be dealing damage.</param>
+	/// <param name="timing">When the damage would be dealt.</param>
 	/// <returns>The list of damage results that would be applied if damage were done. Note that this is a list because
 	/// the damage may be redirected, e.g. to Wuppy or Osty.</returns>
-	public static List<DamageResult> GetDamageResultsPreview(IRunState runState, ICombatState? combatState, Creature target, decimal damage, ValueProp props, Creature? dealer, CardModel cardSource)
+	public static List<DamageResult> GetDamageResultsPreview(IRunState runState, ICombatState? combatState, Creature target, decimal damage, ValueProp props, Creature? dealer, CardModel? cardSource, DamagePreviewTiming timing)
 	{
-		return GetDamageResults(runState, combatState, target, damage, props, dealer, cardSource, null).AllResults().ToList();
+		return GetDamageResults(runState, combatState, target, damage, props, dealer, cardSource, timing).AllResults().ToList();
 	}
 
 	/// <summary>
@@ -486,10 +488,10 @@ public static class CreatureCmd
 	/// <param name="props">Properties of the damage.</param>
 	/// <param name="dealer">The originator of the damage.</param>
 	/// <param name="cardSource">The source of the damage, if we're previewing damage from a card.</param>
-	/// <param name="cardPlay">The source of the damage, if there is a card doing the damage for real.</param>
+	/// <param name="timing">When the damage would be dealt, if this is for a preview.</param>
 	/// <returns>The list of damage results that were applied (or would be applied, if this is a dry run). Note that
 	/// this is a list because the damage may be redirected, e.g. to Wuppy or Osty.</returns>
-	private static DamageResults GetDamageResults(IRunState runState, ICombatState? combatState, Creature target, decimal damage, ValueProp props, Creature? dealer, CardModel? cardSource, CardPlay? cardPlay)
+	private static DamageResults GetDamageResults(IRunState runState, ICombatState? combatState, Creature target, decimal damage, ValueProp props, Creature? dealer, CardModel? cardSource, DamagePreviewTiming timing)
 	{
 		Creature creature = target.PetOwner?.Creature ?? target;
 		List<AbstractModel> list = new List<AbstractModel>();
@@ -504,7 +506,7 @@ public static class CreatureCmd
 		IEnumerable<AbstractModel> modifiers;
 		if (creature2 != null)
 		{
-			decimal amount = Hook.ModifyHpLost(runState, combatState, target, num, props, dealer, cardSource, HpLossHookPhase.BeforeWuppy, out modifiers);
+			decimal amount = Hook.ModifyHpLost(runState, combatState, target, num, props, dealer, cardSource, timing, HpLossHookPhase.BeforeWuppy, out modifiers);
 			list2.AddRange(modifiers);
 			HpLossResult hpLossResult = creature2.LoseHpInternal(amount, dryRun: true);
 			preBlockRedirect = new DamageResult(creature2, props)
@@ -519,10 +521,10 @@ public static class CreatureCmd
 		}
 		decimal num2 = creature.DamageBlockInternal(num, props, dryRun: true);
 		num = Math.Max(num - num2, 0m);
-		decimal amount2 = Hook.ModifyHpLost(runState, combatState, target, num, props, dealer, cardSource, HpLossHookPhase.BeforeOsty, out modifiers);
+		decimal amount2 = Hook.ModifyHpLost(runState, combatState, target, num, props, dealer, cardSource, timing, HpLossHookPhase.BeforeOsty, out modifiers);
 		list.AddRange(modifiers);
 		Creature creature3 = Hook.ModifyUnblockedDamageTarget(combatState, target, amount2, props, dealer);
-		amount2 = Hook.ModifyHpLost(runState, combatState, creature3, amount2, props, dealer, cardSource, HpLossHookPhase.AfterOsty, out modifiers);
+		amount2 = Hook.ModifyHpLost(runState, combatState, creature3, amount2, props, dealer, cardSource, timing, HpLossHookPhase.AfterOsty, out modifiers);
 		list3.AddRange(modifiers);
 		HpLossResult hpLossResult2 = creature3.LoseHpInternal(amount2, dryRun: true);
 		DamageResult damageResult = new DamageResult(creature3, props)
@@ -560,7 +562,7 @@ public static class CreatureCmd
 		else
 		{
 			unblockedRedirect = damageResult;
-			decimal num3 = Hook.ModifyHpLost(runState, combatState, target, num, props, dealer, cardSource, HpLossHookPhase.AfterOsty, out modifiers);
+			decimal num3 = Hook.ModifyHpLost(runState, combatState, target, num, props, dealer, cardSource, timing, HpLossHookPhase.AfterOsty, out modifiers);
 			list4.AddRange(modifiers);
 			if (num3 > 0m)
 			{
@@ -760,7 +762,7 @@ public static class CreatureCmd
 				}
 			}
 			bool isPrimaryEnemy = creature.IsPrimaryEnemy;
-			if (!flag)
+			if (!flag || creature.IsAlive)
 			{
 				IEnumerable<PowerModel> enumerable = creature.RemoveAllPowersAfterDeath();
 				foreach (PowerModel item in enumerable)

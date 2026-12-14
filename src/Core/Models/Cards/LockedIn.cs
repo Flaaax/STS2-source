@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using MegaCrit.Sts2.Core.CardSelection;
@@ -9,8 +10,10 @@ namespace MegaCrit.Sts2.Core.Models.Cards;
 
 public sealed class LockedIn : CardModel
 {
+	public override IEnumerable<CardKeyword> CanonicalKeywords => new global::_003C_003Ez__ReadOnlySingleElementList<CardKeyword>(CardKeyword.Exhaust);
+
 	public LockedIn()
-		: base(1, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
+		: base(0, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
 	{
 	}
 
@@ -25,6 +28,6 @@ public sealed class LockedIn : CardModel
 
 	protected override void OnUpgrade()
 	{
-		base.EnergyCost.UpgradeBy(-1);
+		RemoveKeyword(CardKeyword.Exhaust);
 	}
 }

@@ -4,7 +4,6 @@ using System.IO;
 using System.Threading;
 using System.Threading.Tasks;
 using Godot;
-using MegaCrit.Sts2.addons.mega_text;
 using MegaCrit.Sts2.Core.AutoSlay.Helpers;
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Context;
@@ -12,7 +11,6 @@ using MegaCrit.Sts2.Core.DevConsole;
 using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.GameActions;
 using MegaCrit.Sts2.Core.Helpers;
-using MegaCrit.Sts2.Core.Localization.Fonts;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.Characters;
 using MegaCrit.Sts2.Core.Nodes;
@@ -38,15 +36,6 @@ namespace MegaCrit.Sts2.Core.AutoSlay.Scenarios;
 /// </summary>
 public sealed class ScenarioRunner
 {
-	/// <summary>A scenario-level failure carrying the message the sentinel reports.</summary>
-	private sealed class ScenarioFailureException : Exception
-	{
-		public ScenarioFailureException(string message)
-			: base(message)
-		{
-		}
-	}
-
 	private readonly string _scenarioPath;
 
 	private readonly string _scenarioName;
@@ -110,11 +99,18 @@ public sealed class ScenarioRunner
 	{
 		try
 		{
-			Start();
+			if (MultiplayerScenarioRunner.IsRequested)
+			{
+				MultiplayerScenarioRunner.StartFromCommandLine();
+			}
+			else
+			{
+				Start();
+			}
 		}
 		catch (Exception ex)
 		{
-			FailBeforeStart(ex.GetType().Name + ": " + ex.Message);
+			ScenarioShell.FailBeforeStart(ex.GetType().Name + ": " + ex.Message);
 		}
 	}
 
@@ -128,18 +124,18 @@ public sealed class ScenarioRunner
 		string value2 = CommandLineHelper.GetValue("scenario");
 		if (string.IsNullOrWhiteSpace(value2))
 		{
-			FailBeforeStart("--scenario needs a path, as --scenario=<path>.");
+			ScenarioShell.FailBeforeStart("--scenario needs a path, as --scenario=<path>.");
 			return;
 		}
 		if (CommandLineHelper.HasArg("autoslay"))
 		{
-			FailBeforeStart("--scenario and --autoslay are mutually exclusive.");
+			ScenarioShell.FailBeforeStart("--scenario and --autoslay are mutually exclusive.");
 			return;
 		}
 		string value3 = CommandLineHelper.GetValue("fast-mode");
 		if (!TryParseFastMode(value3, out var fastMode))
 		{
-			FailBeforeStart($"--fast-mode='{value3}' is not one of {string.Join(", ", Enum.GetNames<FastModeType>())}.");
+			ScenarioShell.FailBeforeStart($"--fast-mode='{value3}' is not one of {string.Join(", ", Enum.GetNames<FastModeType>())}.");
 		}
 		else
 		{
@@ -180,25 +176,12 @@ public sealed class ScenarioRunner
 		return new Watchdog(ScenarioLog.Info, ScenarioLog.Error, ScenarioConditions.watchdogTimeout, ScenarioConditions.watchdogLogInterval, clock);
 	}
 
-	private static void FailBeforeStart(string reason)
-	{
-		try
-		{
-			ScenarioLog.Failed(reason);
-		}
-		finally
-		{
-			QuitGame(ScenarioExitCode.For(ScenarioOutcome.Failed));
-			ScenarioLog.CloseLogFile();
-		}
-	}
-
 	private async Task RunAsync()
 	{
 		ScenarioLog.Info("Starting scenario '" + _scenarioName + "' from " + _scenarioPath);
 		try
 		{
-			await WithTimeout(NGame.Instance.GameStartupComplete, _startupTimeout, "Game startup");
+			await ScenarioShell.WithTimeout(NGame.Instance.GameStartupComplete, _startupTimeout, "Game startup");
 			ScenarioScript script = ParseOrFail();
 			ApplyPreflight();
 			if (!script.StartsOnMenu)
@@ -243,34 +226,8 @@ public sealed class ScenarioRunner
 			_screenInvariants?.Dispose();
 			_screenInvariants = null;
 			_cts.Dispose();
-			QuitGame(ScenarioExitCode.For(_outcome));
+			ScenarioShell.QuitGame(ScenarioExitCode.For(_outcome));
 			ScenarioLog.CloseLogFile();
-		}
-	}
-
-	/// <summary>Bounds a task that runs outside the watchdog's reach.</summary>
-	private static async Task WithTimeout(Task task, TimeSpan timeout, string what)
-	{
-		try
-		{
-			await task.WaitAsync(timeout);
-		}
-		catch (TimeoutException)
-		{
-			throw new DriverTimeoutException($"{what} did not complete within {timeout.TotalSeconds}s.");
-		}
-	}
-
-	/// <inheritdoc cref="M:MegaCrit.Sts2.Core.AutoSlay.Scenarios.ScenarioRunner.WithTimeout(System.Threading.Tasks.Task,System.TimeSpan,System.String)" />
-	private static async Task<T> WithTimeout<T>(Task<T> task, TimeSpan timeout, string what)
-	{
-		try
-		{
-			return await task.WaitAsync(timeout);
-		}
-		catch (TimeoutException)
-		{
-			throw new DriverTimeoutException($"{what} did not complete within {timeout.TotalSeconds}s.");
 		}
 	}
 
@@ -288,6 +245,10 @@ public sealed class ScenarioRunner
 		if (!(scenarioParseResult is ScenarioParseResult.Success success))
 		{
 			throw new ScenarioFailureException(scenarioParseResult.Describe());
+		}
+		if (success.Script.IsMultiplayer)
+		{
+			throw new ScenarioFailureException("This is a multiplayer script ('players' line). Run it with ci/scripts/run_scenario.py, which starts one game per player.");
 		}
 		_console = devConsole;
 		ScenarioLog.Info($"Parsed {success.Script.Statements.Count} statements from {_scenarioPath}");
@@ -327,7 +288,7 @@ public sealed class ScenarioRunner
 	{
 		Watchdog.Current?.Reset("Loading the main menu");
 		ScenarioLog.Info("Loading the main menu");
-		await WithTimeout(NGame.Instance.LaunchMainMenu(skipLogo: true), _menuStartTimeout, "Loading the main menu");
+		await ScenarioShell.WithTimeout(NGame.Instance.LaunchMainMenu(skipLogo: true), _menuStartTimeout, "Loading the main menu");
 		await WaitHelper.Until(() => NGame.Instance.MainMenu?.IsVisibleInTree() ?? false, _cts.Token, AutoSlayConfig.nodeWaitTimeout, "The main menu did not become visible");
 		Watchdog.Current?.Reset("Main menu loaded");
 		ScenarioLog.Info("Main menu loaded");
@@ -338,7 +299,7 @@ public sealed class ScenarioRunner
 		Watchdog.Current?.Reset("Starting run");
 		ScenarioLog.Info("Starting run with seed=" + _seed);
 		Player player = Player.CreateForNewRun<Ironclad>(new UnlockState(SaveManager.Instance.Progress), 1uL);
-		RunState runState = await WithTimeout(NGame.Instance.StartNewSingleplayerRun(player, shouldSave: false, ActModel.GetDefaultList(), Array.Empty<ModifierModel>(), _seed, GameMode.Standard, isCustomGame: false), _runStartTimeout, "Starting the run");
+		RunState runState = await ScenarioShell.WithTimeout(NGame.Instance.StartNewSingleplayerRun(player, shouldSave: false, ActModel.GetDefaultList(), Array.Empty<ModifierModel>(), _seed, GameMode.Standard, isCustomGame: false), _runStartTimeout, "Starting the run");
 		Watchdog.Current?.Reset("Run started");
 		if (!RunManager.Instance.IsSingleplayerOrFakeMultiplayer)
 		{
@@ -723,34 +684,5 @@ public sealed class ScenarioRunner
 	{
 		await NGame.Instance.AwaitProcessFrame();
 		await NGame.Instance.AwaitProcessFrame();
-	}
-
-	private static void QuitGame(int exitCode)
-	{
-		ScenarioLog.Info($"Quitting game with exit code {exitCode}");
-		try
-		{
-			MegaLabel.DisposeCachedParagraph();
-			MegaRichTextLabel.DisposeCachedParagraph();
-			FontManager.ClearCache();
-		}
-		catch (Exception ex)
-		{
-			ScenarioLog.Error("Cache teardown failed", ex);
-		}
-		finally
-		{
-			SceneTree sceneTree = NGame.Instance?.GetTree() ?? (Engine.GetMainLoop() as SceneTree);
-			if (sceneTree != null)
-			{
-				sceneTree.Quit(exitCode);
-			}
-			else
-			{
-				ScenarioLog.Error("No scene tree to quit through; exiting the process directly.");
-				ScenarioLog.CloseLogFile();
-				System.Environment.Exit(exitCode);
-			}
-		}
 	}
 }

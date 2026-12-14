@@ -17,6 +17,17 @@ namespace MegaCrit.Sts2.Core.Multiplayer.Game;
 
 public class EventSynchronizer : IDisposable
 {
+	private class PlayerEventState
+	{
+		public EventModel eventModel;
+
+		/// <summary>
+		/// The player's latest option task. A pick is only an index into the current page, so a pick that arrives
+		/// before the previous option's handler has moved the page on this peer waits for it.
+		/// </summary>
+		public Task? lastOptionTask;
+	}
+
 	private readonly INetGameService _netService;
 
 	private readonly RunLocationTargetedMessageBuffer _messageBuffer;
@@ -25,7 +36,10 @@ public class EventSynchronizer : IDisposable
 
 	private readonly ulong _localPlayerId;
 
-	private readonly List<EventModel> _events = new List<EventModel>();
+	/// <summary>
+	/// Each player's event and option state, indexed by player slot.
+	/// </summary>
+	private readonly List<PlayerEventState> _playerEvents = new List<PlayerEventState>();
 
 	/// <summary>
 	/// The canonical event we are currently in the middle of.
@@ -60,7 +74,7 @@ public class EventSynchronizer : IDisposable
 
 	private readonly Logger _logger = new Logger("EventSynchronizer", LogType.GameSync);
 
-	public IReadOnlyList<EventModel> Events => _events;
+	public IEnumerable<EventModel> Events => _playerEvents.Select((PlayerEventState s) => s.eventModel);
 
 	public bool IsShared => (_canonicalEvent ?? throw new InvalidOperationException("Event is not in progress!")).IsShared;
 
@@ -102,26 +116,30 @@ public class EventSynchronizer : IDisposable
 		{
 			_playerVotes.Add(null);
 		}
-		foreach (EventModel @event in _events)
+		foreach (PlayerEventState playerEvent in _playerEvents)
 		{
-			if (!@event.IsFinished)
+			EventModel eventModel = playerEvent.eventModel;
+			if (!eventModel.IsFinished)
 			{
-				_logger.Warn($"Beginning new event {canonicalEvent}, but event {@event} for player {@event.Owner.NetId} is not yet finished!");
-				@event.EnsureCleanup();
+				_logger.Warn($"Beginning new event {canonicalEvent}, but event {eventModel} for player {eventModel.Owner.NetId} is not yet finished!");
+				eventModel.EnsureCleanup();
 			}
 		}
-		_events.Clear();
+		_playerEvents.Clear();
 		_pendingOptionTasks.Clear();
 		ClearPlayerVotes();
 		_pageIndex = 0u;
 		_canonicalEvent = canonicalEvent;
 		foreach (Player player in _playerCollection.Players)
 		{
-			EventModel eventModel = canonicalEvent.ToMutable();
-			debugOnStart?.Invoke(eventModel);
-			_events.Add(eventModel);
-			TaskHelper.RunSafely(eventModel.BeginEvent(player, _combatSynchronizer, isPrefinished));
-			_logger.VeryDebug($"Event {eventModel.Id} began for player {player.NetId} with options: {string.Join(",", eventModel.CurrentOptions)}");
+			EventModel eventModel2 = canonicalEvent.ToMutable();
+			debugOnStart?.Invoke(eventModel2);
+			_playerEvents.Add(new PlayerEventState
+			{
+				eventModel = eventModel2
+			});
+			TaskHelper.RunSafely(eventModel2.BeginEvent(player, _combatSynchronizer, isPrefinished));
+			_logger.VeryDebug($"Event {eventModel2.Id} began for player {player.NetId} with options: {string.Join(",", eventModel2.CurrentOptions)}");
 		}
 	}
 
@@ -272,23 +290,68 @@ public class EventSynchronizer : IDisposable
 	}
 
 	/// <summary>
-	/// Executes the given event option for a given player.
+	/// Executes the given event option for a given player, once their previous option has finished.
 	/// </summary>
 	private void ChooseOptionForEvent(Player player, int optionIndex)
 	{
-		EventModel eventForPlayer = GetEventForPlayer(player);
-		if (eventForPlayer.IsFinished)
+		PlayerEventState playerEventState = GetPlayerEventState(player);
+		EventModel eventModel = playerEventState.eventModel;
+		Task lastOptionTask = playerEventState.lastOptionTask;
+		if (lastOptionTask != null && !lastOptionTask.IsCompleted)
 		{
-			throw new InvalidOperationException($"Option chosen for player {player} on {eventForPlayer}, but it is already finished!");
+			_logger.Debug($"Option index {optionIndex} for player {player.NetId} in event {eventModel.Id} waits for their previous option to finish");
+			Task optionTask = TaskHelper.RunSafely(ChooseOptionAfter(lastOptionTask, player, eventModel, optionIndex));
+			TrackOptionTask(playerEventState, optionTask);
 		}
-		if (optionIndex >= eventForPlayer.CurrentOptions.Count)
+		else
 		{
-			throw new InvalidOperationException($"Player {player.NetId} attempted to choose option index {optionIndex} in event {eventForPlayer.Id}, but there were only {eventForPlayer.CurrentOptions.Count} options available!");
+			EventOption chosenOption = GetChosenOption(player, eventModel, optionIndex);
+			Task optionTask2 = TaskHelper.RunSafely(ChooseOrFinish(eventModel, chosenOption));
+			TrackOptionTask(playerEventState, optionTask2);
+			SaveEventOptionToHistory(player, chosenOption);
 		}
-		_logger.Debug($"Option index {optionIndex} chosen for player {player.NetId} in event {eventForPlayer.Id}. Choice key: {eventForPlayer.CurrentOptions[optionIndex].TextKey}");
-		EventOption option = eventForPlayer.CurrentOptions[optionIndex];
-		_pendingOptionTasks.Add(TaskHelper.RunSafely(ChooseOrFinish(eventForPlayer, option)));
-		SaveEventOptionToHistory(player, option);
+	}
+
+	private void TrackOptionTask(PlayerEventState state, Task optionTask)
+	{
+		state.lastOptionTask = optionTask;
+		_pendingOptionTasks.Add(optionTask);
+	}
+
+	private async Task ChooseOptionAfter(Task previousTask, Player player, EventModel eventModel, int optionIndex)
+	{
+		try
+		{
+			await previousTask;
+		}
+		catch (Exception)
+		{
+		}
+		if (GetEventForPlayer(player) != eventModel)
+		{
+			_logger.Warn($"Dropping option index {optionIndex} for player {player.NetId} in event {eventModel.Id}: a new event began while it waited");
+		}
+		else
+		{
+			EventOption chosenOption = GetChosenOption(player, eventModel, optionIndex);
+			Task task = ChooseOrFinish(eventModel, chosenOption);
+			SaveEventOptionToHistory(player, chosenOption);
+			await task;
+		}
+	}
+
+	private EventOption GetChosenOption(Player player, EventModel eventModel, int optionIndex)
+	{
+		if (eventModel.IsFinished)
+		{
+			throw new InvalidOperationException($"Option chosen for player {player} on {eventModel}, but it is already finished!");
+		}
+		if (optionIndex >= eventModel.CurrentOptions.Count)
+		{
+			throw new InvalidOperationException($"Player {player.NetId} attempted to choose option index {optionIndex} in event {eventModel.Id}, but there were only {eventModel.CurrentOptions.Count} options available!");
+		}
+		_logger.Debug($"Option index {optionIndex} chosen for player {player.NetId} in event {eventModel.Id}. Choice key: {eventModel.CurrentOptions[optionIndex].TextKey}");
+		return eventModel.CurrentOptions[optionIndex];
 	}
 
 	private static async Task ChooseOrFinish(EventModel eventModel, EventOption option)
@@ -345,15 +408,20 @@ public class EventSynchronizer : IDisposable
 
 	public EventModel GetEventForPlayer(Player player)
 	{
+		return GetPlayerEventState(player).eventModel;
+	}
+
+	private PlayerEventState GetPlayerEventState(Player player)
+	{
 		int playerSlotIndex = _playerCollection.GetPlayerSlotIndex(player);
-		return _events[playerSlotIndex];
+		return _playerEvents[playerSlotIndex];
 	}
 
 	public void ResumeEvents(AbstractRoom exitedRoom)
 	{
-		foreach (EventModel @event in _events)
+		foreach (PlayerEventState playerEvent in _playerEvents)
 		{
-			TaskHelper.RunSafely(@event.Resume(exitedRoom));
+			TaskHelper.RunSafely(playerEvent.eventModel.Resume(exitedRoom));
 		}
 	}
 

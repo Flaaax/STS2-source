@@ -71,6 +71,15 @@ public abstract class AbstractRoom
 	public abstract Task EnterInternal(IRunState? runState, bool isRestoringRoomStackBase);
 
 	/// <summary>
+	/// Called before this room is exited, while it is still the current room.
+	/// </summary>
+	/// <param name="runState">The state of the run that this room is being exited in.</param>
+	public virtual Task BeforeExit(IRunState? runState)
+	{
+		return Task.CompletedTask;
+	}
+
+	/// <summary>
 	/// Called when this room is being exited.
 	/// </summary>
 	/// <param name="runState">The state of the run that this room is being exited in.</param>

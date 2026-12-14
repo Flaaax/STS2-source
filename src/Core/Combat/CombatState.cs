@@ -414,7 +414,23 @@ public class CombatState : ICombatState, ICardScope
 
 	public Player? GetPlayer(ulong playerId)
 	{
-		return Players.FirstOrDefault((Player p) => p.NetId == playerId);
+		foreach (Creature ally in _allies)
+		{
+			Player? player = ally.Player;
+			if (player != null && player.NetId == playerId)
+			{
+				return ally.Player;
+			}
+		}
+		foreach (Creature enemy in _enemies)
+		{
+			Player? player2 = enemy.Player;
+			if (player2 != null && player2.NetId == playerId)
+			{
+				return enemy.Player;
+			}
+		}
+		return null;
 	}
 
 	/// <summary>

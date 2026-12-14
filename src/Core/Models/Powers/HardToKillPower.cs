@@ -12,7 +12,7 @@ public sealed class HardToKillPower : PowerModel
 
 	public override PowerStackType StackType => PowerStackType.Counter;
 
-	public override decimal ModifyHpLostBeforeOstyLate(Creature target, decimal amount, ValueProp props, Creature? dealer, CardModel? cardSource)
+	public override decimal ModifyHpLostBeforeOstyLate(Creature target, decimal amount, ValueProp props, Creature? dealer, CardModel? cardSource, DamagePreviewTiming timing)
 	{
 		if (target != base.Owner)
 		{

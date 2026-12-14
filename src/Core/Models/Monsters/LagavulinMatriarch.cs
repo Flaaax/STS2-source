@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using System.Threading.Tasks;
 using Godot;
 using MegaCrit.Sts2.Core.Animation;
@@ -12,6 +13,7 @@ using MegaCrit.Sts2.Core.Helpers;
 using MegaCrit.Sts2.Core.Models.Powers;
 using MegaCrit.Sts2.Core.MonsterMoves.Intents;
 using MegaCrit.Sts2.Core.MonsterMoves.MonsterMoveStateMachine;
+using MegaCrit.Sts2.Core.Nodes.Audio;
 using MegaCrit.Sts2.Core.Nodes.Combat;
 using MegaCrit.Sts2.Core.Nodes.Vfx;
 using MegaCrit.Sts2.Core.ValueProps;
@@ -47,6 +49,8 @@ public sealed class LagavulinMatriarch : MonsterModel
 	private bool _isShellAwake;
 
 	private NSleepingVfx? _sleepingVfx;
+
+	public override IEnumerable<string> AssetPaths => base.AssetPaths.Concat(NSleepingVfx.AssetPaths);
 
 	public override int MinInitialHp => AscensionHelper.GetValueIfAscension(AscensionLevel.ToughEnemies, 233, 222) + (AscensionHelper.IsDread() ? 22 : 0);
 
@@ -168,6 +172,7 @@ public sealed class LagavulinMatriarch : MonsterModel
 		base.Creature.GetCreatureNode()?.SpineAnimation.SetAnimation("_tracks/eyes_dead", loop: false, 1);
 		SleepingVfx?.Stop();
 		SleepingVfx = null;
+		NRunMusicController.Instance?.UpdateMusicParameter("lagavulin_progress", 5f);
 		return Task.CompletedTask;
 	}
 

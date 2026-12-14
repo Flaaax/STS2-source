@@ -29,7 +29,7 @@ public sealed class RhythmStrike : CardModel
 		new DamageVar(4m, ValueProp.Move),
 		new CalculationBaseVar(1m),
 		new CalculationExtraVar(1m),
-		new CalculatedHitCountVar("CalculatedHits").WithMultiplier((CardModel card, Creature? _) => MelodyCmd.MelodiesThisTurn(card.Owner))
+		new CalculatedHitCountVar("CalculatedHits").WithMultiplier((CardModel card, Creature? _) => MelodyCmd.MelodyCount(card.Owner))
 	});
 
 	public RhythmStrike()

@@ -22,6 +22,12 @@ public partial class NHotkeyManager : Node
 	/// </summary>
 	private readonly record struct Binding(long Sequence, Node Owner, Action Action);
 
+	/// <summary>
+	/// <see cref="P:MegaCrit.Sts2.Core.ControllerInput.MegaInput.AllInputs" /> built once. That property returns a new string array on every read, and each
+	/// string turns back into a new StringName when checked against an input event.
+	/// </summary>
+	private static readonly StringName[] _allInputs = Array.ConvertAll(MegaInput.AllInputs, (string input) => new StringName(input));
+
 	private readonly Dictionary<StringName, List<Binding>> _hotkeyPressedBindings = new Dictionary<StringName, List<Binding>>();
 
 	private readonly Dictionary<StringName, List<Binding>> _hotkeyReleasedBindings = new Dictionary<StringName, List<Binding>>();
@@ -311,10 +317,10 @@ public partial class NHotkeyManager : Node
 		{
 			return;
 		}
-		string[] allInputs = MegaInput.AllInputs;
-		foreach (string text in allInputs)
+		StringName[] allInputs = _allInputs;
+		foreach (StringName action in allInputs)
 		{
-			if (inputEvent.IsActionPressed(text) || inputEvent.IsActionReleased(text))
+			if (inputEvent.IsActionPressed(action) || inputEvent.IsActionReleased(action))
 			{
 				viewport?.SetInputAsHandled();
 				break;

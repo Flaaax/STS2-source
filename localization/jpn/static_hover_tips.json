@@ -51,6 +51,8 @@
   "LINKED_REWARDS.title": "リンク報酬",
   "MAP.description": "現在いる層のマップを確認する。",
   "MAP.title": "マップ{Hotkey:choose(None):| ({})}",
+  "MELODY.description": "「ワー」「チョ」「キ」いずれかのカードをプレイすると、ターン終了時まで演奏する。",
+  "MELODY.title": "旋律",
   "MONEY_POUCH.description": "所持しているゴールドの量。ゴールドはスパイア内での通貨だ。",
   "MONEY_POUCH.title": "ゴールド",
   "NETWORK_PROBLEM_CLIENT.description": "ホスト([gold]{Player}[/gold])との通信状態が不安定だ。\nあなた、またはホストのネットワーク環境に問題がある可能性がある。",

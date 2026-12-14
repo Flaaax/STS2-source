@@ -26,7 +26,7 @@ public sealed class BlossomShot : CardModel
 
 	protected override bool ShouldGlowRedInternal => !ArrowCmd.PlayerHasAnyArrows(base.Owner);
 
-	protected override IEnumerable<DynamicVar> CanonicalVars => new global::_003C_003Ez__ReadOnlySingleElementList<DynamicVar>(new DamageVar(11m, ValueProp.Move | ValueProp.FromArrow));
+	protected override IEnumerable<DynamicVar> CanonicalVars => new global::_003C_003Ez__ReadOnlySingleElementList<DynamicVar>(new DamageVar(14m, ValueProp.Move | ValueProp.FromArrow));
 
 	public BlossomShot()
 		: base(2, CardType.Attack, CardRarity.Uncommon, TargetType.AnyEnemy)
@@ -54,6 +54,6 @@ public sealed class BlossomShot : CardModel
 
 	protected override void OnUpgrade()
 	{
-		base.DynamicVars.Damage.UpgradeValueBy(3m);
+		base.DynamicVars.Damage.UpgradeValueBy(4m);
 	}
 }

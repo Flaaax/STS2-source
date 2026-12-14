@@ -22,7 +22,7 @@ public sealed class TrickShot : CardModel
 
 	protected override IEnumerable<DynamicVar> CanonicalVars => new global::_003C_003Ez__ReadOnlyArray<DynamicVar>(new DynamicVar[2]
 	{
-		new DamageVar(12m, ValueProp.Move | ValueProp.FromArrow),
+		new DamageVar(13m, ValueProp.Move | ValueProp.FromArrow),
 		new CardsVar(2)
 	});
 

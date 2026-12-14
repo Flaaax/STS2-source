@@ -52,6 +52,8 @@ public sealed class KinPriest : MonsterModel
 
 	public override string DeathSfx => "event:/sfx/enemy/enemy_attacks/the_kin_priest/the_kin_priest_die";
 
+	public override IEnumerable<string> AssetPaths => base.AssetPaths.Concat(NKinPriestGrenadeVfx.AssetPaths);
+
 	public override int MinInitialHp => AscensionHelper.GetValueIfAscension(AscensionLevel.ToughEnemies, 199, 190);
 
 	public override int MaxInitialHp => MinInitialHp;

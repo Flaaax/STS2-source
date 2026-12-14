@@ -13,43 +13,24 @@ namespace MegaCrit.Sts2.Core.Models.Powers;
 
 public sealed class YahPower : PowerModel
 {
-	private class Data
-	{
-		public bool triggeredThisTurn;
-	}
-
 	public override PowerType Type => PowerType.Buff;
 
 	public override PowerStackType StackType => PowerStackType.Counter;
 
 	protected override IEnumerable<IHoverTip> ExtraHoverTips => new global::_003C_003Ez__ReadOnlySingleElementList<IHoverTip>(HoverTipFactory.ForEnergy(this));
 
-	protected override object InitInternalData()
-	{
-		return new Data();
-	}
-
 	public override async Task AfterArrowDislodged(ImpaledPower power, ArrowSlot arrow, PlayerChoiceContext context, CardModel? source)
 	{
 		if (arrow.owner.Creature == base.Owner)
 		{
-			Data internalData = GetInternalData<Data>();
-			if (!internalData.triggeredThisTurn)
-			{
-				internalData.triggeredThisTurn = true;
-				Flash();
-				await PlayerCmd.GainEnergy(base.Amount, base.Owner.Player);
-			}
+			Flash();
+			await PlayerCmd.GainEnergy(base.Amount, base.Owner.Player);
 		}
 	}
 
 	public override Task BeforeSideTurnStart(PlayerChoiceContext choiceContext, CombatSide side, IReadOnlyList<Creature> participants, ICombatState combatState)
 	{
-		if (!participants.Contains(base.Owner))
-		{
-			return Task.CompletedTask;
-		}
-		GetInternalData<Data>().triggeredThisTurn = false;
+		participants.Contains(base.Owner);
 		return Task.CompletedTask;
 	}
 }

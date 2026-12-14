@@ -65,10 +65,10 @@ public partial class NCharacterStats : Node
 		LocString locString = new LocString("stats_screen", "ENTRY_CHAR_PLAYTIME.top");
 		locString.Add("Playtime", TimeFormatting.Format(_characterStats.Playtime));
 		_playtimeEntry.SetTopText(locString.GetFormattedText());
-		if (_characterStats.FastestWinTime >= 0)
+		if (_characterStats.StandardStats.FastestWinTime >= 0)
 		{
 			locString = new LocString("stats_screen", "ENTRY_CHAR_PLAYTIME.bottom");
-			locString.Add("FastestWin", TimeFormatting.Format(_characterStats.FastestWinTime));
+			locString.Add("FastestWin", TimeFormatting.Format(_characterStats.StandardStats.FastestWinTime));
 			_playtimeEntry.SetBottomText(locString.GetFormattedText());
 		}
 		locString = new LocString("stats_screen", "ENTRY_CHAR_WIN_LOSS.top");
@@ -78,14 +78,14 @@ public partial class NCharacterStats : Node
 			_winLossEntry.SetTopText("[red]" + locString.GetFormattedText() + "[/red]");
 		}
 		locString = new LocString("stats_screen", "ENTRY_CHAR_WIN_LOSS.bottom");
-		locString.Add("Wins", _characterStats.TotalWins);
-		locString.Add("Losses", _characterStats.TotalLosses);
+		locString.Add("Wins", _characterStats.StandardStats.TotalWins);
+		locString.Add("Losses", _characterStats.StandardStats.TotalLosses);
 		_winLossEntry.SetBottomText(locString.GetFormattedText());
 		locString = new LocString("stats_screen", "ENTRY_CHAR_STREAK.top");
-		locString.Add("Amount", _characterStats.CurrentWinStreak);
+		locString.Add("Amount", _characterStats.StandardStats.CurrentWinStreak);
 		_streakEntry.SetTopText(locString.GetFormattedText());
 		locString = new LocString("stats_screen", "ENTRY_CHAR_STREAK.bottom");
-		locString.Add("Amount", _characterStats.BestWinStreak);
+		locString.Add("Amount", _characterStats.StandardStats.BestWinStreak);
 		_streakEntry.SetBottomText(locString.GetFormattedText());
 	}
 

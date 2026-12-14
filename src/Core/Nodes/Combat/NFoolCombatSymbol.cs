@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using Godot;
 using MegaCrit.Sts2.Core.Assets;
 using MegaCrit.Sts2.Core.Entities.Cards;
@@ -18,6 +19,12 @@ namespace MegaCrit.Sts2.Core.Nodes.Combat;
 public partial class NFoolCombatSymbol : NClickableControl
 {
 	private static readonly string _scenePath = SceneHelper.GetScenePath("combat/fool_combat_symbol");
+
+	private const string _wahTexturePath = "res://images/packed/fool/symbol_wah.png";
+
+	private const string _choTexturePath = "res://images/packed/fool/symbol_cho.png";
+
+	private const string _kiTexturePath = "res://images/packed/fool/symbol_ki.png";
 
 	private TextureRect _symbol;
 
@@ -40,6 +47,8 @@ public partial class NFoolCombatSymbol : NClickableControl
 	private LocString Title => new LocString("static_hover_tips", symbolType.ToString().ToUpperInvariant() + "_MELODY.title");
 
 	private LocString Description => new LocString("static_hover_tips", symbolType.ToString().ToUpperInvariant() + "_MELODY.description");
+
+	public static IEnumerable<string> AssetPaths => new global::_003C_003Ez__ReadOnlyArray<string>(new string[4] { _scenePath, "res://images/packed/fool/symbol_wah.png", "res://images/packed/fool/symbol_cho.png", "res://images/packed/fool/symbol_ki.png" });
 
 	public static NFoolCombatSymbol Create(CardTag melodyTag)
 	{
@@ -65,23 +74,33 @@ public partial class NFoolCombatSymbol : NClickableControl
 
 	private void SetVisualsAndHoverTip()
 	{
-		switch (symbolType)
+		_symbol.Texture = GetSymbolTexture(symbolType);
+		_glow.Modulate = GetGlowColor(symbolType);
+	}
+
+	private static Texture2D GetSymbolTexture(CardTag melodyTag)
+	{
+		return melodyTag switch
 		{
-		case CardTag.Wah:
-			_symbol.Texture = GD.Load<Texture2D>("res://images/packed/fool/symbol_wah.png");
-			_glow.Modulate = new Color("FF009980");
-			break;
-		case CardTag.Cho:
-			_symbol.Texture = GD.Load<Texture2D>("res://images/packed/fool/symbol_cho.png");
-			_glow.Modulate = new Color("0048FFC0");
-			break;
-		case CardTag.Ki:
-			_symbol.Texture = GD.Load<Texture2D>("res://images/packed/fool/symbol_ki.png");
-			_glow.Modulate = new Color("FF770080");
-			break;
-		default:
-			throw new InvalidOperationException("Invalid Card Tag for the fool song symbol");
-		}
+			CardTag.Wah => GD.Load<Texture2D>("res://images/packed/fool/symbol_wah.png"), 
+			CardTag.Cho => GD.Load<Texture2D>("res://images/packed/fool/symbol_cho.png"), 
+			CardTag.Ki => GD.Load<Texture2D>("res://images/packed/fool/symbol_ki.png"), 
+			_ => throw new InvalidOperationException($"{melodyTag} is not a valid Melodies card tag"), 
+		};
+	}
+
+	/// <summary>
+	/// Gets the glow color rendered behind the Melody symbol.
+	/// </summary>
+	private static Color GetGlowColor(CardTag melodyTag)
+	{
+		return melodyTag switch
+		{
+			CardTag.Wah => new Color("FF005C40"), 
+			CardTag.Cho => new Color("00009940"), 
+			CardTag.Ki => new Color("FF000040"), 
+			_ => throw new InvalidOperationException($"{melodyTag} is not a valid Melodies card tag"), 
+		};
 	}
 
 	protected override void OnFocus()

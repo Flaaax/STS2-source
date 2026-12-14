@@ -133,10 +133,11 @@ public partial class NGeneralStatsGrid : Control
 		locString = new LocString("stats_screen", "ENTRY_PLAYTIME.top");
 		locString.Add("Playtime", TimeFormatting.Format(progressSave.TotalPlaytime));
 		_playtimeEntry.SetTopText(locString.GetFormattedText());
-		if (progressSave.Wins > 0)
+		if (progressSave.CharacterStats.Sum<KeyValuePair<ModelId, CharacterStats>>((KeyValuePair<ModelId, CharacterStats> p) => p.Value.StandardStats.TotalWins) > 0)
 		{
 			locString = new LocString("stats_screen", "ENTRY_PLAYTIME.bottom");
-			locString.Add("FastestWin", TimeFormatting.Format(progressSave.FastestVictory));
+			long num = progressSave.CharacterStats.Values.Select((CharacterStats c) => (c.StandardStats.FastestWinTime != -1) ? c.StandardStats.FastestWinTime : 999999999).Min();
+			locString.Add("FastestWin", TimeFormatting.Format(num));
 			_playtimeEntry.SetBottomText(locString.GetFormattedText());
 		}
 		locString = new LocString("stats_screen", "ENTRY_CARDS.top");
@@ -153,8 +154,8 @@ public partial class NGeneralStatsGrid : Control
 			_winLossEntry.SetTopText(locString.GetFormattedText() ?? "");
 		}
 		locString = new LocString("stats_screen", "ENTRY_WIN_LOSS.bottom");
-		locString.Add("Wins", progressSave.Wins);
-		locString.Add("Losses", progressSave.Losses);
+		locString.Add("Wins", progressSave.GetTotalNumberOfWins());
+		locString.Add("Losses", progressSave.GetTotalNumberOfLosses());
 		_winLossEntry.SetBottomText(locString.GetFormattedText());
 		locString = new LocString("stats_screen", "ENTRY_MONSTER.top");
 		locString.Add("Amount", StringHelper.Radix(instance.GetTotalKills()));
@@ -164,7 +165,7 @@ public partial class NGeneralStatsGrid : Control
 		_monsterEntry.SetBottomText(locString.GetFormattedText() ?? "");
 		HashSet<ModelId> hashSet = ModelDb.AllEvents.Select((EventModel e) => e.Id).ToHashSet();
 		int numerator3 = progressSave.DiscoveredEvents.Intersect(hashSet).Count();
-		int num = progressSave.DiscoveredEvents.Except(hashSet).Count();
+		int num2 = progressSave.DiscoveredEvents.Except(hashSet).Count();
 		locString = new LocString("stats_screen", "ENTRY_RELIC.top");
 		locString.Add("Amount", StringHelper.RatioFormat(instance.GetTotalUnlockedRelics(), SaveManager.GetUnlockableRelicCount()));
 		_relicEntry.SetTopText(locString.GetFormattedText() ?? "");
@@ -184,7 +185,8 @@ public partial class NGeneralStatsGrid : Control
 		locString.Add("Amount", StringHelper.RatioFormat(numerator3, hashSet.Count));
 		_eventsEntry.SetBottomText(locString.GetFormattedText());
 		locString = new LocString("stats_screen", "ENTRY_STREAK.top");
-		locString.Add("Amount", progressSave.BestWinStreak);
+		long num3 = progressSave.CharacterStats.Values.Select((CharacterStats c) => c.StandardStats.BestWinStreak).DefaultIfEmpty().Max();
+		locString.Add("Amount", num3);
 		_streakEntry.SetTopText(locString.GetFormattedText());
 		if (aggregateAscensionProgress > 999999999)
 		{

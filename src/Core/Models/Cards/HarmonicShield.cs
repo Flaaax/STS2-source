@@ -12,6 +12,8 @@ namespace MegaCrit.Sts2.Core.Models.Cards;
 
 public sealed class HarmonicShield : CardModel
 {
+	private const string _calculatedBlockGainsKey = "CalculatedBlockGains";
+
 	public override bool GainsBlock => true;
 
 	protected override IEnumerable<IHoverTip> ExtraHoverTips => new global::_003C_003Ez__ReadOnlyArray<IHoverTip>(new IHoverTip[3]
@@ -21,11 +23,12 @@ public sealed class HarmonicShield : CardModel
 		HoverTipFactory.Static(StaticHoverTip.KiMelody)
 	});
 
-	protected override IEnumerable<DynamicVar> CanonicalVars => new global::_003C_003Ez__ReadOnlyArray<DynamicVar>(new DynamicVar[3]
+	protected override IEnumerable<DynamicVar> CanonicalVars => new global::_003C_003Ez__ReadOnlyArray<DynamicVar>(new DynamicVar[4]
 	{
-		new CalculationBaseVar(4m),
-		new CalculationExtraVar(4m),
-		new CalculatedBlockVar(ValueProp.Move).WithMultiplier((CardModel card, Creature? _) => MelodyCmd.MelodiesThisTurn(card.Owner))
+		new BlockVar(5m, ValueProp.Move),
+		new CalculationBaseVar(1m),
+		new CalculationExtraVar(1m),
+		new CalculatedVar("CalculatedBlockGains").WithMultiplier((CardModel card, Creature? _) => MelodyCmd.MelodyCount(card.Owner))
 	});
 
 	public HarmonicShield()
@@ -36,12 +39,15 @@ public sealed class HarmonicShield : CardModel
 	protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
 	{
 		await CreatureCmd.TriggerAnim(base.Owner.Creature, "Cast", base.Owner.Character.CastAnimDelay);
-		await CreatureCmd.GainBlock(base.Owner.Creature, base.DynamicVars.CalculatedBlock.Calculate(base.Owner.Creature), base.DynamicVars.CalculatedBlock.Props, cardPlay);
+		int blockGains = (int)((CalculatedVar)base.DynamicVars["CalculatedBlockGains"]).Calculate(base.Owner.Creature);
+		for (int i = 0; i < blockGains; i++)
+		{
+			await CreatureCmd.GainBlock(base.Owner.Creature, base.DynamicVars.Block, cardPlay);
+		}
 	}
 
 	protected override void OnUpgrade()
 	{
-		base.DynamicVars.CalculationBase.UpgradeValueBy(2m);
-		base.DynamicVars.CalculationExtra.UpgradeValueBy(2m);
+		base.DynamicVars.Block.UpgradeValueBy(2m);
 	}
 }

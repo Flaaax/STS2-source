@@ -185,7 +185,7 @@ public partial class NCardFlyVfx : Node2D
 			{
 				num2 -= node2D.Rotation;
 			}
-			_card.Rotation = Mathf.LerpAngle(_card.Rotation, num2, num * 12f);
+			_card.Rotation = Mathf.LerpAngle(_card.Rotation, num2, Mathf.Clamp(num * 12f, 0f, 1f));
 			_card.Body.Modulate = Colors.White.Lerp(Colors.Black, Mathf.Clamp(time * 3f / _duration, 0f, 1f));
 			_card.Body.Scale = Vector2.One * Mathf.Lerp(1f, 0.1f, Mathf.Clamp(time * 3f / _duration, 0f, 1f));
 		}

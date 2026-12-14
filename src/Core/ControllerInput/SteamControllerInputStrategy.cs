@@ -672,7 +672,7 @@ public class SteamControllerInputStrategy : IControllerInputStrategy
 
 	private double _nextControllerCheckTime;
 
-	private readonly Dictionary<StringName, InputDigitalActionHandle_t> _digitalActionHandleCache = new Dictionary<StringName, InputDigitalActionHandle_t>();
+	private readonly Dictionary<string, InputDigitalActionHandle_t> _digitalActionHandleCache = new Dictionary<string, InputDigitalActionHandle_t>();
 
 	private bool _attemptedHandleCacheRebuild;
 
@@ -1063,15 +1063,14 @@ public class SteamControllerInputStrategy : IControllerInputStrategy
 		}
 		foreach (string key in _controllerConfig.SteamInputControllerMap.Keys)
 		{
-			StringName stringName = key;
 			try
 			{
-				InputDigitalActionHandle_t digitalActionHandle = SteamInput.GetDigitalActionHandle(stringName);
-				_digitalActionHandleCache[stringName] = digitalActionHandle;
+				InputDigitalActionHandle_t digitalActionHandle = SteamInput.GetDigitalActionHandle(key);
+				_digitalActionHandleCache[key] = digitalActionHandle;
 			}
 			catch (InvalidOperationException ex)
 			{
-				Log.Error($"Failed to cache digital action handle for {stringName}: {ex.Message}");
+				Log.Error("Failed to cache digital action handle for " + key + ": " + ex.Message);
 			}
 		}
 	}

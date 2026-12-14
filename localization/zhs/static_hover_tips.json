@@ -51,6 +51,8 @@
   "LINKED_REWARDS.title": "相连奖励",
   "MAP.description": "检视当前阶段的地图。",
   "MAP.title": "地图{Hotkey:choose(None):|（{}）}",
+  "MELODY.description": "打出“哇”、“啾”或“叽”卡牌时，在本回合中激活。",
+  "MELODY.title": "旋律",
   "MONEY_POUCH.description": "你所拥有的金币数。它是高塔中的货币。",
   "MONEY_POUCH.title": "金币",
   "NETWORK_PROBLEM_CLIENT.description": "你和房主（[gold]{Player}[/gold]）的连接状态不佳。\n可能是你或对方的网络存在问题。",

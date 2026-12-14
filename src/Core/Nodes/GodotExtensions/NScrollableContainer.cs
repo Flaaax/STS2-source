@@ -260,7 +260,7 @@ public partial class NScrollableContainer : Control
 		if (!Mathf.IsEqualApprox(_content.Position.Y, num))
 		{
 			float a = Mathf.Sign(_content.Position.Y - num);
-			float num2 = Mathf.Lerp(_content.Position.Y, num, (float)delta * 15f);
+			float num2 = Mathf.Lerp(_content.Position.Y, num, Mathf.Clamp((float)delta * 15f, 0f, 1f));
 			float b = Mathf.Sign(num2 - num);
 			if (Math.Abs(num2 - num) < 0.5f || !Mathf.IsEqualApprox(a, b))
 			{
@@ -283,11 +283,11 @@ public partial class NScrollableContainer : Control
 		{
 			if (_targetDragPosY < Mathf.Min(ScrollLimitBottom, 0f))
 			{
-				_targetDragPosY = Mathf.Lerp(_targetDragPosY, ScrollLimitBottom, (float)delta * 12f);
+				_targetDragPosY = Mathf.Lerp(_targetDragPosY, ScrollLimitBottom, Mathf.Clamp((float)delta * 12f, 0f, 1f));
 			}
 			else if (_targetDragPosY > Mathf.Max(ScrollLimitBottom, 0f))
 			{
-				_targetDragPosY = Mathf.Lerp(_targetDragPosY, 0f, (float)delta * 12f);
+				_targetDragPosY = Mathf.Lerp(_targetDragPosY, 0f, Mathf.Clamp((float)delta * 12f, 0f, 1f));
 			}
 		}
 	}

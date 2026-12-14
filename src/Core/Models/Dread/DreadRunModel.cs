@@ -77,11 +77,11 @@ public sealed class DreadRunModel : RunModel
 	private void ApplyCurrentDominion()
 	{
 		ActModel actModel = base.RunState.Acts[base.RunState.CurrentActIndex];
-		EncounterModel encounterModel = actModel.SecondBossEncounter ?? actModel.BossEncounter;
-		DominionModel dominion = encounterModel.GetDominion();
+		EncounterModel dominionBossEncounter = actModel.DominionBossEncounter;
+		DominionModel dominion = dominionBossEncounter.GetDominion();
 		if (dominion == null)
 		{
-			Log.Error($"Entered act {actModel} (index {base.RunState.CurrentActIndex}) with boss {encounterModel} which doesn't have any dominion set!");
+			Log.Error($"Entered act {actModel} (index {base.RunState.CurrentActIndex}) with boss {dominionBossEncounter} which doesn't have any dominion set!");
 		}
 		Log.Info($"Setting dominion to {dominion}");
 		base.RunState.SetDominion(dominion);

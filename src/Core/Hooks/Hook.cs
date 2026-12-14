@@ -1294,8 +1294,10 @@ public static class Hook
 
 	/// <summary>
 	/// See <see cref="M:MegaCrit.Sts2.Core.Models.AbstractModel.BeforeSideTurnEnd(MegaCrit.Sts2.Core.GameActions.Multiplayer.PlayerChoiceContext,MegaCrit.Sts2.Core.Combat.CombatSide,System.Collections.Generic.IEnumerable{MegaCrit.Sts2.Core.Entities.Creatures.Creature})" />.
+	/// beforeWaitingForChoices is called once every hook has started, before waiting for them to finish. The player
+	/// turn end uses it to release the hook actions it held while the hooks started.
 	/// </summary>
-	public static async Task BeforeSideTurnEnd(ICombatState combatState, CombatSide side, IEnumerable<Creature> participants)
+	public static async Task BeforeSideTurnEnd(ICombatState combatState, CombatSide side, IEnumerable<Creature> participants, Action? beforeWaitingForChoices = null)
 	{
 		ulong? netId = LocalContext.NetId;
 		if (!netId.HasValue)
@@ -1324,6 +1326,7 @@ public static class Hook
 			await playerChoiceContext.AssignTaskAndWaitForPauseOrCompletion(task3);
 			tasksToAwait.Add(playerChoiceContext.WaitForCompletion());
 		}
+		beforeWaitingForChoices?.Invoke();
 		await Task.WhenAll(tasksToAwait);
 	}
 
@@ -1787,9 +1790,9 @@ public static class Hook
 	/// In CreatureCmd.Damage the two phases are invoked separately because damage redirection (Osty) sits between them
 	/// and may change the target. Callers that have no redirection step (e.g. damage previews) should pass
 	/// <see cref="F:MegaCrit.Sts2.Core.Hooks.HpLossHookPhase.All" />.
-	/// See <see cref="M:MegaCrit.Sts2.Core.Models.AbstractModel.ModifyHpLostBeforeOsty(MegaCrit.Sts2.Core.Entities.Creatures.Creature,System.Decimal,MegaCrit.Sts2.Core.ValueProps.ValueProp,MegaCrit.Sts2.Core.Entities.Creatures.Creature,MegaCrit.Sts2.Core.Models.CardModel)" /> and <see cref="M:MegaCrit.Sts2.Core.Models.AbstractModel.ModifyHpLostAfterOsty(MegaCrit.Sts2.Core.Entities.Creatures.Creature,System.Decimal,MegaCrit.Sts2.Core.ValueProps.ValueProp,MegaCrit.Sts2.Core.Entities.Creatures.Creature,MegaCrit.Sts2.Core.Models.CardModel)" />.
+	/// See <see cref="M:MegaCrit.Sts2.Core.Models.AbstractModel.ModifyHpLostBeforeOsty(MegaCrit.Sts2.Core.Entities.Creatures.Creature,System.Decimal,MegaCrit.Sts2.Core.ValueProps.ValueProp,MegaCrit.Sts2.Core.Entities.Creatures.Creature,MegaCrit.Sts2.Core.Models.CardModel,MegaCrit.Sts2.Core.Entities.Creatures.DamagePreviewTiming)" /> and <see cref="M:MegaCrit.Sts2.Core.Models.AbstractModel.ModifyHpLostAfterOsty(MegaCrit.Sts2.Core.Entities.Creatures.Creature,System.Decimal,MegaCrit.Sts2.Core.ValueProps.ValueProp,MegaCrit.Sts2.Core.Entities.Creatures.Creature,MegaCrit.Sts2.Core.Models.CardModel,MegaCrit.Sts2.Core.Entities.Creatures.DamagePreviewTiming)" />.
 	/// </summary>
-	public static decimal ModifyHpLost(IRunState runState, ICombatState? combatState, Creature target, decimal amount, ValueProp props, Creature? dealer, CardModel? cardSource, HpLossHookPhase phases, out IEnumerable<AbstractModel> modifiers)
+	public static decimal ModifyHpLost(IRunState runState, ICombatState? combatState, Creature target, decimal amount, ValueProp props, Creature? dealer, CardModel? cardSource, DamagePreviewTiming timing, HpLossHookPhase phases, out IEnumerable<AbstractModel> modifiers)
 	{
 		decimal num = amount;
 		List<AbstractModel> list = new List<AbstractModel>();
@@ -1798,7 +1801,7 @@ public static class Hook
 			foreach (AbstractModel item in runState.IterateHookListeners(combatState))
 			{
 				decimal d = num;
-				num = item.ModifyHpLostBeforeOsty(target, num, props, dealer, cardSource);
+				num = item.ModifyHpLostBeforeOsty(target, num, props, dealer, cardSource, timing);
 				if (decimal.Truncate(d) != decimal.Truncate(num))
 				{
 					list.Add(item);
@@ -1807,7 +1810,7 @@ public static class Hook
 			foreach (AbstractModel item2 in runState.IterateHookListeners(combatState))
 			{
 				decimal d2 = num;
-				num = item2.ModifyHpLostBeforeOstyLate(target, num, props, dealer, cardSource);
+				num = item2.ModifyHpLostBeforeOstyLate(target, num, props, dealer, cardSource, timing);
 				if (decimal.Truncate(d2) != decimal.Truncate(num))
 				{
 					list.Add(item2);
@@ -1819,7 +1822,7 @@ public static class Hook
 			foreach (AbstractModel item3 in runState.IterateHookListeners(combatState))
 			{
 				decimal d3 = num;
-				num = item3.ModifyHpLostAfterOsty(target, num, props, dealer, cardSource);
+				num = item3.ModifyHpLostAfterOsty(target, num, props, dealer, cardSource, timing);
 				if (decimal.Truncate(d3) != decimal.Truncate(num))
 				{
 					list.Add(item3);
@@ -1828,7 +1831,7 @@ public static class Hook
 			foreach (AbstractModel item4 in runState.IterateHookListeners(combatState))
 			{
 				decimal d4 = num;
-				num = item4.ModifyHpLostAfterOstyLate(target, num, props, dealer, cardSource);
+				num = item4.ModifyHpLostAfterOstyLate(target, num, props, dealer, cardSource, timing);
 				if (decimal.Truncate(d4) != decimal.Truncate(num))
 				{
 					list.Add(item4);

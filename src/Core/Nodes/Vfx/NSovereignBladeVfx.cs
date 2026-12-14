@@ -193,7 +193,7 @@ public partial class NSovereignBladeVfx : Node2D
 		_targetOrbitPosition = vector + Vector2.Up * (_spineNode.Scale.Y - 1f) * 100f;
 		if (!_isAttacking)
 		{
-			_spineNode.GlobalPosition = _spineNode.GlobalPosition.Lerp(_targetOrbitPosition, (float)delta * 7f);
+			_spineNode.GlobalPosition = _spineNode.GlobalPosition.Lerp(_targetOrbitPosition, Mathf.Clamp((float)delta * 7f, 0f, 1f));
 		}
 	}
 

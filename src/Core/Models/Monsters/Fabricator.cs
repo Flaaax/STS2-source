@@ -109,7 +109,7 @@ public sealed class Fabricator : MonsterModel
 
 	private async Task SpawnBot(IEnumerable<MonsterModel> options)
 	{
-		if (base.CombatState.IsLiveCombat())
+		if (base.CombatState.IsLiveCombat() && !base.Creature.IsDead)
 		{
 			List<MonsterModel> items = options.Where((MonsterModel m) => m != _lastSpawned).ToList();
 			Creature target = await CreatureCmd.Add((_lastSpawned = base.RunRng.MonsterAi.NextItem(items)).ToMutable(), base.CombatState, CombatSide.Enemy, base.CombatState.Encounter.GetNextSlot(base.CombatState));

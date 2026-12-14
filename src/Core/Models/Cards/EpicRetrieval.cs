@@ -16,13 +16,13 @@ namespace MegaCrit.Sts2.Core.Models.Cards;
 
 public sealed class EpicRetrieval : CardModel
 {
-	protected override IEnumerable<IHoverTip> ExtraHoverTips => new global::_003C_003Ez__ReadOnlyArray<IHoverTip>(new IHoverTip[2] { base.ArrowHoverTip, base.EnergyHoverTip });
+	protected override IEnumerable<IHoverTip> ExtraHoverTips => new global::_003C_003Ez__ReadOnlySingleElementList<IHoverTip>(base.ArrowHoverTip);
 
 	protected override bool ShouldGlowGoldInternal => base.CombatState?.HittableEnemies.Any(NextHitWillDislodgeArrowFrom) ?? false;
 
 	protected override IEnumerable<DynamicVar> CanonicalVars => new global::_003C_003Ez__ReadOnlyArray<DynamicVar>(new DynamicVar[2]
 	{
-		new DamageVar(15m, ValueProp.Move),
+		new DamageVar(16m, ValueProp.Move),
 		new EnergyVar(3)
 	});
 

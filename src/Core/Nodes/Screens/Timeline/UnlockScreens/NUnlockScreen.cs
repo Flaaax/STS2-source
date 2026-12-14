@@ -5,6 +5,8 @@ using MegaCrit.Sts2.Core.Helpers;
 using MegaCrit.Sts2.Core.Logging;
 using MegaCrit.Sts2.Core.Nodes.GodotExtensions;
 using MegaCrit.Sts2.Core.Nodes.Screens.ScreenContext;
+using MegaCrit.Sts2.Core.Saves;
+using MegaCrit.Sts2.Core.Settings;
 
 namespace MegaCrit.Sts2.Core.Nodes.Screens.Timeline.UnlockScreens;
 
@@ -65,8 +67,9 @@ public abstract partial class NUnlockScreen : Control, IScreenContext
 		}
 		_tween?.FastForwardToCompletion();
 		OnScreenPreClose();
+		bool flag = SaveManager.Instance.PrefsSave.FastMode == FastModeType.Fast;
 		_tween = CreateTween().SetParallel();
-		_tween.TweenProperty(this, "modulate", StsColors.transparentBlack, 1.0);
+		_tween.TweenProperty(this, "modulate", StsColors.transparentBlack, flag ? 0.5 : 1.0);
 		if (await _tween.AwaitFinished(this) == TweenOutcome.Finished)
 		{
 			OnScreenClose();

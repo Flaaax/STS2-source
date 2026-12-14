@@ -116,7 +116,7 @@ public partial class NDropdownContainer : Control
 		if (_dropdownItems.Position != _targetDragPos)
 		{
 			float a = Mathf.Sign(_dropdownItems.Position.Y - _targetDragPos.Y);
-			_dropdownItems.Position = _dropdownItems.Position.Lerp(_targetDragPos, (float)delta * 15f);
+			_dropdownItems.Position = _dropdownItems.Position.Lerp(_targetDragPos, Mathf.Clamp((float)delta * 15f, 0f, 1f));
 			float b = Mathf.Sign(_dropdownItems.Position.Y - _targetDragPos.Y);
 			if (Math.Abs(_dropdownItems.Position.Y - _targetDragPos.Y) < 0.5f || !Mathf.IsEqualApprox(a, b))
 			{
@@ -127,11 +127,11 @@ public partial class NDropdownContainer : Control
 		{
 			if (_targetDragPos.Y < _scrollLimitBottom)
 			{
-				_targetDragPos = _targetDragPos.Lerp(new Vector2(0f, _scrollLimitBottom), (float)delta * 12f);
+				_targetDragPos = _targetDragPos.Lerp(new Vector2(0f, _scrollLimitBottom), Mathf.Clamp((float)delta * 12f, 0f, 1f));
 			}
 			else if (_targetDragPos.Y > 0f)
 			{
-				_targetDragPos = _targetDragPos.Lerp(new Vector2(0f, 0f), (float)delta * 12f);
+				_targetDragPos = _targetDragPos.Lerp(new Vector2(0f, 0f), Mathf.Clamp((float)delta * 12f, 0f, 1f));
 			}
 		}
 	}

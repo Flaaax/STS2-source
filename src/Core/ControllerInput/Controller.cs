@@ -52,7 +52,7 @@ public static class Controller
 
 	public static readonly StringName ps4Touchpad = "ui_controller_touch_pad";
 
-	public static StringName[] AllControllerInputs => new StringName[24]
+	public static StringName[] AllControllerInputs { get; } = new StringName[24]
 	{
 		dPadRight, dPadUp, dPadDown, dPadLeft, faceButtonEast, faceButtonNorth, faceButtonSouth, faceButtonWest, lStickDown, lStickLeft,
 		lStickPress, lStickRight, lStickUp, leftBumper, leftTrigger, rightBumper, rightTrigger, selectButton, startButton, ps4Touchpad,

@@ -1,0 +1,16 @@
+[remap]
+
+importer="spine.atlas"
+type="SpineAtlasResource"
+uid="uid://c4eluvixjr1eg"
+path="res://.godot/imported/fool_shop.atlas-2889dbc74065b9f50abcf9348e8260df.spatlas"
+
+[deps]
+
+source_file="res://animations/merchant/fool/fool_shop.atlas"
+dest_files=["res://.godot/imported/fool_shop.atlas-2889dbc74065b9f50abcf9348e8260df.spatlas"]
+
+[params]
+
+normal_map_prefix="n"
+specular_map_prefix="s"

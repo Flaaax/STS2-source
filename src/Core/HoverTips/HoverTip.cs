@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using Godot;
 using MegaCrit.Sts2.Core.Entities.Powers;
 using MegaCrit.Sts2.Core.Localization;
@@ -10,6 +11,13 @@ public record struct HoverTip : IHoverTip
 	public string? Title { get; private set; }
 
 	public Texture2D? Icon { get; private set; }
+
+	/// <summary>
+	/// Used by the 3 icon melody tip only (for now?!)
+	/// </summary>
+	public IReadOnlyList<Texture2D>? ExtraIcons { get; set; }
+
+	public StaticHoverTip StaticTip { get; set; }
 
 	public string Description { get; private set; }
 
@@ -33,6 +41,8 @@ public record struct HoverTip : IHoverTip
 	public HoverTip(LocString description, Texture2D? icon = null)
 	{
 		Title = null;
+		ExtraIcons = null;
+		StaticTip = StaticHoverTip.None;
 		IsSmart = false;
 		IsDebuff = false;
 		IsInstanced = false;
@@ -45,6 +55,8 @@ public record struct HoverTip : IHoverTip
 
 	public HoverTip(LocString title, LocString description, Texture2D? icon = null)
 	{
+		ExtraIcons = null;
+		StaticTip = StaticHoverTip.None;
 		IsSmart = false;
 		IsDebuff = false;
 		IsInstanced = false;
@@ -58,6 +70,8 @@ public record struct HoverTip : IHoverTip
 
 	public HoverTip(LocString title, string description, Texture2D? icon = null)
 	{
+		ExtraIcons = null;
+		StaticTip = StaticHoverTip.None;
 		IsSmart = false;
 		IsDebuff = false;
 		IsInstanced = false;
@@ -71,6 +85,8 @@ public record struct HoverTip : IHoverTip
 
 	public HoverTip(AfflictionModel affliction, LocString description)
 	{
+		ExtraIcons = null;
+		StaticTip = StaticHoverTip.None;
 		IsSmart = false;
 		IsInstanced = false;
 		CanonicalModel = null;
@@ -84,6 +100,8 @@ public record struct HoverTip : IHoverTip
 
 	public HoverTip(OrbModel orb, LocString description)
 	{
+		ExtraIcons = null;
+		StaticTip = StaticHoverTip.None;
 		IsSmart = false;
 		IsDebuff = false;
 		IsInstanced = false;
@@ -109,6 +127,8 @@ public record struct HoverTip : IHoverTip
 	/// </param>
 	public HoverTip(PowerModel power, string description, bool isSmart)
 	{
+		ExtraIcons = null;
+		StaticTip = StaticHoverTip.None;
 		CanonicalModel = null;
 		ShouldOverrideTextOverflow = false;
 		Id = power.Id.ToString();
@@ -124,18 +144,6 @@ public record struct HoverTip : IHoverTip
 	{
 		model.AssertCanonical();
 		CanonicalModel = model;
-	}
-
-	/// <summary>
-	/// We prefer to align HoverTips to be on the right-hand side of the hovered element. However, if we can't fit the HoverTip we left align.
-	/// </summary>
-	public static HoverTipAlignment GetHoverTipAlignment(Node2D node, float threshold = 0.75f)
-	{
-		if (!(node.GlobalPosition.X > node.GetViewport().GetVisibleRect().Size.X * threshold))
-		{
-			return HoverTipAlignment.Right;
-		}
-		return HoverTipAlignment.Left;
 	}
 
 	public static HoverTipAlignment GetHoverTipAlignment(Control node, float threshold = 0.75f)

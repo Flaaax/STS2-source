@@ -4,5 +4,5 @@
 
 [resource]
 atlas = ExtResource("1")
-region = Rect2(1672, 4, 67, 82)
+region = Rect2(1764, 4, 67, 82)
 margin = Rect2(9, 1, 18, 3)

@@ -12,11 +12,7 @@ public sealed class Turbo : CardModel
 {
 	protected override IEnumerable<DynamicVar> CanonicalVars => new global::_003C_003Ez__ReadOnlySingleElementList<DynamicVar>(new EnergyVar(2));
 
-	protected override IEnumerable<IHoverTip> ExtraHoverTips => new global::_003C_003Ez__ReadOnlyArray<IHoverTip>(new IHoverTip[2]
-	{
-		base.EnergyHoverTip,
-		HoverTipFactory.FromCard<Void>()
-	});
+	protected override IEnumerable<IHoverTip> ExtraHoverTips => new global::_003C_003Ez__ReadOnlySingleElementList<IHoverTip>(HoverTipFactory.FromCard<Void>());
 
 	public Turbo()
 		: base(0, CardType.Skill, CardRarity.Common, TargetType.Self)

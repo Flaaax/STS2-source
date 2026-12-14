@@ -10,6 +10,7 @@ using MegaCrit.Sts2.Core.Models.Cards;
 using MegaCrit.Sts2.Core.Models.PotionPools;
 using MegaCrit.Sts2.Core.Models.RelicPools;
 using MegaCrit.Sts2.Core.Models.Relics;
+using MegaCrit.Sts2.Core.Nodes.Vfx;
 
 namespace MegaCrit.Sts2.Core.Models.Characters;
 
@@ -68,6 +69,8 @@ public sealed class Necrobinder : CharacterModel
 	public override Color EnergyLabelOutlineColor => new Color("702D6FFF");
 
 	public override Color DialogueColor => new Color("6B4658");
+
+	public override VfxColor SpeechBubbleColor => VfxColor.Necrobinder;
 
 	public override Color MapDrawingColor => new Color("AC0486");
 

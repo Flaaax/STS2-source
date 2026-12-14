@@ -101,16 +101,14 @@ public class SteamPlatformUtilStrategy : IPlatformUtilStrategy
 		return true;
 	}
 
-	public void OpenUrl(string url)
+	bool IPlatformUtilStrategy.OpenUrl(WebLink link)
 	{
 		if (SteamUtils.IsOverlayEnabled())
 		{
-			SteamFriends.ActivateGameOverlayToWebPage(url);
+			SteamFriends.ActivateGameOverlayToWebPage(link.AbsoluteUri);
+			return true;
 		}
-		else
-		{
-			OS.ShellOpen(url);
-		}
+		return OS.ShellOpen(link.AbsoluteUri) == Error.Ok;
 	}
 
 	public void OpenVirtualKeyboard()

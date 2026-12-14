@@ -1,6 +1,8 @@
-using System.Collections.Generic;
+using System;
 using System.Text.Json.Serialization;
 using MegaCrit.Sts2.Core.Models;
+using MegaCrit.Sts2.Core.Runs;
+using MegaCrit.Sts2.Core.TestSupport;
 
 namespace MegaCrit.Sts2.Core.Saves;
 
@@ -17,27 +19,36 @@ public class CharacterStats
 	public int MaxAscension { get; set; }
 
 	/// <summary>
-	/// The player's preferred Ascension level.
+	/// The highest ascension at which the player has won a standard singleplayer run.
+	/// </summary>
+	[JsonPropertyName("highest_ascension_won")]
+	public int HighestAscensionWon { get; set; }
+
+	/// <summary>
+	/// The player's preferred Ascension level in the Standard game mode.
 	/// Is set when the player chooses an Ascension level that isn't the max level during character select
 	/// OR the max ascension level is incremented (they played on their highest difficulty and won).
 	/// </summary>
 	[JsonPropertyName("preferred_ascension")]
 	public int PreferredAscension { get; set; }
 
-	[JsonPropertyName("total_wins")]
-	public int TotalWins { get; set; }
+	[JsonPropertyName("standard_stats")]
+	public CharacterModeStats StandardStats { get; set; } = new CharacterModeStats();
 
-	[JsonPropertyName("total_losses")]
-	public int TotalLosses { get; set; }
+	[JsonPropertyName("standard_stats_multiplayer")]
+	public CharacterModeStats StandardStatsMultiplayer { get; set; } = new CharacterModeStats();
 
-	[JsonPropertyName("fastest_win_time")]
-	public long FastestWinTime { get; set; } = -1L;
+	[JsonPropertyName("blitz_stats")]
+	public CharacterModeStats BlitzStats { get; set; } = new CharacterModeStats();
 
-	[JsonPropertyName("best_win_streak")]
-	public long BestWinStreak { get; set; }
+	[JsonPropertyName("blitz_stats_multiplayer")]
+	public CharacterModeStats BlitzStatsMultiplayer { get; set; } = new CharacterModeStats();
 
-	[JsonPropertyName("current_streak")]
-	public long CurrentWinStreak { get; set; }
+	[JsonPropertyName("dread_stats")]
+	public CharacterModeStats DreadStats { get; set; } = new CharacterModeStats();
+
+	[JsonPropertyName("dread_stats_multiplayer")]
+	public CharacterModeStats DreadStatsMultiplayer { get; set; } = new CharacterModeStats();
 
 	/// <summary>
 	/// Win streak tracking for Dread, separate from the
@@ -87,6 +98,36 @@ public class CharacterStats
 	[JsonPropertyName("playtime")]
 	public long Playtime { get; set; }
 
-	[JsonPropertyName("badges")]
-	public List<BadgeStats> Badges { get; set; } = new List<BadgeStats>();
+	public CharacterModeStats GetStatsForMode(GameMode gameMode, bool isSingleplayer)
+	{
+		switch (gameMode)
+		{
+		case GameMode.Standard:
+			if (isSingleplayer)
+			{
+				return StandardStats;
+			}
+			return StandardStatsMultiplayer;
+		case GameMode.Blitz:
+			if (isSingleplayer)
+			{
+				return BlitzStats;
+			}
+			return BlitzStatsMultiplayer;
+		case GameMode.Dread:
+			if (isSingleplayer)
+			{
+				return DreadStats;
+			}
+			return DreadStatsMultiplayer;
+		case GameMode.Daily:
+			throw new InvalidOperationException("Daily gamemode not supported in character stats.");
+		default:
+			if (TestMode.IsOn)
+			{
+				return StandardStats;
+			}
+			throw new ArgumentOutOfRangeException("gameMode", gameMode, null);
+		}
+	}
 }

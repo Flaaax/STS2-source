@@ -140,6 +140,11 @@ public partial class NSpeechBubbleVfx : Control
 			_hsv.SetShaderParameter(_s, 1.1f);
 			_hsv.SetShaderParameter(_v, 0.5f);
 			break;
+		case VfxColor.Necrobinder:
+			_hsv.SetShaderParameter(_h, 0.425f);
+			_hsv.SetShaderParameter(_s, 0.9f);
+			_hsv.SetShaderParameter(_v, 0.56f);
+			break;
 		case VfxColor.Green:
 			_hsv.SetShaderParameter(_h, 0.8f);
 			_hsv.SetShaderParameter(_s, 1.5f);

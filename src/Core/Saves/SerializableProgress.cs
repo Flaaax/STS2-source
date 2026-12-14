@@ -189,41 +189,6 @@ public class SerializableProgress : ISaveSchema
 	[JsonPropertyName("pending_multiplayer_dread_win_streak_result")]
 	public PendingDreadWinStreakResult? PendingMultiplayerDreadWinStreakResult { get; set; }
 
-	[JsonIgnore]
-	public int Wins => CharStats.Sum((CharacterStats character) => character.TotalWins);
-
-	[JsonIgnore]
-	public int Losses => CharStats.Sum((CharacterStats character) => character.TotalLosses);
-
-	[JsonIgnore]
-	public long FastestVictory
-	{
-		get
-		{
-			if (CharStats.Count == 0)
-			{
-				return 999999999L;
-			}
-			return CharStats.Min((CharacterStats c) => (c.FastestWinTime != -1) ? c.FastestWinTime : 999999999);
-		}
-	}
-
-	[JsonIgnore]
-	public long BestWinStreak
-	{
-		get
-		{
-			if (CharStats.Count == 0)
-			{
-				return 0L;
-			}
-			return CharStats.Max((CharacterStats c) => c.BestWinStreak);
-		}
-	}
-
-	[JsonIgnore]
-	public int NumberOfRuns => Wins + Losses;
-
 	public SerializableProgress()
 	{
 		UniqueId = GenerateUniqueId();

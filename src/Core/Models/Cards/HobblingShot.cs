@@ -30,7 +30,7 @@ public sealed class HobblingShot : CardModel
 
 	protected override IEnumerable<DynamicVar> CanonicalVars => new global::_003C_003Ez__ReadOnlyArray<DynamicVar>(new DynamicVar[2]
 	{
-		new DamageVar(13m, ValueProp.Move | ValueProp.FromArrow),
+		new DamageVar(12m, ValueProp.Move | ValueProp.FromArrow),
 		new DynamicVar("Power", 1m)
 	});
 
@@ -56,7 +56,7 @@ public sealed class HobblingShot : CardModel
 
 	protected override void OnUpgrade()
 	{
-		base.DynamicVars.Damage.UpgradeValueBy(1m);
+		base.DynamicVars.Damage.UpgradeValueBy(2m);
 		base.DynamicVars["Power"].UpgradeValueBy(1m);
 	}
 }

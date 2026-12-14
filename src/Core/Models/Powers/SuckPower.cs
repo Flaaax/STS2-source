@@ -29,12 +29,18 @@ public sealed class SuckPower : PowerModel
 		int num = 0;
 		foreach (List<DamageResult> item in list)
 		{
-			List<DamageResult> list2 = item.Where((DamageResult r) => r.Receiver.IsPet).ToList();
-			foreach (DamageResult petHit in list2)
+			if (item.Any(delegate(DamageResult r)
 			{
-				item.RemoveAll((DamageResult r) => r.Receiver == petHit.Receiver.PetOwner?.Creature);
-			}
-			if (item.Any((DamageResult r) => r.UnblockedDamage > 0))
+				if (r != null && r.UnblockedDamage > 0)
+				{
+					Creature receiver = r.Receiver;
+					if (receiver != null)
+					{
+						return !receiver.IsPet;
+					}
+				}
+				return false;
+			}))
 			{
 				num++;
 			}

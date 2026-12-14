@@ -29,7 +29,7 @@ public sealed class HardenedShellPower : PowerModel
 		return new Data();
 	}
 
-	public override decimal ModifyHpLostBeforeOstyLate(Creature target, decimal amount, ValueProp props, Creature? dealer, CardModel? cardSource)
+	public override decimal ModifyHpLostBeforeOstyLate(Creature target, decimal amount, ValueProp props, Creature? dealer, CardModel? cardSource, DamagePreviewTiming timing)
 	{
 		if (target != base.Owner)
 		{
@@ -38,6 +38,10 @@ public sealed class HardenedShellPower : PowerModel
 		if (amount == 0m)
 		{
 			return amount;
+		}
+		if (timing == DamagePreviewTiming.Poison)
+		{
+			return Math.Min(amount, base.Amount);
 		}
 		return Math.Min(amount, (decimal)base.Amount - GetInternalData<Data>().damageReceivedThisTurn);
 	}

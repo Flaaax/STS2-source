@@ -1,6 +1,7 @@
 using System;
 using Godot;
 using MegaCrit.Sts2.addons.mega_text;
+using MegaCrit.Sts2.Core.ControllerInput;
 using MegaCrit.Sts2.Core.Helpers;
 using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization;
@@ -21,6 +22,8 @@ public partial class NDreadBeginRotationTickbox : NTickbox
 	private NDreadScreen _dreadScreen;
 
 	private Tween? _rotatingTween;
+
+	protected override string[] Hotkeys => new string[1] { MegaInput.viewDeckAndTabLeft };
 
 	public override void _Ready()
 	{

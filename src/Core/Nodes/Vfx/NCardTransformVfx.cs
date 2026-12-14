@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.Threading.Tasks;
 using Godot;
 using MegaCrit.Sts2.Core.Assets;
+using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Helpers;
@@ -110,7 +111,7 @@ public partial class NCardTransformVfx : Node2D
 			this.QueueFreeSafely();
 			return;
 		}
-		if (_endCard.Pile == null)
+		if (_endCard.Pile == null || (_endCard.Pile.IsCombatPile && !CombatManager.Instance.IsInProgress))
 		{
 			this.QueueFreeSafely();
 			return;

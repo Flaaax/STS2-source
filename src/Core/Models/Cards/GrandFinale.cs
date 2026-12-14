@@ -13,6 +13,17 @@ namespace MegaCrit.Sts2.Core.Models.Cards;
 
 public sealed class GrandFinale : CardModel
 {
+	protected override IEnumerable<string> ExtraRunAssetPaths
+	{
+		get
+		{
+			List<string> list = new List<string>();
+			list.AddRange(NGrandFinaleVfx.AssetPaths);
+			list.AddRange(NGrandFinaleImpactVfx.AssetPaths);
+			return new _003C_003Ez__ReadOnlyList<string>(list);
+		}
+	}
+
 	protected override bool ShouldGlowGoldInternal => IsPlayable;
 
 	protected override IEnumerable<DynamicVar> CanonicalVars => new global::_003C_003Ez__ReadOnlySingleElementList<DynamicVar>(new DamageVar(60m, ValueProp.Move));

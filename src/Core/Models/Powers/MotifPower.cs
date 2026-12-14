@@ -1,8 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
-using MegaCrit.Sts2.Core.Combat;
-using MegaCrit.Sts2.Core.Combat.History.Entries;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Powers;
@@ -26,30 +24,26 @@ public sealed class MotifPower : PowerModel
 
 	public override async Task AfterCardPlayed(PlayerChoiceContext choiceContext, CardPlay cardPlay)
 	{
-		if (cardPlay.Card.Owner != base.Owner.Player)
+		if (cardPlay.Card.Owner == base.Owner.Player)
 		{
-			return;
-		}
-		int num = 0;
-		if (cardPlay.Card.Tags.Contains(CardTag.Wah))
-		{
-			bool flag = CombatManager.Instance.History.CardPlaysStarted.Count((CardPlayStartedEntry e) => e.Actor == base.Owner && e.HappenedThisTurn(base.CombatState) && e.CardPlay.Card.Tags.Contains(CardTag.Wah)) == 1;
-			num += (flag ? 1 : 0);
-		}
-		if (cardPlay.Card.Tags.Contains(CardTag.Cho))
-		{
-			bool flag2 = CombatManager.Instance.History.CardPlaysStarted.Count((CardPlayStartedEntry e) => e.Actor == base.Owner && e.HappenedThisTurn(base.CombatState) && e.CardPlay.Card.Tags.Contains(CardTag.Cho)) == 1;
-			num += (flag2 ? 1 : 0);
-		}
-		if (cardPlay.Card.Tags.Contains(CardTag.Ki))
-		{
-			bool flag3 = CombatManager.Instance.History.CardPlaysStarted.Count((CardPlayStartedEntry e) => e.Actor == base.Owner && e.HappenedThisTurn(base.CombatState) && e.CardPlay.Card.Tags.Contains(CardTag.Ki)) == 1;
-			num += (flag3 ? 1 : 0);
-		}
-		if (num > 0)
-		{
-			Flash();
-			await CardPileCmd.Draw(choiceContext, num * base.Amount, base.Owner.Player);
+			int num = 0;
+			if (cardPlay.Card.Tags.Contains(CardTag.Wah) && MelodyCmd.IsFirstPlayOfMelody(cardPlay, CardTag.Wah))
+			{
+				num++;
+			}
+			if (cardPlay.Card.Tags.Contains(CardTag.Cho) && MelodyCmd.IsFirstPlayOfMelody(cardPlay, CardTag.Cho))
+			{
+				num++;
+			}
+			if (cardPlay.Card.Tags.Contains(CardTag.Ki) && MelodyCmd.IsFirstPlayOfMelody(cardPlay, CardTag.Ki))
+			{
+				num++;
+			}
+			if (num > 0)
+			{
+				Flash();
+				await CardPileCmd.Draw(choiceContext, num * base.Amount, base.Owner.Player);
+			}
 		}
 	}
 }

@@ -15,15 +15,7 @@ public abstract class ControllerConfig
 {
 	private Dictionary<string, string>? _glyphs;
 
-	protected abstract string FolderPath { get; }
-
-	public virtual ControllerMappingType ControllerMappingType => ControllerMappingType.Default;
-
-	/// <summary>
-	/// The mapping between Steam Input Actions (defined in the vdf file), and the default controller input they
-	/// correspond to.
-	/// </summary>
-	public virtual Dictionary<string, StringName> SteamInputControllerMap => new Dictionary<string, StringName>
+	private static readonly Dictionary<string, StringName> _steamInputControllerMap = new Dictionary<string, StringName>
 	{
 		{
 			"Confirm",
@@ -102,6 +94,17 @@ public abstract class ControllerConfig
 			Controller.lStickPress
 		}
 	};
+
+	protected abstract string FolderPath { get; }
+
+	public virtual ControllerMappingType ControllerMappingType => ControllerMappingType.Default;
+
+	/// <summary>
+	/// The mapping between Steam Input Actions (defined in the vdf file), and the default controller input they
+	/// correspond to.
+	/// Every read returns the same shared dictionary, so don't write to it.
+	/// </summary>
+	public virtual Dictionary<string, StringName> SteamInputControllerMap => _steamInputControllerMap;
 
 	/// <summary>
 	/// The default map between controller inputs and specific in game commands.

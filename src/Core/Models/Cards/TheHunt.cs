@@ -9,6 +9,7 @@ using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
+using MegaCrit.Sts2.Core.Models.Blitz;
 using MegaCrit.Sts2.Core.Models.Powers;
 using MegaCrit.Sts2.Core.Rewards;
 using MegaCrit.Sts2.Core.Rooms;
@@ -44,7 +45,8 @@ public sealed class TheHunt : CardModel
 				.Execute(choiceContext);
 			if (shouldTriggerFatal && attackCommand.Results.SelectMany((List<DamageResult> r) => r).Any((DamageResult r) => r.WasTargetKilled))
 			{
-				combatRoom.AddExtraReward(base.Owner, new CardReward(CardCreationOptions.ForRoom(base.Owner, combatRoom.RoomType), 3, base.Owner));
+				IRunState? runState = base.RunState;
+				combatRoom.AddExtraReward(reward: new CardReward((runState == null || runState.GameMode != GameMode.Blitz) ? CardCreationOptions.ForRoom(base.Owner, combatRoom.RoomType) : BlitzRunModel.GetCardRewardOptions(base.Owner, combatRoom.RoomType), 3, base.Owner), player: base.Owner);
 				await PowerCmd.Apply<TheHuntPower>(choiceContext, base.Owner.Creature, 1m, base.Owner.Creature, this);
 			}
 		}

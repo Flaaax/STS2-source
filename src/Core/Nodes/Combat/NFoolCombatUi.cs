@@ -151,8 +151,8 @@ public partial class NFoolCombatUi : Control
 	{
 		foreach (CardTag melodyTag in MelodyTags)
 		{
-			bool flag = MelodyCmd.PlayedThisTurn(_player, melodyTag);
-			NFoolCombatSymbol nFoolCombatSymbol = HasMelody(melodyTag);
+			bool flag = MelodyCmd.HasMelody(_player, melodyTag);
+			NFoolCombatSymbol nFoolCombatSymbol = FindMelodySymbol(melodyTag);
 			if (nFoolCombatSymbol == null && flag)
 			{
 				nFoolCombatSymbol = NFoolCombatSymbol.Create(melodyTag);
@@ -207,7 +207,7 @@ public partial class NFoolCombatUi : Control
 		return list;
 	}
 
-	private NFoolCombatSymbol? HasMelody(CardTag symbolType)
+	private NFoolCombatSymbol? FindMelodySymbol(CardTag symbolType)
 	{
 		foreach (NFoolCombatSymbol item in _symbolContainer.GetChildren().OfType<NFoolCombatSymbol>())
 		{

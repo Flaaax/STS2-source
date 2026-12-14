@@ -39,7 +39,7 @@
   "DAILY_RUN_EPOCH.unlock": "Vous pouvez désormais vous mesurer à un défi choisi aléatoirement une fois par jour.",
   "DAILY_RUN_EPOCH.unlockInfo": "{IsRevealed:Ère débloquée en passant l'[gold]Acte[/gold] [blue]3[/blue] après avoir joué une partie avec chaque personnage.|Passez l'[gold]Acte[/gold] [blue]3[/blue] et jouez une partie avec chaque personnage pour débloquer cette Ère.}",
   "DAILY_RUN_EPOCH.unlockText": "Mode de jeu débloqué : Défi quotidien.",
-  "DARV_EPOCH.description": "« La Tour a donc rouvert ses portes ? Ça ne signifie qu'une chose : plus de trésors pour ma collection ! »\n\nHumectant l'odeur des choses précieuses à acquérir, Darv pénétra la Tour à dos de son fidèle destrier.",
+  "DARV_EPOCH.description": "« Alors comme ça, la Tour a rouvert, hein ? Ça veut dire qu'une chose : encore plus de trésors pour ma collection ! »\n\nFlairant la richesse dans l'air, Darv entra dans la Tour sur son fidèle destrier.",
   "DARV_EPOCH.title": "Darv",
   "DARV_EPOCH.unlock": "Ancien débloqué : [purple]Darv[/purple], l'Amasseur, peut désormais apparaître dans vos parties.",
   "DARV_EPOCH.unlockInfo": "{IsRevealed:Ère débloquée en rencontrant tous les autres [gold]Anciens[/gold].|Rencontrez tous les autres [gold]Anciens[/gold] pour débloquer cette Ère.}",

@@ -47,6 +47,8 @@ public sealed class PoisonPower : PowerModel
 		{
 			decimal damage = base.Amount - i;
 			damage = Hook.ModifyDamage(base.Owner.CombatState.RunState, base.Owner.CombatState, base.Owner, null, damage, ValueProp.Unblockable | ValueProp.Unpowered, null, null, ModifyDamageHookType.All, CardPreviewMode.None, out IEnumerable<AbstractModel> _);
+			List<DamageResult> damageResultsPreview = CreatureCmd.GetDamageResultsPreview(base.Owner.CombatState.RunState, base.Owner.CombatState, base.Owner, damage, ValueProp.Unblockable | ValueProp.Unpowered, null, null, DamagePreviewTiming.Poison);
+			damage = damageResultsPreview.Sum((DamageResult d) => d.TotalDamage + d.OverkillDamage);
 			num += damage;
 		}
 		return (int)num;

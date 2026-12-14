@@ -17,6 +17,7 @@ using MegaCrit.Sts2.Core.Nodes.Screens.ScreenContext;
 using MegaCrit.Sts2.Core.Nodes.Screens.Timeline.UnlockScreens;
 using MegaCrit.Sts2.Core.Nodes.Vfx;
 using MegaCrit.Sts2.Core.Saves;
+using MegaCrit.Sts2.Core.Settings;
 using MegaCrit.Sts2.Core.TestSupport;
 using MegaCrit.Sts2.Core.Timeline;
 using MegaCrit.Sts2.Core.Timeline.Epochs;
@@ -391,12 +392,13 @@ public partial class NTimelineScreen : NSubmenu
 	/// <param name="newlyCreatedColumns"></param>
 	private async Task GrowTimelineAndAddEraIcons(List<NEraColumn> newlyCreatedColumns)
 	{
+		bool isFast = SaveManager.Instance.PrefsSave.FastMode == FastModeType.Fast;
 		if (newlyCreatedColumns.Count > 0)
 		{
 			_lineGrowTween?.Kill();
 			_lineGrowTween = CreateTween().SetParallel();
-			_lineGrowTween.TweenProperty(_lineContainer, "modulate:a", 1f, 0.5);
-			_lineGrowTween.TweenProperty(_line, "custom_minimum_size:x", (float)_uniqueEpochEras.Count * 226f, 2.0).SetEase(Tween.EaseType.InOut).SetTrans(Tween.TransitionType.Cubic);
+			_lineGrowTween.TweenProperty(_lineContainer, "modulate:a", 1f, isFast ? 0.2 : 0.5);
+			_lineGrowTween.TweenProperty(_line, "custom_minimum_size:x", (float)_uniqueEpochEras.Count * 226f, isFast ? 0.8 : 2.0).SetEase(Tween.EaseType.InOut).SetTrans(Tween.TransitionType.Cubic);
 			if (await _lineGrowTween.AwaitFinished(this) != TweenOutcome.Finished)
 			{
 				return;
@@ -404,13 +406,13 @@ public partial class NTimelineScreen : NSubmenu
 			Log.Info("Spawning slots...");
 			foreach (NEraColumn newlyCreatedColumn in newlyCreatedColumns)
 			{
-				newlyCreatedColumn.SpawnIcon();
+				newlyCreatedColumn.SpawnIcon(isFast);
 			}
 			newlyCreatedColumns.Clear();
 		}
 		foreach (NEraColumn value in _uniqueEpochEras.Values)
 		{
-			TaskHelper.RunSafely(value.SpawnSlots(isAnimated: true));
+			TaskHelper.RunSafely(value.SpawnSlots(isAnimated: true, isFast));
 		}
 	}
 
@@ -574,13 +576,13 @@ public partial class NTimelineScreen : NSubmenu
 	/// <summary>
 	/// Called when we close the Epoch Inspect screen.
 	/// </summary>
-	/// <param name="showBackButton"></param>
 	public async Task HideBackstopAndShowUi(bool showBackButton)
 	{
+		double duration = ((SaveManager.Instance.PrefsSave.FastMode == FastModeType.Fast) ? 0.2 : 0.4);
 		_backstopTween?.FastForwardToCompletion();
 		_backstopTween = CreateTween().SetParallel();
-		_backstopTween.TweenProperty(_slotsContainer, "modulate:a", 1f, 0.4).SetEase(Tween.EaseType.Out).SetTrans(Tween.TransitionType.Cubic);
-		_backstopTween.TweenProperty(_backstop, "modulate:a", 0f, 0.4).SetEase(Tween.EaseType.Out).SetTrans(Tween.TransitionType.Cubic);
+		_backstopTween.TweenProperty(_slotsContainer, "modulate:a", 1f, duration).SetEase(Tween.EaseType.Out).SetTrans(Tween.TransitionType.Cubic);
+		_backstopTween.TweenProperty(_backstop, "modulate:a", 0f, duration).SetEase(Tween.EaseType.Out).SetTrans(Tween.TransitionType.Cubic);
 		if (showBackButton)
 		{
 			RefreshBackButton();

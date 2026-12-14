@@ -14,10 +14,14 @@ namespace MegaCrit.Sts2.Core.Runs;
 
 public static class RunHistoryUtilities
 {
-	public static void CreateRunHistoryEntry(SerializableRun run, bool victory, bool isAbandoned, PlatformType platformType)
+	public static void CreateRunHistoryEntry(SerializableRun run, bool victory, bool isAbandoned, int dreadStreak, PlatformType platformType)
 	{
 		ModelId killedByEncounter = ModelId.none;
 		ModelId killedByEvent = ModelId.none;
+		if (run.IsCustomGame || run.GameMode != GameMode.Dread)
+		{
+			dreadStreak = -1;
+		}
 		MapPointHistoryEntry mapPointHistoryEntry = run.MapPointHistory.LastOrDefault()?.LastOrDefault();
 		if (!victory && mapPointHistoryEntry != null)
 		{
@@ -63,6 +67,7 @@ public static class RunHistoryUtilities
 			RunTime = ((run.WinTime > 0) ? run.WinTime : run.RunTime),
 			MapPointHistory = run.MapPointHistory,
 			Ascension = run.Ascension,
+			DreadStreak = dreadStreak,
 			Acts = run.Acts.Select((SerializableActModel a) => a.Id).ToList(),
 			Modifiers = run.Modifiers
 		};

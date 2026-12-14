@@ -17,7 +17,7 @@ public sealed class ArrowStab : CardModel
 
 	protected override IEnumerable<DynamicVar> CanonicalVars => new global::_003C_003Ez__ReadOnlyArray<DynamicVar>(new DynamicVar[2]
 	{
-		new DamageVar(13m, ValueProp.Move),
+		new DamageVar(14m, ValueProp.Move),
 		new PowerVar<AimPower>(6m)
 	});
 
@@ -37,7 +37,7 @@ public sealed class ArrowStab : CardModel
 
 	protected override void OnUpgrade()
 	{
-		base.DynamicVars.Damage.UpgradeValueBy(2m);
+		base.DynamicVars.Damage.UpgradeValueBy(3m);
 		base.DynamicVars["AimPower"].UpgradeValueBy(2m);
 	}
 }

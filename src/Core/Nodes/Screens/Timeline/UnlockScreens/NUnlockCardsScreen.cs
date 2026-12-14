@@ -87,6 +87,14 @@ public partial class NUnlockCardsScreen : NUnlockScreen
 			_holders.Add(nGridCardHolder);
 			num++;
 		}
+		for (int i = 0; i < _cardRow.GetChildCount(); i++)
+		{
+			Control child = _cardRow.GetChild<Control>(i);
+			child.FocusNeighborBottom = child.GetPath();
+			child.FocusNeighborTop = child.GetPath();
+			child.FocusNeighborLeft = ((i > 0) ? _cardRow.GetChild(i - 1).GetPath() : _cardRow.GetChild(_cardRow.GetChildCount() - 1).GetPath());
+			child.FocusNeighborRight = ((i < _cardRow.GetChildCount() - 1) ? _cardRow.GetChild(i + 1).GetPath() : _cardRow.GetChild(0).GetPath());
+		}
 		ActiveScreenContext.Instance.FocusOnDefaultControl();
 	}
 

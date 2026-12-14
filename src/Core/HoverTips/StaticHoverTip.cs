@@ -24,5 +24,6 @@ public enum StaticHoverTip
 	WahMelody = 17,
 	ChoMelody = 18,
 	KiMelody = 19,
-	Tarot = 20
+	Tarot = 20,
+	Melody = 21
 }

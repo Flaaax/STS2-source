@@ -64,6 +64,7 @@ public sealed class RainShot : CardModel
 			context.AddHit(results);
 			await PowerCmd.Remove<AimPower>(base.Owner.Creature);
 			await PowerCmd.Remove<QuietusPower>(base.Owner.Creature);
+			await PowerCmd.Remove<DislikeYouPower>(cardPlay.Target);
 			DamageResult damageResult = results.FirstOrDefault();
 			if (damageResult != null)
 			{

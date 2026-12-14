@@ -16,9 +16,8 @@ public sealed class KiRest : CardModel
 
 	protected override bool ShouldGlowGoldInternal => HasWahOrChoMelody;
 
-	protected override IEnumerable<IHoverTip> ExtraHoverTips => new global::_003C_003Ez__ReadOnlyArray<IHoverTip>(new IHoverTip[4]
+	protected override IEnumerable<IHoverTip> ExtraHoverTips => new global::_003C_003Ez__ReadOnlyArray<IHoverTip>(new IHoverTip[3]
 	{
-		base.EnergyHoverTip,
 		HoverTipFactory.Static(StaticHoverTip.WahMelody),
 		HoverTipFactory.Static(StaticHoverTip.ChoMelody),
 		HoverTipFactory.FromKeyword(CardKeyword.Retain)
@@ -40,9 +39,9 @@ public sealed class KiRest : CardModel
 	{
 		get
 		{
-			if (!MelodyCmd.PlayedWahThisTurn(base.Owner))
+			if (!MelodyCmd.HasWahMelody(base.Owner))
 			{
-				return MelodyCmd.PlayedChoThisTurn(base.Owner);
+				return MelodyCmd.HasChoMelody(base.Owner);
 			}
 			return true;
 		}

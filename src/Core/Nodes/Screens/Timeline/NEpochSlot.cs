@@ -274,17 +274,18 @@ public partial class NEpochSlot : NButton
 	/// Called when this slot is spawned in via Timeline Expansion OR your very first time opening the Timeline.
 	/// Has a fun animation.
 	/// </summary>
-	public async Task SpawnSlot()
+	public async Task SpawnSlot(bool isFast)
 	{
+		double duration = (isFast ? 0.2 : 0.5);
 		_spawnTween = CreateTween().SetParallel();
 		_spawnTween.Chain();
-		_spawnTween.TweenInterval(Rng.Chaotic.NextDouble(0.0, 0.3));
+		_spawnTween.TweenInterval(Rng.Chaotic.NextDouble(0.0, isFast ? 0.1 : 0.3));
 		_spawnTween.Chain();
-		_spawnTween.TweenProperty(_slotImage, "position", Vector2.Zero, 0.5).SetEase(Tween.EaseType.Out).SetTrans(Tween.TransitionType.Back)
+		_spawnTween.TweenProperty(_slotImage, "position", Vector2.Zero, duration).SetEase(Tween.EaseType.Out).SetTrans(Tween.TransitionType.Back)
 			.From(new Vector2(0f, 64f));
-		_spawnTween.TweenProperty(_outline, "position", Vector2.Zero, 0.5).SetEase(Tween.EaseType.Out).SetTrans(Tween.TransitionType.Back)
+		_spawnTween.TweenProperty(_outline, "position", Vector2.Zero, duration).SetEase(Tween.EaseType.Out).SetTrans(Tween.TransitionType.Back)
 			.From(new Vector2(0f, 64f));
-		_spawnTween.TweenProperty(_slotImage, "self_modulate:a", 1f, 0.5).SetEase(Tween.EaseType.Out).SetTrans(Tween.TransitionType.Cubic);
+		_spawnTween.TweenProperty(_slotImage, "self_modulate:a", 1f, duration).SetEase(Tween.EaseType.Out).SetTrans(Tween.TransitionType.Cubic);
 		if (await _spawnTween.AwaitFinished(this) == TweenOutcome.Finished)
 		{
 			HasSpawned = true;

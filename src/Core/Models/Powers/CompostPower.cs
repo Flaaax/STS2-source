@@ -23,7 +23,7 @@ public sealed class CompostPower : PowerModel
 
 	public override async Task AfterDeath(PlayerChoiceContext choiceContext, Creature target, CardModel? source, bool wasRemovalPrevented, float deathAnimLength)
 	{
-		if (target.Side == base.Owner.Side)
+		if (wasRemovalPrevented)
 		{
 			return;
 		}

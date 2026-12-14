@@ -320,9 +320,10 @@ public sealed class TheArchitect : EventModel
 
 	private void LoadDialogue()
 	{
-		int charVisits = SaveManager.Instance.Progress.GetStatsForCharacter(base.Owner.Character.Id)?.TotalWins ?? 0;
-		int wins = SaveManager.Instance.Progress.Wins;
-		List<AncientDialogue> items = DialogueSet.GetValidDialogues(base.Owner.Character.Id, charVisits, wins, allowAnyCharacterDialogues: false).ToList();
+		CharacterStats statsForCharacter = SaveManager.Instance.Progress.GetStatsForCharacter(base.Owner.Character.Id);
+		int charVisits = ((statsForCharacter != null) ? (statsForCharacter.StandardStats.TotalWins + statsForCharacter.BlitzStats.TotalWins + statsForCharacter.DreadStats.TotalWins + statsForCharacter.StandardStatsMultiplayer.TotalWins + statsForCharacter.BlitzStatsMultiplayer.TotalWins + statsForCharacter.DreadStatsMultiplayer.TotalWins) : 0);
+		int totalNumberOfWins = SaveManager.Instance.Progress.GetTotalNumberOfWins();
+		List<AncientDialogue> items = DialogueSet.GetValidDialogues(base.Owner.Character.Id, charVisits, totalNumberOfWins, allowAnyCharacterDialogues: false).ToList();
 		Dialogue = base.Rng.NextItem(items);
 	}
 

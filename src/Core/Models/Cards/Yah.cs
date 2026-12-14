@@ -11,7 +11,7 @@ namespace MegaCrit.Sts2.Core.Models.Cards;
 
 public sealed class Yah : CardModel
 {
-	protected override IEnumerable<IHoverTip> ExtraHoverTips => new global::_003C_003Ez__ReadOnlyArray<IHoverTip>(new IHoverTip[2] { base.ArrowHoverTip, base.EnergyHoverTip });
+	protected override IEnumerable<IHoverTip> ExtraHoverTips => new global::_003C_003Ez__ReadOnlySingleElementList<IHoverTip>(base.ArrowHoverTip);
 
 	protected override IEnumerable<DynamicVar> CanonicalVars => new global::_003C_003Ez__ReadOnlySingleElementList<DynamicVar>(new EnergyVar(1));
 
@@ -28,6 +28,6 @@ public sealed class Yah : CardModel
 
 	protected override void OnUpgrade()
 	{
-		base.DynamicVars.Energy.UpgradeValueBy(1m);
+		base.EnergyCost.UpgradeBy(-1);
 	}
 }

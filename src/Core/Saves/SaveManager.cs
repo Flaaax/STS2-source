@@ -1230,7 +1230,7 @@ public class SaveManager : IProfileIdProvider
 	/// </summary>
 	public bool IsCompendiumAvailable()
 	{
-		if (Progress.NumberOfRuns <= 0)
+		if (Progress.GetTotalNumberOfRuns() <= 0)
 		{
 			return !NGame.IsReleaseGame();
 		}

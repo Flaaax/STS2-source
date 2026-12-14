@@ -37,7 +37,7 @@ public sealed class Nail : CardModel
 
 	protected override IEnumerable<DynamicVar> CanonicalVars => new global::_003C_003Ez__ReadOnlyArray<DynamicVar>(new DynamicVar[2]
 	{
-		new DamageVar(20m, ValueProp.Move),
+		new DamageVar(25m, ValueProp.Move),
 		new DynamicVar("Power", 2m)
 	});
 

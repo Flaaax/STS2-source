@@ -10,6 +10,7 @@ using MegaCrit.Sts2.Core.Helpers;
 using MegaCrit.Sts2.Core.Logging;
 using MegaCrit.Sts2.Core.Nodes.GodotExtensions;
 using MegaCrit.Sts2.Core.Nodes.HoverTips;
+using MegaCrit.Sts2.Core.Nodes.Screens.Map;
 using MegaCrit.Sts2.Core.Runs;
 
 namespace MegaCrit.Sts2.Core.Nodes.Screens.Shops;
@@ -176,7 +177,23 @@ public abstract partial class NMerchantSlot : Control
 	private async Task OnSelected()
 	{
 		ClearHoverTip();
-		await RunManager.Instance.MerchantSynchronizer.PurchaseLocalEntry(Entry);
+		bool travelWasEnabled = NMapScreen.Instance?.IsTravelEnabled ?? false;
+		try
+		{
+			NMapScreen.Instance?.SetTravelEnabled(enabled: false);
+			await RunManager.Instance.MerchantSynchronizer.PurchaseLocalEntry(Entry);
+		}
+		finally
+		{
+			if (travelWasEnabled)
+			{
+				NMapScreen instance = NMapScreen.Instance;
+				if (instance != null && !instance.IsTraveling)
+				{
+					NMapScreen.Instance.SetTravelEnabled(enabled: true);
+				}
+			}
+		}
 		MerchantEntry entry = Entry;
 		if (entry != null && entry.IsStocked && _isHovered)
 		{

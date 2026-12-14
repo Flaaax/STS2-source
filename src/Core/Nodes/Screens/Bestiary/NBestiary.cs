@@ -582,13 +582,13 @@ public partial class NBestiary : NSubmenu
 			}
 			if (e1.roomType == RoomType.Boss)
 			{
-				int num = string.Compare(e1.GetEncounterTitle(), e2.GetEncounterTitle(), StringComparison.CurrentCulture);
+				int num = LocManager.Instance.StringComparer.Compare(e1.GetEncounterTitle(), e2.GetEncounterTitle());
 				if (num != 0)
 				{
 					return num;
 				}
 			}
-			return string.Compare(e1.GetEntryTitle(), e2.GetEntryTitle(), StringComparison.CurrentCulture);
+			return LocManager.Instance.StringComparer.Compare(e1.GetEntryTitle(), e2.GetEntryTitle());
 		});
 		foreach (BestiaryEntry entry in entries)
 		{

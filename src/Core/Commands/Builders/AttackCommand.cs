@@ -61,11 +61,6 @@ public class AttackCommand
 
 	private ICombatState? _combatState;
 
-	/// <summary>
-	/// Set for single target attacks. Is null for AOE attacks.
-	/// </summary>
-	private Creature? _singleTarget;
-
 	private bool _spawnVfxOnEachCreature;
 
 	private bool _spawnVfxOnCreatureCenter = true;
@@ -119,6 +114,11 @@ public class AttackCommand
 	/// </summary>
 	public CardPlay? CardPlay { get; private set; }
 
+	/// <summary>
+	/// Set for single target attacks. Is null for AOE attacks.
+	/// </summary>
+	public Creature? SingleTarget { get; private set; }
+
 	public CombatSide TargetSide { get; private set; }
 
 	/// <summary>
@@ -129,7 +129,7 @@ public class AttackCommand
 	/// <summary>
 	/// Whether this attack is targeting a single creature.
 	/// </summary>
-	public bool IsSingleTargeted => _singleTarget != null;
+	public bool IsSingleTargeted => SingleTarget != null;
 
 	/// <summary>
 	/// Whether this attack is targeting multiple creatures.
@@ -164,7 +164,7 @@ public class AttackCommand
 	{
 		if (IsSingleTargeted)
 		{
-			return new global::_003C_003Ez__ReadOnlySingleElementList<Creature>(_singleTarget);
+			return new global::_003C_003Ez__ReadOnlySingleElementList<Creature>(SingleTarget);
 		}
 		if (IsMultiTargeted)
 		{
@@ -272,7 +272,7 @@ public class AttackCommand
 	/// <param name="target">Creature for the attack to target.</param>
 	public AttackCommand Targeting(Creature target)
 	{
-		if (_singleTarget != null)
+		if (SingleTarget != null)
 		{
 			throw new InvalidOperationException("Targets already set.");
 		}
@@ -280,7 +280,7 @@ public class AttackCommand
 		{
 			throw new InvalidOperationException("Already set to target opponents of attacker");
 		}
-		_singleTarget = target;
+		SingleTarget = target;
 		TargetSide = target.Side;
 		return this;
 	}
@@ -293,7 +293,7 @@ public class AttackCommand
 	/// <param name="combatState">Combat state that we will be pulling the opponents from</param>
 	public AttackCommand TargetingAllOpponents(ICombatState combatState)
 	{
-		if (_singleTarget != null)
+		if (SingleTarget != null)
 		{
 			throw new InvalidOperationException("Targets already set.");
 		}
@@ -321,7 +321,7 @@ public class AttackCommand
 	/// </param>
 	public AttackCommand TargetingRandomOpponents(ICombatState combatState, bool allowDuplicates = true)
 	{
-		if (_singleTarget != null)
+		if (SingleTarget != null)
 		{
 			throw new InvalidOperationException("Targets already set.");
 		}
@@ -549,7 +549,7 @@ public class AttackCommand
 				attacker.IsAttacking = wasAttacking;
 			}
 		}
-		if (attacker != null && attacker.IsDead && !attackerWasDead && !(attacker.Monster?.IsPerformingMove ?? false))
+		if (!wasAttacking && attacker != null && attacker.IsDead && !attackerWasDead && !(attacker.Monster?.IsPerformingMove ?? false))
 		{
 			ICombatState combatState = attacker.CombatState;
 			if (combatState != null && Hook.ShouldCreatureBeRemovedFromCombatAfterDeath(combatState, attacker) && attacker.Side == CombatSide.Enemy && combatState != null && combatState.Enemies.Contains(attacker))

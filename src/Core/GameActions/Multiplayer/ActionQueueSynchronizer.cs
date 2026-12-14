@@ -35,7 +35,7 @@ public class ActionQueueSynchronizer
 	/// </summary>
 	private readonly List<GameAction> _requestedActionsWaitingForPlayerTurn = new List<GameAction>();
 
-	private readonly List<GameAction> _nonCombatActionsWaitingForCombatEnd = new List<GameAction>();
+	private readonly List<GameAction> _outOfCombatActionsWaitingForCombatEnd = new List<GameAction>();
 
 	/// <summary>
 	/// Next ID assigned to hook actions. Exposed only so the combat replay writer has access to it.
@@ -85,17 +85,21 @@ public class ActionQueueSynchronizer
 		{
 			return;
 		}
+		bool flag = CombatState == ActionSynchronizerCombatState.NotInCombat;
+		bool flag2 = flag;
+		if (flag2)
+		{
+			bool flag3 = (uint)(combatState - 3) <= 2u;
+			flag2 = flag3;
+		}
+		if (flag2)
+		{
+			_logger.Debug($"Ignoring combat state {combatState} because combat has already ended");
+			return;
+		}
 		ActionSynchronizerCombatState combatState2 = CombatState;
 		CombatState = combatState;
-		bool flag = (uint)combatState2 <= 1u;
-		bool flag2 = flag;
-		bool flag3 = flag2;
-		if (flag3)
-		{
-			bool flag4 = (uint)(combatState - 2) <= 2u;
-			flag3 = flag4;
-		}
-		if (flag3)
+		if (!combatState2.IsCombat() && combatState.IsCombat())
 		{
 			_logger.Debug($"Combat becomes {combatState} from {combatState2}. Signaling queues that combat has begun");
 			_actionQueueSet.CombatStarted();
@@ -111,8 +115,8 @@ public class ActionQueueSynchronizer
 				item.Cancel();
 			}
 			_requestedActionsWaitingForPlayerTurn.Clear();
-			_logger.Debug($"{(_actionQueueSet.WasReset ? "Cancelling" : "Enqueueing")} {_nonCombatActionsWaitingForCombatEnd.Count} NonCombat actions that arrived during combat");
-			foreach (GameAction item2 in _nonCombatActionsWaitingForCombatEnd)
+			_logger.Debug($"{(_actionQueueSet.WasReset ? "Cancelling" : "Enqueueing")} {_outOfCombatActionsWaitingForCombatEnd.Count} NonCombat and Any actions that were held during combat");
+			foreach (GameAction item2 in _outOfCombatActionsWaitingForCombatEnd)
 			{
 				if (_actionQueueSet.WasReset)
 				{
@@ -123,7 +127,7 @@ public class ActionQueueSynchronizer
 					_actionQueueSet.EnqueueWithoutSynchronizing(item2);
 				}
 			}
-			_nonCombatActionsWaitingForCombatEnd.Clear();
+			_outOfCombatActionsWaitingForCombatEnd.Clear();
 			break;
 		case ActionSynchronizerCombatState.PreCombatSetup:
 			if (combatState2 == ActionSynchronizerCombatState.NotInCombat)
@@ -139,15 +143,27 @@ public class ActionQueueSynchronizer
 				RequestEnqueue(item3);
 			}
 			_requestedActionsWaitingForPlayerTurn.Clear();
+			_actionQueueSet.ReleaseHookActions();
 			_actionQueueSet.UnpauseAllPlayerQueues();
+			_actionQueueSet.StopCancellingAllPlayerDrivenCombatActions();
 			break;
-		case ActionSynchronizerCombatState.EndTurnPhaseOne:
+		case ActionSynchronizerCombatState.PreEndTurnPhaseOne:
 			_logger.Debug($"Combat state becomes {combatState} (from {combatState2}). Starting to cancel all player-driven actions");
 			_actionQueueSet.StartCancellingAllPlayerDrivenCombatActions();
 			break;
+		case ActionSynchronizerCombatState.EndTurnPhaseOne:
+			_logger.Debug($"Combat state becomes {combatState} (from {combatState2}). Holding hook actions and continuing to cancel all player-driven actions");
+			_actionQueueSet.HoldHookActions();
+			break;
+		case ActionSynchronizerCombatState.EndTurnPhaseOneFlush:
+			_logger.Debug($"Combat state becomes {combatState} (from {combatState2}). Releasing hook actions");
+			_actionQueueSet.ReleaseHookActions();
+			break;
 		case ActionSynchronizerCombatState.NotPlayPhase:
-			_logger.Debug($"Combat state becomes {combatState}. Pausing all player queues");
+			_logger.Debug($"Combat state becomes {combatState}. Re-pausing all player queues");
+			_actionQueueSet.ReleaseHookActions();
 			_actionQueueSet.PauseAllPlayerQueues();
+			_actionQueueSet.StopCancellingAllPlayerDrivenCombatActions();
 			break;
 		}
 	}
@@ -272,17 +288,21 @@ public class ActionQueueSynchronizer
 	}
 
 	/// <summary>
-	/// Enqueues the action, unless it is a NonCombat action and combat is in progress. Such an action cannot execute
-	/// until combat ends, so it is held here until then. See <see cref="F:MegaCrit.Sts2.Core.GameActions.Multiplayer.ActionQueueSynchronizer._nonCombatActionsWaitingForCombatEnd" />.
+	/// Enqueues the action, unless it is a NonCombat action and combat is in progress, or an Any action and we are in
+	/// combat or setting it up. Such an action is held here until combat ends. See
+	/// <see cref="F:MegaCrit.Sts2.Core.GameActions.Multiplayer.ActionQueueSynchronizer._outOfCombatActionsWaitingForCombatEnd" />.
 	/// </summary>
 	private void EnqueueOrHoldUntilCombatEnd(GameAction action)
 	{
-		ActionSynchronizerCombatState combatState = CombatState;
-		bool flag = (uint)(combatState - 2) <= 2u;
-		if (flag && action.ActionType == GameActionType.NonCombat)
+		if (action.ActionType switch
 		{
-			_logger.Debug($"NonCombat action {action} arrived during combat. Holding it until combat ends");
-			_nonCombatActionsWaitingForCombatEnd.Add(action);
+			GameActionType.NonCombat => CombatState.IsCombat(), 
+			GameActionType.Any => CombatState != ActionSynchronizerCombatState.NotInCombat, 
+			_ => false, 
+		})
+		{
+			_logger.Debug($"{action.ActionType} action {action} arrived in combat state {CombatState}. Holding it until combat ends");
+			_outOfCombatActionsWaitingForCombatEnd.Add(action);
 		}
 		else
 		{

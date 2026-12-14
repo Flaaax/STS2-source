@@ -5,11 +5,14 @@ using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Models.Powers;
+using MegaCrit.Sts2.Core.Nodes.Vfx.Forms;
 
 namespace MegaCrit.Sts2.Core.Models.Cards;
 
 public sealed class ReaperForm : CardModel
 {
+	protected override IEnumerable<string> ExtraRunAssetPaths => NReaperFormVfx.AssetPaths;
+
 	protected override IEnumerable<IHoverTip> ExtraHoverTips => new global::_003C_003Ez__ReadOnlySingleElementList<IHoverTip>(HoverTipFactory.FromPower<DoomPower>());
 
 	public ReaperForm()

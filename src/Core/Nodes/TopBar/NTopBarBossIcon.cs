@@ -164,8 +164,8 @@ public partial class NTopBarBossIcon : NClickableControl
 		if (dominion != null)
 		{
 			LocString locString = new LocString("ascension", "DREAD.title");
-			EncounterModel encounterModel2 = _runState.Act.SecondBossEncounter ?? _runState.Act.BossEncounter;
-			locString.Add("BossName", encounterModel2.Title);
+			EncounterModel dominionBossEncounter = _runState.Act.DominionBossEncounter;
+			locString.Add("BossName", dominionBossEncounter.Title);
 			_hoverTips.Add(new HoverTip(locString, dominion.Description));
 			_hoverTips.AddRange(dominion.ExtraHoverTips);
 		}

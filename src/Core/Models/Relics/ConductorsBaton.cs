@@ -14,7 +14,7 @@ namespace MegaCrit.Sts2.Core.Models.Relics;
 
 public sealed class ConductorsBaton : RelicModel
 {
-	private bool _triggeredThisTurn;
+	private HashSet<int> _triggeredCompletions = new HashSet<int>();
 
 	public override RelicRarity Rarity => RelicRarity.Rare;
 
@@ -31,17 +31,31 @@ public sealed class ConductorsBaton : RelicModel
 		{
 			return Task.CompletedTask;
 		}
-		_triggeredThisTurn = false;
+		_triggeredCompletions.Clear();
 		return Task.CompletedTask;
 	}
 
 	public override async Task AfterCardPlayed(PlayerChoiceContext choiceContext, CardPlay cardPlay)
 	{
-		if (cardPlay.Card.Owner == base.Owner && CombatManager.Instance.IsInProgress && !_triggeredThisTurn && MelodyCmd.MelodiesThisTurn(base.Owner) >= 3)
+		if (cardPlay.Card.Owner == base.Owner && CombatManager.Instance.IsInProgress)
 		{
-			_triggeredThisTurn = true;
-			Flash();
-			await PowerCmd.Apply<ConductorsBatonPower>(choiceContext, base.Owner.Creature, 1m, base.Owner.Creature, null);
+			int? num = MelodyCmd.AllMelodiesCompletion(cardPlay);
+			if (num.HasValue && _triggeredCompletions.Add(num.Value))
+			{
+				Flash();
+				await PowerCmd.Apply<ConductorsBatonPower>(choiceContext, base.Owner.Creature, 1m, base.Owner.Creature, null);
+			}
 		}
+	}
+
+	protected override void DeepCloneFields()
+	{
+		base.DeepCloneFields();
+		HashSet<int> hashSet = new HashSet<int>();
+		foreach (int triggeredCompletion in _triggeredCompletions)
+		{
+			hashSet.Add(triggeredCompletion);
+		}
+		_triggeredCompletions = hashSet;
 	}
 }

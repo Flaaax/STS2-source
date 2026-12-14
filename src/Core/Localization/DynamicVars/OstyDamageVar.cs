@@ -50,7 +50,7 @@ public class OstyDamageVar : DynamicVar
 			num = Hook.ModifyDamage(card.Owner.RunState, combatState, target, card.Owner.Osty, base.BaseValue, Props, card, null, ModifyDamageHookType.All, previewMode, out IEnumerable<AbstractModel> _);
 			if (target != null)
 			{
-				List<DamageResult> damageResultsPreview = CreatureCmd.GetDamageResultsPreview(card.Owner.RunState, card.CombatState, target, num, Props, card.Owner.Creature, card);
+				List<DamageResult> damageResultsPreview = CreatureCmd.GetDamageResultsPreview(card.Owner.RunState, card.CombatState, target, num, Props, card.Owner.Creature, card, DamagePreviewTiming.Immediate);
 				num = damageResultsPreview.Sum((DamageResult d) => d.TotalDamage + d.OverkillDamage);
 			}
 		}

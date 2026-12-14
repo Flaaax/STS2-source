@@ -83,7 +83,6 @@ public class RestSiteSynchronizer : IDisposable
 		{
 			_runLobby.RemotePlayerDisconnected -= OnPeerDisconnected;
 		}
-		_hoverMessageTask?.Dispose();
 		_hoverMessageTask = null;
 	}
 

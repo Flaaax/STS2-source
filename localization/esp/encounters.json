@@ -48,7 +48,7 @@
   "FABRICATOR_NORMAL.loss": "Los bots del [gold]{encounter}[/gold] pulverizaron a {character}.",
   "FABRICATOR_NORMAL.title": "mecafabricante",
   "FAKE_MERCHANT_EVENT_ENCOUNTER.loss": "{character} enfrentó la furia de... [gold]{encounter}[/gold]",
-  "FAKE_MERCHANT_EVENT_ENCOUNTER.title": "¡¿el Comerciante?!",
+  "FAKE_MERCHANT_EVENT_ENCOUNTER.title": "¡¿El Comerciante?!",
   "FLYCONID_NORMAL.loss": "[gold]{encounter}[/gold] absorbieron a {character}.",
   "FLYCONID_NORMAL.title": "Hongo y baba",
   "FLYCONID_WEAK.loss": "Un [gold]{encounter}[/gold] acabó con {character}.",

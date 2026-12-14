@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.Threading;
 using System.Threading.Tasks;
 using Godot;
@@ -42,6 +43,8 @@ public partial class NGrandFinaleVfx : Node2D
 	private const float _hitDuration = 0.0125f;
 
 	public const float totalAnticipationDuration = 1.625f;
+
+	public static IEnumerable<string> AssetPaths => new global::_003C_003Ez__ReadOnlySingleElementList<string>(scenePath);
 
 	public static NGrandFinaleVfx? Create(Creature creature)
 	{

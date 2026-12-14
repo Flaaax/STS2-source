@@ -85,6 +85,15 @@ public class RoomSet
 		}
 	}
 
+	/// <summary>
+	/// The boss whose dominion applies to the act in Dread: the second boss when the act has two.
+	/// Generic so the live act (encounters) and a saved act (ids) share one rule.
+	/// </summary>
+	public static T DominionBoss<T>(T boss, T? secondBoss) where T : class
+	{
+		return secondBoss ?? boss;
+	}
+
 	public void MarkVisited(RoomType roomType)
 	{
 		switch (roomType)

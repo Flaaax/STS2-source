@@ -14,7 +14,7 @@ public sealed class Coda : CardModel
 {
 	private const int _costReductionPerMelody = 2;
 
-	protected override bool ShouldGlowGoldInternal => MelodyCmd.MelodiesThisTurn(base.Owner) > 0;
+	protected override bool ShouldGlowGoldInternal => MelodyCmd.MelodyCount(base.Owner) > 0;
 
 	protected override IEnumerable<IHoverTip> ExtraHoverTips => new global::_003C_003Ez__ReadOnlyArray<IHoverTip>(new IHoverTip[3]
 	{
@@ -23,7 +23,7 @@ public sealed class Coda : CardModel
 		HoverTipFactory.Static(StaticHoverTip.KiMelody)
 	});
 
-	protected override IEnumerable<DynamicVar> CanonicalVars => new global::_003C_003Ez__ReadOnlySingleElementList<DynamicVar>(new DamageVar(40m, ValueProp.Move));
+	protected override IEnumerable<DynamicVar> CanonicalVars => new global::_003C_003Ez__ReadOnlySingleElementList<DynamicVar>(new DamageVar(45m, ValueProp.Move));
 
 	public Coda()
 		: base(6, CardType.Attack, CardRarity.Rare, TargetType.AnyEnemy)
@@ -41,7 +41,7 @@ public sealed class Coda : CardModel
 		{
 			return false;
 		}
-		int num = 2 * MelodyCmd.MelodiesThisTurn(base.Owner);
+		int num = 2 * MelodyCmd.MelodyCount(base.Owner);
 		if (num == 0)
 		{
 			return false;

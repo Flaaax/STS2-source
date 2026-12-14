@@ -20,7 +20,7 @@ public partial class NBasicTrail : Line2D
 		base.GlobalRotation = 0f;
 		base.GlobalScale = Vector2.One;
 		AddPoint(_target.GlobalPosition);
-		if (base.Points.Length > _maxSegments)
+		if (GetPointCount() > _maxSegments)
 		{
 			RemovePoint(0);
 		}

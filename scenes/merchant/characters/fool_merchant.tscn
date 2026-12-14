@@ -1,7 +1,7 @@
 [gd_scene load_steps=3 format=3 uid="uid://bp0l3ei8t6yyk"]
 
 [ext_resource type="Script" uid="uid://b2ww8leotjikm" path="res://src/Core/Nodes/Screens/Shops/NMerchantCharacter.cs" id="1_37vf3"]
-[ext_resource type="SpineSkeletonDataResource" uid="uid://doh4bkjtncyr0" path="res://animations/characters/fool/fool_skel_data.tres" id="2_dapf5"]
+[ext_resource type="SpineSkeletonDataResource" uid="uid://od2hvbi3q32h" path="res://animations/merchant/fool/fool_merchant_skel_data.tres" id="2_dapf5"]
 
 [node name="FoolMerchant" type="Node2D"]
 script = ExtResource("1_37vf3")

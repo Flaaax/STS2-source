@@ -16,7 +16,7 @@ public sealed class AeonglassBoss : EncounterModel
 
 	public override string BossNodePath => "res://images/map/placeholder/" + base.Id.Entry.ToLowerInvariant() + "_icon";
 
-	public override string CustomBgm => "event:/music/act3_boss_queen";
+	public override string CustomBgm => "event:/music/act3_boss_aeonglass";
 
 	protected override bool HasCustomBackground => false;
 

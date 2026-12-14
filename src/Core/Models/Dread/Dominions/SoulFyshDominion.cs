@@ -25,7 +25,7 @@ public class SoulFyshDominion : DominionModel
 		AssertMutable();
 		foreach (Player player in players)
 		{
-			await CardPileCmd.AddToCombatAndPreview<Beckon>(player.Creature, PileType.Draw, 1, player, CardPilePosition.Random);
+			await CardPileCmd.AddToCombatAndPreview<Beckon>(player.Creature, PileType.Draw, 1, null, CardPilePosition.Random);
 		}
 	}
 }

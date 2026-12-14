@@ -13,7 +13,6 @@ using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models.Relics;
 using MegaCrit.Sts2.Core.Nodes.Audio;
 using MegaCrit.Sts2.Core.Runs;
-using MegaCrit.Sts2.Core.Saves;
 using MegaCrit.Sts2.Core.TestSupport;
 
 namespace MegaCrit.Sts2.Core.Models.Events;
@@ -121,7 +120,7 @@ public sealed class WelcomeToWongos : EventModel
 
 	private async Task<LocString> CheckObtainWongoBadge(int pointsEarned)
 	{
-		int wongoPoints = SaveManager.Instance.Progress.WongoPoints;
+		int wongoPoints = base.Owner.UnlockState.WongoPoints;
 		int num = wongoPoints % 2000;
 		int num2 = num + pointsEarned;
 		int num3 = wongoPoints + pointsEarned;

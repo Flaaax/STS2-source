@@ -39,7 +39,7 @@ public sealed class BeatingRemnant : RelicModel
 	/// The ModifyDamageX hooks will have already run for that initial damage to Osty, and we currently can't re-run
 	/// them for the trample damage.
 	/// </summary>
-	public override decimal ModifyHpLostAfterOsty(Creature target, decimal amount, ValueProp props, Creature? dealer, CardModel? cardSource)
+	public override decimal ModifyHpLostAfterOsty(Creature target, decimal amount, ValueProp props, Creature? dealer, CardModel? cardSource, DamagePreviewTiming timing)
 	{
 		if (!CombatManager.Instance.IsInProgress)
 		{

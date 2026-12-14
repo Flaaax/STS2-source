@@ -16,11 +16,7 @@ public sealed class BowSmack : CardModel
 {
 	protected override bool ShouldGlowGoldInternal => base.CombatState?.HittableEnemies.Any(ArrowCmd.CreatureIsImpaledByArrow) ?? false;
 
-	protected override IEnumerable<IHoverTip> ExtraHoverTips => new global::_003C_003Ez__ReadOnlyArray<IHoverTip>(new IHoverTip[2]
-	{
-		HoverTipFactory.FromPower<ImpaledPower>(),
-		base.EnergyHoverTip
-	});
+	protected override IEnumerable<IHoverTip> ExtraHoverTips => new global::_003C_003Ez__ReadOnlySingleElementList<IHoverTip>(HoverTipFactory.FromPower<ImpaledPower>());
 
 	protected override IEnumerable<DynamicVar> CanonicalVars => new global::_003C_003Ez__ReadOnlyArray<DynamicVar>(new DynamicVar[2]
 	{

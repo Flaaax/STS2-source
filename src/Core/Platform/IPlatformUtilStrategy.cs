@@ -18,7 +18,8 @@ internal interface IPlatformUtilStrategy
 
 	bool TryOpenInviteDialog(INetGameService gameService);
 
-	void OpenUrl(string url);
+	/// <returns>False if the OS reported that it could not open the link.</returns>
+	bool OpenUrl(WebLink link);
 
 	void OpenVirtualKeyboard();
 

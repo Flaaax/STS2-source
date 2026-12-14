@@ -5,6 +5,7 @@ using Godot.Collections;
 using MegaCrit.Sts2.addons.mega_text;
 using MegaCrit.Sts2.Core.Assets;
 using MegaCrit.Sts2.Core.Helpers;
+using MegaCrit.Sts2.Core.Localization;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Nodes.GodotExtensions;
 using MegaCrit.Sts2.Core.RichTextTags;
@@ -47,7 +48,7 @@ public partial class NAncientNameBanner : Control
 	public override void _Ready()
 	{
 		_titleLabel = GetNode<MegaRichTextLabel>("%Title");
-		string text = _ancient.Title.GetFormattedText().ToUpper();
+		string text = _ancient.Title.GetFormattedText().ToUpper(LocManager.Instance.CultureInfo);
 		_ancientBannerEffect = new RichTextAncientBanner();
 		_ancientBannerEffect.CenterCharacter = GetTextCenterGlyphIndex(text, _titleLabel.GetThemeFont(ThemeConstants.RichTextLabel.NormalFont, "RichTextLabel"), _titleLabel.GetThemeFontSize(ThemeConstants.RichTextLabel.NormalFontSize, "RichTextLabel"));
 		_titleLabel.InstallEffect(_ancientBannerEffect);

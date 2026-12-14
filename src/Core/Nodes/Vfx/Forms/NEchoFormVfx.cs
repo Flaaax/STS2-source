@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using Godot;
 using MegaCrit.Sts2.Core.Assets;
 using MegaCrit.Sts2.Core.Bindings.MegaSpine;
@@ -54,6 +55,8 @@ public partial class NEchoFormVfx : NFormVfx
 
 	[Export(PropertyHint.None, "")]
 	private NSpineSpriteCopier? _spineCopier;
+
+	public static IEnumerable<string> AssetPaths => new global::_003C_003Ez__ReadOnlySingleElementList<string>(_scenePath);
 
 	public static NEchoFormVfx? Create(Creature target)
 	{

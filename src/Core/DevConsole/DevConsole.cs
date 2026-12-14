@@ -25,6 +25,14 @@ public class DevConsole
 
 	private readonly string _historyFilePath;
 
+	/// <summary>
+	/// The registered commands that are not networked: they run on the issuing machine only, so one that changes
+	/// run state leaves the peers of a multiplayer run in different states.
+	/// </summary>
+	public IReadOnlySet<string> LocalOnlyCommandNames => (from pair in _commands
+		where !pair.Value.IsNetworked
+		select pair.Key).ToHashSet<string>(StringComparer.OrdinalIgnoreCase);
+
 	public DevConsole(bool shouldAllowDebugCommands)
 	{
 		_historyFilePath = UserDataPathProvider.GetAccountScopedBasePath("console_history.log");

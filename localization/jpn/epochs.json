@@ -295,5 +295,5 @@
   "UNDERDOCKS_EPOCH.title": "地下水路",
   "UNDERDOCKS_EPOCH.unlock": "[gold]地下水路[/gold]へと続く鉄格子から、[purple][sine]腐敗した悪臭[/sine][/purple]が漂ってくる。[green]ぬかるんだ水[/green]が、あなたを呼んでいる……",
   "UNDERDOCKS_EPOCH.unlockInfo": "スコアを稼いで{IsRevealed:アンロック済み|アンロック}。",
-  "UNDERDOCKS_EPOCH.unlockText": "もう一つの第1層、[blue]地下水路[/blue]をアンロックした。"
+  "UNDERDOCKS_EPOCH.unlockText": "第1層の別マップ、[blue]地下水路[/blue]をアンロックした。"
 }

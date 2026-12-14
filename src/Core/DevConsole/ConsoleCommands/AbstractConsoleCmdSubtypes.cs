@@ -46,105 +46,111 @@ public static class AbstractConsoleCmdSubtypes
 	private static readonly Type _t12 = typeof(DrawConsoleCmd);
 
 	[DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.PublicParameterlessConstructor)]
-	private static readonly Type _t13 = typeof(DumpConsoleCmd);
+	private static readonly Type _t13 = typeof(DrinkConsoleCmd);
 
 	[DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.PublicParameterlessConstructor)]
-	private static readonly Type _t14 = typeof(EnchantConsoleCmd);
+	private static readonly Type _t14 = typeof(DumpConsoleCmd);
 
 	[DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.PublicParameterlessConstructor)]
-	private static readonly Type _t15 = typeof(EnergyConsoleCmd);
+	private static readonly Type _t15 = typeof(EnchantConsoleCmd);
 
 	[DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.PublicParameterlessConstructor)]
-	private static readonly Type _t16 = typeof(EventConsoleCmd);
+	private static readonly Type _t16 = typeof(EnergyConsoleCmd);
 
 	[DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.PublicParameterlessConstructor)]
-	private static readonly Type _t17 = typeof(FightConsoleCmd);
+	private static readonly Type _t17 = typeof(EventConsoleCmd);
 
 	[DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.PublicParameterlessConstructor)]
-	private static readonly Type _t18 = typeof(GetLogsConsoleCmd);
+	private static readonly Type _t18 = typeof(FightConsoleCmd);
 
 	[DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.PublicParameterlessConstructor)]
-	private static readonly Type _t19 = typeof(GodModeConsoleCmd);
+	private static readonly Type _t19 = typeof(GetLogsConsoleCmd);
 
 	[DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.PublicParameterlessConstructor)]
-	private static readonly Type _t20 = typeof(GoldConsoleCmd);
+	private static readonly Type _t20 = typeof(GodModeConsoleCmd);
 
 	[DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.PublicParameterlessConstructor)]
-	private static readonly Type _t21 = typeof(HealConsoleCmd);
+	private static readonly Type _t21 = typeof(GoldConsoleCmd);
 
 	[DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.PublicParameterlessConstructor)]
-	private static readonly Type _t22 = typeof(InstantConsoleCmd);
+	private static readonly Type _t22 = typeof(HealConsoleCmd);
 
 	[DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.PublicParameterlessConstructor)]
-	private static readonly Type _t23 = typeof(KillConsoleCmd);
+	private static readonly Type _t23 = typeof(InstantConsoleCmd);
 
 	[DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.PublicParameterlessConstructor)]
-	private static readonly Type _t24 = typeof(LeaderboardConsoleCmd);
+	private static readonly Type _t24 = typeof(KillConsoleCmd);
 
 	[DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.PublicParameterlessConstructor)]
-	private static readonly Type _t25 = typeof(LogConsoleCmd);
+	private static readonly Type _t25 = typeof(LeaderboardConsoleCmd);
 
 	[DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.PublicParameterlessConstructor)]
-	private static readonly Type _t26 = typeof(MultiplayerConsoleCmd);
+	private static readonly Type _t26 = typeof(LogConsoleCmd);
 
 	[DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.PublicParameterlessConstructor)]
-	private static readonly Type _t27 = typeof(NetDropConsoleCmd);
+	private static readonly Type _t27 = typeof(MultiplayerConsoleCmd);
 
 	[DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.PublicParameterlessConstructor)]
-	private static readonly Type _t28 = typeof(OpenConsoleCmd);
+	private static readonly Type _t28 = typeof(NetDropConsoleCmd);
 
 	[DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.PublicParameterlessConstructor)]
-	private static readonly Type _t29 = typeof(PotionConsoleCmd);
+	private static readonly Type _t29 = typeof(OpenConsoleCmd);
 
 	[DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.PublicParameterlessConstructor)]
-	private static readonly Type _t30 = typeof(RelicConsoleCmd);
+	private static readonly Type _t30 = typeof(PlayConsoleCmd);
 
 	[DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.PublicParameterlessConstructor)]
-	private static readonly Type _t31 = typeof(RemoveCardConsoleCmd);
+	private static readonly Type _t31 = typeof(PotionConsoleCmd);
 
 	[DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.PublicParameterlessConstructor)]
-	private static readonly Type _t32 = typeof(RoomConsoleCmd);
+	private static readonly Type _t32 = typeof(RelicConsoleCmd);
 
 	[DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.PublicParameterlessConstructor)]
-	private static readonly Type _t33 = typeof(ScreenshotConsoleCmd);
+	private static readonly Type _t33 = typeof(RemoveCardConsoleCmd);
 
 	[DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.PublicParameterlessConstructor)]
-	private static readonly Type _t34 = typeof(SentryConsoleCmd);
+	private static readonly Type _t34 = typeof(RoomConsoleCmd);
 
 	[DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.PublicParameterlessConstructor)]
-	private static readonly Type _t35 = typeof(StarsConsoleCmd);
+	private static readonly Type _t35 = typeof(ScreenshotConsoleCmd);
 
 	[DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.PublicParameterlessConstructor)]
-	private static readonly Type _t36 = typeof(SubmenuConsoleCmd);
+	private static readonly Type _t36 = typeof(SentryConsoleCmd);
 
 	[DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.PublicParameterlessConstructor)]
-	private static readonly Type _t37 = typeof(TrailerConsoleCmd);
+	private static readonly Type _t37 = typeof(StarsConsoleCmd);
 
 	[DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.PublicParameterlessConstructor)]
-	private static readonly Type _t38 = typeof(TravelConsoleCmd);
+	private static readonly Type _t38 = typeof(SubmenuConsoleCmd);
 
 	[DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.PublicParameterlessConstructor)]
-	private static readonly Type _t39 = typeof(UnlockConsoleCmd);
+	private static readonly Type _t39 = typeof(TrailerConsoleCmd);
 
 	[DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.PublicParameterlessConstructor)]
-	private static readonly Type _t40 = typeof(UnseePopupConsoleCmd);
+	private static readonly Type _t40 = typeof(TravelConsoleCmd);
 
 	[DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.PublicParameterlessConstructor)]
-	private static readonly Type _t41 = typeof(UpgradeCardConsoleCmd);
+	private static readonly Type _t41 = typeof(UnlockConsoleCmd);
 
 	[DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.PublicParameterlessConstructor)]
-	private static readonly Type _t42 = typeof(WinConsoleCmd);
+	private static readonly Type _t42 = typeof(UnseePopupConsoleCmd);
 
-	private static readonly Type[] _subtypes = new Type[43]
+	[DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.PublicParameterlessConstructor)]
+	private static readonly Type _t43 = typeof(UpgradeCardConsoleCmd);
+
+	[DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.PublicParameterlessConstructor)]
+	private static readonly Type _t44 = typeof(WinConsoleCmd);
+
+	private static readonly Type[] _subtypes = new Type[45]
 	{
 		_t0, _t1, _t2, _t3, _t4, _t5, _t6, _t7, _t8, _t9,
 		_t10, _t11, _t12, _t13, _t14, _t15, _t16, _t17, _t18, _t19,
 		_t20, _t21, _t22, _t23, _t24, _t25, _t26, _t27, _t28, _t29,
 		_t30, _t31, _t32, _t33, _t34, _t35, _t36, _t37, _t38, _t39,
-		_t40, _t41, _t42
+		_t40, _t41, _t42, _t43, _t44
 	};
 
-	public static int Count => 43;
+	public static int Count => 45;
 
 	public static IReadOnlyList<Type> All => _subtypes;
 

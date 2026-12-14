@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using Godot;
 using MegaCrit.Sts2.Core.Assets;
 using MegaCrit.Sts2.Core.Bindings.MegaSpine;
@@ -36,6 +37,8 @@ public partial class NReaperFormVfx : NFormVfx
 
 	[Export(PropertyHint.None, "")]
 	private NSpineSpriteBoneFollower? _boneFollower;
+
+	public static IEnumerable<string> AssetPaths => new global::_003C_003Ez__ReadOnlySingleElementList<string>(_scenePath);
 
 	public static NReaperFormVfx? Create(Creature target)
 	{

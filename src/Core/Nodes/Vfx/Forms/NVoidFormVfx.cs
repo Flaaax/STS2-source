@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using Godot;
 using MegaCrit.Sts2.Core.Assets;
 using MegaCrit.Sts2.Core.Bindings.MegaSpine;
@@ -52,6 +53,8 @@ public partial class NVoidFormVfx : NFormVfx
 
 	[Export(PropertyHint.None, "")]
 	private Node2D _glow;
+
+	public static IEnumerable<string> AssetPaths => new global::_003C_003Ez__ReadOnlySingleElementList<string>(_scenePath);
 
 	public static NVoidFormVfx? Create(Creature target)
 	{

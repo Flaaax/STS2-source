@@ -52,6 +52,12 @@ public class UnlockState
 	public int NumberOfRuns { get; }
 
 	/// <summary>
+	/// The player's lifetime Wongo points when the run started. Only meaningful on a single player's unlock state; the
+	/// shared unlock set and <see cref="F:MegaCrit.Sts2.Core.Unlocks.UnlockState.all" /> and <see cref="F:MegaCrit.Sts2.Core.Unlocks.UnlockState.none" /> hold 0.
+	/// </summary>
+	public int WongoPoints { get; }
+
+	/// <summary>
 	/// Returns the all the characters that the player has unlocked.
 	/// </summary>
 	public IEnumerable<CharacterModel> Characters
@@ -137,11 +143,12 @@ public class UnlockState
 	/// <summary>
 	/// Injection constructor.
 	/// </summary>
-	public UnlockState(IEnumerable<string> unlockedEpochIds, IEnumerable<ModelId> encountersSeen, int numberOfRuns)
+	public UnlockState(IEnumerable<string> unlockedEpochIds, IEnumerable<ModelId> encountersSeen, int numberOfRuns, int wongoPoints = 0)
 	{
 		_unlockedEpochIds = unlockedEpochIds.Where(IsValidEpoch).ToHashSet();
 		_encountersSeen = encountersSeen.ToHashSet();
 		NumberOfRuns = numberOfRuns;
+		WongoPoints = wongoPoints;
 	}
 
 	/// <summary>
@@ -154,7 +161,8 @@ public class UnlockState
 			where e.State == EpochState.Revealed
 			select e.Id).Where(IsValidEpoch).ToHashSet();
 		_encountersSeen = progress.EncounterStats.Keys.Where((ModelId id) => ModelDb.GetByIdOrNull<AbstractModel>(id) is EncounterModel).ToHashSet();
-		NumberOfRuns = progress.NumberOfRuns;
+		NumberOfRuns = progress.GetTotalNumberOfRuns();
+		WongoPoints = progress.WongoPoints;
 	}
 
 	/// <summary>
@@ -207,7 +215,8 @@ public class UnlockState
 		{
 			UnlockedEpochs = _unlockedEpochIds.ToList(),
 			EncountersSeen = _encountersSeen.ToList(),
-			NumberOfRuns = NumberOfRuns
+			NumberOfRuns = NumberOfRuns,
+			WongoPoints = WongoPoints
 		};
 	}
 
@@ -219,6 +228,6 @@ public class UnlockState
 		}
 		List<ModelId> encountersSeen = (from e in unlockState.EncountersSeen.Select(SaveUtil.EncounterOrDeprecated)
 			select e.Id).ToHashSet().ToList();
-		return new UnlockState(unlockState.UnlockedEpochs, encountersSeen, unlockState.NumberOfRuns);
+		return new UnlockState(unlockState.UnlockedEpochs, encountersSeen, unlockState.NumberOfRuns, unlockState.WongoPoints.GetValueOrDefault());
 	}
 }

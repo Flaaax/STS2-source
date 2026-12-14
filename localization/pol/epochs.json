@@ -82,7 +82,7 @@
   "DREAD_EPOCH.unlock": "Odblokowano [aqua]Tryb Grozy[/aqua].",
   "DREAD_EPOCH.unlockInfo": "{IsRevealed:Ukończono|Ukończ} [blue]10.[/blue] poziom [red]Wyniesienia[/red] na wszystkich postaciach{IsRevealed:|, aby odkryć tę Epokę}.",
   "DREAD_EPOCH.unlockText": "Odblokowano tryb gry: Groza.",
-  "EVENT1_EPOCH.description": "[jitter]„Kra... Kra, kra!!”[/jitter]\nCo za upokarzająca klęska... niszczycielscy najeźdzcy bez przerwy dewastowali miejsca kultu.\n\nCzy [blue]Mazaleth[/blue] nas opuścił?\n\nPrzez inwazję robali w [gold]Iglicy[/gold] zaczęło brakować pożywienia. [blue]Kultyści[/blue] z trudem przebrnęli przez [green][sine]wodorosty[/sine][/green]\ni zmagali się z różnymi [purple][jitter]podwodnymi stworzeniami[/jitter][/purple], aby przedostać się do niższych szczebli [gold]Iglicy[/gold].",
+  "EVENT1_EPOCH.description": "[jitter]„Kra... Kra, kra!!”[/jitter]\nCo za upokarzająca klęska... niszczycielscy najeźdzcy bez przerwy dewastują miejsca kultu.\n\nCzy [blue]Mazaleth[/blue] nas opuścił?\n\nPrzez inwazję robali w [gold]Iglicy[/gold] zaczyna brakować pożywienia. [blue]Kultyści[/blue] uciekają na niższe szczeble Iglicy, gdzie żywią się [green][sine]wodorostami[/sine][/green] i różnymi [purple][jitter]podwodnymi stworzeniami[/jitter][/purple], aby przeżyć.",
   "EVENT1_EPOCH.title": "Kultyści",
   "EVENT1_EPOCH.unlockInfo": "{IsRevealed:Odblokowano|Odblokuj} przez gromadzenie punktów.",
   "EVENT1_EPOCH.unlockText": "Odblokowano wydarzenie: [blue]{Event}[/blue].",

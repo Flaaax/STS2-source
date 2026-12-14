@@ -38,6 +38,8 @@ public partial class NRunHistoryPlayerIcon : NButton
 
 	private TextureRect _ascensionIconDread;
 
+	private TextureRect _ascensionIconDreadLoss;
+
 	private TextureRect _ascensionIconBlitz;
 
 	private MegaLabel _ascensionLabel;
@@ -51,6 +53,10 @@ public partial class NRunHistoryPlayerIcon : NButton
 	private readonly List<IHoverTip> _hoverTips = new List<IHoverTip>();
 
 	private GameMode _gameMode;
+
+	private bool _won;
+
+	private bool _isCustom;
 
 	private Tween? _tween;
 
@@ -66,6 +72,7 @@ public partial class NRunHistoryPlayerIcon : NButton
 		_achievementLock = GetNode<Control>("%AchievementLock");
 		_ascensionIconStandard = GetNode<TextureRect>("%AscensionIconStandard");
 		_ascensionIconDread = GetNode<TextureRect>("%AscensionIconDread");
+		_ascensionIconDreadLoss = GetNode<TextureRect>("%AscensionIconDreadLoss");
 		_ascensionIconBlitz = GetNode<TextureRect>("%AscensionIconBlitz");
 		_ascensionLabel = GetNode<MegaLabel>("%AscensionLabel");
 		_selectionReticle = GetNode<NSelectionReticle>("%SelectionReticle");
@@ -78,6 +85,8 @@ public partial class NRunHistoryPlayerIcon : NButton
 	{
 		Player = player;
 		_gameMode = history.GameMode;
+		_won = history.Win;
+		_isCustom = history.IsCustomGame;
 		int num = AscensionManager.ClampToMode(history.GameMode, history.Ascension);
 		CharacterModel characterModel = SaveUtil.CharacterOrDeprecated(player.Character);
 		_icon.Texture = characterModel.IconTexture;
@@ -92,7 +101,16 @@ public partial class NRunHistoryPlayerIcon : NButton
 		}
 		locString2.Add("ascensions", list);
 		_achievementLock.Visible = GameModeHelper.AreAchievementsAndEpochsLockedForHistory(history);
-		_ascensionLabel.SetTextAutoSize((num > 0) ? num.ToString() : string.Empty);
+		if (history.GameMode == GameMode.Dread)
+		{
+			ulong num2 = ((history.Players.Count > 1) ? PlatformUtil.GetLocalPlayerId(history.PlatformType) : 1);
+			int? num3 = ((history.DreadStreak < 0 || player.Id != num2) ? ((int?)null) : ((!history.Win) ? new int?(history.DreadStreak) : new int?(history.DreadStreak + 1)));
+			_ascensionLabel.SetTextAutoSize((history.IsCustomGame || (num3 ?? 1) == 0) ? string.Empty : (num3?.ToString() ?? "?"));
+		}
+		else
+		{
+			_ascensionLabel.SetTextAutoSize((num > 0) ? num.ToString() : string.Empty);
+		}
 		LocString locString3 = new LocString("run_history", "PLAYER_HOVER");
 		if (history.Players.Count > 1)
 		{
@@ -142,14 +160,15 @@ public partial class NRunHistoryPlayerIcon : NButton
 		{
 			if (_gameMode == GameMode.Dread)
 			{
-				_ascensionIconDread.Visible = true;
+				_ascensionIconDread.Visible = _isCustom || _won;
+				_ascensionIconDreadLoss.Visible = !_isCustom && !_won;
 			}
 		}
 		else
 		{
 			_ascensionIconStandard.Visible = _gameMode != GameMode.Blitz && _gameMode != GameMode.Dread;
-			_ascensionIconDread.Visible = _gameMode == GameMode.Dread;
-			_ascensionIconStandard.Visible = _gameMode != GameMode.Blitz && _gameMode != GameMode.Dread;
+			_ascensionIconDread.Visible = _gameMode == GameMode.Dread && (_isCustom || _won);
+			_ascensionIconDreadLoss.Visible = _gameMode == GameMode.Dread && !_isCustom && !_won;
 			_ascensionIconBlitz.Visible = _gameMode == GameMode.Blitz;
 		}
 		_tween?.Kill();
@@ -171,6 +190,7 @@ public partial class NRunHistoryPlayerIcon : NButton
 	{
 		_ascensionIconStandard.Visible = false;
 		_ascensionIconDread.Visible = false;
+		_ascensionIconDreadLoss.Visible = false;
 		_ascensionIconBlitz.Visible = false;
 		_ascensionLabel.Visible = false;
 	}

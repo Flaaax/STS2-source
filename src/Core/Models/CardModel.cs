@@ -414,7 +414,32 @@ public abstract class CardModel : AbstractModel
 	/// The pile which this card is in.
 	/// Can be null when used by Card HoverTips, Card Rewards, Card Library, things like that.
 	/// </summary>
-	public CardPile? Pile => _owner?.Piles.FirstOrDefault((CardPile p) => p.Cards.Contains(this));
+	public CardPile? Pile
+	{
+		get
+		{
+			if (_owner == null)
+			{
+				return null;
+			}
+			IReadOnlyList<CardPile> readOnlyList = _owner.PlayerCombatState?.AllPiles;
+			if (readOnlyList != null)
+			{
+				for (int i = 0; i < readOnlyList.Count; i++)
+				{
+					if (readOnlyList[i].Cards.Contains(this))
+					{
+						return readOnlyList[i];
+					}
+				}
+			}
+			if (_owner.Deck.Cards.Contains(this))
+			{
+				return _owner.Deck;
+			}
+			return _owner.Piles.FirstOrDefault((CardPile p) => p.Cards.Contains(this));
+		}
+	}
 
 	/// <summary>
 	/// This card's "official" starting energy cost.
@@ -1055,6 +1080,10 @@ public abstract class CardModel : AbstractModel
 		get
 		{
 			List<IHoverTip> list = ExtraHoverTips.ToList();
+			if (Description.GetRawText().Contains(":energyIcons("))
+			{
+				list.Add(EnergyHoverTip);
+			}
 			if (Enchantment != null)
 			{
 				list.AddRange(Enchantment.HoverTips);
@@ -1571,8 +1600,8 @@ public abstract class CardModel : AbstractModel
 		{
 			if (cardKeyword switch
 			{
-				CardKeyword.Sly => IsSlyThisTurn, 
-				CardKeyword.Retain => ShouldRetainThisTurn, 
+				CardKeyword.Sly => keywords.Contains(CardKeyword.Sly) || HasSingleTurnSly, 
+				CardKeyword.Retain => keywords.Contains(CardKeyword.Retain) || HasSingleTurnRetain, 
 				_ => keywords.Contains(cardKeyword), 
 			})
 			{

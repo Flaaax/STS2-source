@@ -11,6 +11,7 @@ using Godot;
 using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.Helpers;
 using MegaCrit.Sts2.Core.Logging;
+using MegaCrit.Sts2.Core.Modding;
 using MegaCrit.Sts2.Core.Nodes.Debug;
 using MegaCrit.Sts2.Core.Nodes.GodotExtensions;
 using MegaCrit.Sts2.Core.Runs;
@@ -552,9 +553,13 @@ public class GetLogsConsoleCmd : AbstractConsoleCmd
 		{
 			yield break;
 		}
+		string modDataDir = Path.Combine(accountBasePath, ModStorage.AccountFolderName) + Path.DirectorySeparatorChar;
 		foreach (string item in Directory.EnumerateFiles(accountBasePath, "*", SearchOption.AllDirectories))
 		{
-			yield return item;
+			if (!item.StartsWith(modDataDir, StringComparison.Ordinal))
+			{
+				yield return item;
+			}
 		}
 	}
 

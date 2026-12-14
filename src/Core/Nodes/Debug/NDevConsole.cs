@@ -68,6 +68,13 @@ public partial class NDevConsole : Panel
 	/// </summary>
 	public static NDevConsole? InstanceOrNull => _instance;
 
+	/// <summary>
+	/// Raised on every peer after a networked command ran here, with the command text and what it returned. The
+	/// result is otherwise only printed to this machine's console, so nothing else can tell a command that failed
+	/// from one that worked.
+	/// </summary>
+	public event Action<string, CmdResult>? NetCommandProcessed;
+
 	public static CanvasLayer? Create()
 	{
 		if (TestMode.IsOn)
@@ -690,30 +697,31 @@ public partial class NDevConsole : Panel
 	public Task ProcessNetCommand(Player? player, string netCommand)
 	{
 		Exception ex = null;
-		CmdResult cmdResult;
+		CmdResult arg;
 		try
 		{
-			cmdResult = _devConsole.ProcessNetCommand(player, netCommand);
+			arg = _devConsole.ProcessNetCommand(player, netCommand);
 		}
 		catch (Exception ex2)
 		{
-			cmdResult = new CmdResult(success: false, $"An exception occurred: {ex2}");
+			arg = new CmdResult(success: false, $"An exception occurred: {ex2}");
 			ex = ex2;
 		}
-		if (cmdResult.success)
+		this.NetCommandProcessed?.Invoke(netCommand, arg);
+		if (arg.success)
 		{
 			RichTextLabel outputBuffer = _outputBuffer;
-			outputBuffer.Text = outputBuffer.Text + cmdResult.msg + "\n";
+			outputBuffer.Text = outputBuffer.Text + arg.msg + "\n";
 		}
 		else
 		{
-			_outputBuffer.Text += $"[color=#ff5555]{_symbolWarning} {cmdResult.msg}[/color]\n";
+			_outputBuffer.Text += $"[color=#ff5555]{_symbolWarning} {arg.msg}[/color]\n";
 		}
 		if (ex != null)
 		{
 			ExceptionDispatchInfo.Capture(ex).Throw();
 		}
-		return cmdResult.task ?? Task.CompletedTask;
+		return arg.task ?? Task.CompletedTask;
 	}
 
 	public void ShowConsole()

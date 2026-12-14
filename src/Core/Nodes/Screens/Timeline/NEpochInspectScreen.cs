@@ -286,7 +286,7 @@ public partial class NEpochInspectScreen : NClickableControl, IScreenContext
 		else
 		{
 			NTimelineScreen.Instance.EnableInput();
-			NTimelineScreen.Instance.HideBackstopAndShowUi(showBackButton: true);
+			TaskHelper.RunSafely(NTimelineScreen.Instance.HideBackstopAndShowUi(showBackButton: true));
 		}
 		base.FocusMode = FocusModeEnum.None;
 		_buttonTween?.FastForwardToCompletion();
@@ -333,27 +333,27 @@ public partial class NEpochInspectScreen : NClickableControl, IScreenContext
 		bool isFast = SaveManager.Instance.PrefsSave.FastMode == FastModeType.Fast;
 		_unlockTween?.Kill();
 		_unlockTween = CreateTween().SetParallel();
-		_unlockTween.TweenProperty(_chains, "scale", Vector2.One * 0.98f, isFast ? 0.25 : 0.5).SetEase(Tween.EaseType.Out).SetTrans(Tween.TransitionType.Expo)
-			.SetDelay(isFast ? 0.25 : 0.5);
+		_unlockTween.TweenProperty(_chains, "scale", Vector2.One * 0.98f, isFast ? 0.2 : 0.5).SetEase(Tween.EaseType.Out).SetTrans(Tween.TransitionType.Expo)
+			.SetDelay(isFast ? 0.2 : 0.5);
 		if (await _unlockTween.AwaitFinished(this) == TweenOutcome.Finished)
 		{
 			_chains.Unlock();
 			await _chains.AwaitSignal(NEpochChains.SignalName.OnAnimationFinished, this);
 			_portraitFlash.Modulate = Colors.White;
 			_unlockTween = CreateTween().SetParallel();
-			_unlockTween.TweenProperty(_portraitFlash, "modulate:a", 0f, isFast ? 0.25 : 0.5);
-			_unlockTween.TweenMethod(Callable.From<float>(UpdateShaderS), _portraitHsv.GetShaderParameter(_s), 1f, isFast ? 0.5 : 1.0).SetEase(Tween.EaseType.Out).SetTrans(Tween.TransitionType.Expo);
-			_unlockTween.TweenMethod(Callable.From<float>(UpdateShaderV), _portraitHsv.GetShaderParameter(_v), 1f, isFast ? 0.5 : 1.0).SetEase(Tween.EaseType.Out).SetTrans(Tween.TransitionType.Expo);
+			_unlockTween.TweenProperty(_portraitFlash, "modulate:a", 0f, isFast ? 0.2 : 0.5);
+			_unlockTween.TweenMethod(Callable.From<float>(UpdateShaderS), _portraitHsv.GetShaderParameter(_s), 1f, isFast ? 0.4 : 1.0).SetEase(Tween.EaseType.Out).SetTrans(Tween.TransitionType.Expo);
+			_unlockTween.TweenMethod(Callable.From<float>(UpdateShaderV), _portraitHsv.GetShaderParameter(_v), 1f, isFast ? 0.4 : 1.0).SetEase(Tween.EaseType.Out).SetTrans(Tween.TransitionType.Expo);
 			_textTween?.Kill();
 			_textTween = CreateTween().SetParallel();
-			_textTween.TweenProperty(_fancyText, "modulate:a", 1f, isFast ? 1.0 : 2.0).SetDelay(isFast ? 0.1 : 0.25);
-			_textTween.TweenProperty(_fancyText, "visible_ratio", 1f, (double)_fancyText.GetTotalCharacterCount() * 0.015).SetDelay(isFast ? 0.25 : 0.5);
+			_textTween.TweenProperty(_fancyText, "modulate:a", 1f, isFast ? 0.8 : 2.0).SetDelay(isFast ? 0.1 : 0.25);
+			_textTween.TweenProperty(_fancyText, "visible_ratio", 1f, (double)_fancyText.GetTotalCharacterCount() * (isFast ? 0.006 : 0.015)).SetDelay(isFast ? 0.2 : 0.5);
 			_buttonTween?.Kill();
 			_buttonTween = CreateTween().SetParallel();
 			_buttonTween.TweenProperty(_closeButton, "modulate:a", 1f, 0.3).SetEase(Tween.EaseType.Out).SetTrans(Tween.TransitionType.Cubic)
-				.SetDelay(isFast ? 0.5 : 1.0);
+				.SetDelay(isFast ? 0.4 : 1.0);
 			_buttonTween.TweenProperty(_closeButton, "position:y", _closeButtonY - 180f, 0.3).SetEase(Tween.EaseType.Out).SetTrans(Tween.TransitionType.Back)
-				.SetDelay(isFast ? 0.5 : 1.0);
+				.SetDelay(isFast ? 0.4 : 1.0);
 			_buttonTween.TweenCallback(Callable.From(_closeButton.Enable));
 			await _unlockTween.AwaitFinished(this);
 		}

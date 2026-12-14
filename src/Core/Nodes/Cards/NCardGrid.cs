@@ -477,11 +477,11 @@ public partial class NCardGrid : Control
 		{
 			if (_targetDrag < Mathf.Min(ScrollLimitBottom, ScrollLimitTop))
 			{
-				_targetDrag = Mathf.Lerp(_targetDrag, Mathf.Min(ScrollLimitBottom, ScrollLimitTop), (float)delta * 12f);
+				_targetDrag = Mathf.Lerp(_targetDrag, Mathf.Min(ScrollLimitBottom, ScrollLimitTop), Mathf.Clamp((float)delta * 12f, 0f, 1f));
 			}
 			else if (_targetDrag > Mathf.Max(ScrollLimitTop, ScrollLimitBottom))
 			{
-				_targetDrag = Mathf.Lerp(_targetDrag, Mathf.Max(ScrollLimitTop, ScrollLimitBottom), (float)delta * 12f);
+				_targetDrag = Mathf.Lerp(_targetDrag, Mathf.Max(ScrollLimitTop, ScrollLimitBottom), Mathf.Clamp((float)delta * 12f, 0f, 1f));
 			}
 		}
 		_scrollContainer.Position = new Vector2(_scrollContainer.Position.X, num);
@@ -661,6 +661,7 @@ public partial class NCardGrid : Control
 			}
 		}
 		_cardRows.Clear();
+		_lastFocusedHolder = null;
 		if (_cards.Count != 0)
 		{
 			int num = 0;

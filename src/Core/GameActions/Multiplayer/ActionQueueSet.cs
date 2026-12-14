@@ -56,6 +56,12 @@ public class ActionQueueSet
 	private bool _isInCombat;
 
 	/// <summary>
+	/// While true, <see cref="M:MegaCrit.Sts2.Core.GameActions.Multiplayer.ActionQueueSet.GetReadyAction" /> skips every <see cref="T:MegaCrit.Sts2.Core.GameActions.GenericHookGameAction" />, whatever its
+	/// <see cref="T:MegaCrit.Sts2.Core.Entities.Multiplayer.GameActionType" />. See <see cref="M:MegaCrit.Sts2.Core.GameActions.Multiplayer.ActionQueueSet.HoldHookActions" />.
+	/// </summary>
+	private bool _isHoldingHookActions;
+
+	/// <summary>
 	/// Set to true by <see cref="M:MegaCrit.Sts2.Core.GameActions.Multiplayer.ActionQueueSet.Reset" /> and back to false by <see cref="M:MegaCrit.Sts2.Core.GameActions.Multiplayer.ActionQueueSet.CombatStarted" />.
 	/// This lets <see cref="M:MegaCrit.Sts2.Core.GameActions.Multiplayer.ActionQueueSet.PopAction(MegaCrit.Sts2.Core.GameActions.GameAction)" /> no-op for actions that were orphaned mid-execution when their queue was
 	/// cleared out from under them.
@@ -225,6 +231,11 @@ public class ActionQueueSet
 				_logger.VeryDebug($"Queue for player {actionQueue.ownerId} is paused and candidate action {gameAction2} has type {gameAction2.ActionType}");
 				continue;
 			}
+			if (_isHoldingHookActions && gameAction2 is GenericHookGameAction)
+			{
+				_logger.VeryDebug($"Hook actions are held and candidate action {gameAction2} is a hook action");
+				continue;
+			}
 			if (gameAction2.State == GameActionState.GatheringPlayerChoice)
 			{
 				_logger.VeryDebug($"Action {gameAction2} at front of player queue {actionQueue.ownerId} is waiting for player choice");
@@ -339,7 +350,6 @@ public class ActionQueueSet
 		foreach (ActionQueue actionQueue in _actionQueues)
 		{
 			actionQueue.isPaused = true;
-			actionQueue.isCancellingPlayerDrivenCombatActions = false;
 		}
 		this.ActionQueueChanged?.Invoke();
 	}
@@ -348,8 +358,8 @@ public class ActionQueueSet
 	/// Cancels all manual combat actions that are enqueued to all queues.
 	/// Manual combat actions are any GameActions that have ActionType != GameActionType.NonCombat and ActionType !=
 	/// GameActionType.Any, and are manually played by the player (i.e. everything except for GenericHookGameAction and
-	/// ReadyToSwitchToEnemyTurnAction). The flag becomes unset when either PauseAllPlayerQueues or UnpauseAllPlayerQueues
-	/// is called.
+	/// ReadyToSwitchToEnemyTurnAction). The flag becomes unset when StopCancellingAllPlayerDrivenCombatActions is called
+	/// or combat ends.
 	/// See the comments in EnqueueWithoutSynchronizing for why this is necessary.
 	/// </summary>
 	public void StartCancellingAllPlayerDrivenCombatActions()
@@ -372,6 +382,45 @@ public class ActionQueueSet
 		}
 	}
 
+	/// <summary>
+	/// Stops hook actions from starting or resuming until <see cref="M:MegaCrit.Sts2.Core.GameActions.Multiplayer.ActionQueueSet.ReleaseHookActions" /> is called or combat ends.
+	/// Unlike <see cref="M:MegaCrit.Sts2.Core.GameActions.Multiplayer.ActionQueueSet.PauseAllPlayerQueues" />, this applies to Combat hook actions too.
+	/// The end of the player turn starts each player's hooks in a loop outside the action executor. If a hook action
+	/// could run while that loop is still going, it would run at a point that depends on when the player's choice
+	/// arrives, which differs per peer. Holding them until every hook has started keeps that order the same everywhere.
+	/// The action that is currently executing is not stopped.
+	/// </summary>
+	public void HoldHookActions()
+	{
+		_logger.Debug("Holding all hook actions");
+		_isHoldingHookActions = true;
+	}
+
+	/// <summary>
+	/// Undoes HoldHookActions.
+	/// </summary>
+	public void ReleaseHookActions()
+	{
+		if (_isHoldingHookActions)
+		{
+			_logger.Debug("Releasing all hook actions");
+			_isHoldingHookActions = false;
+			this.ActionQueueChanged?.Invoke();
+		}
+	}
+
+	/// <summary>
+	/// Undoes StartCancellingAllPlayerDrivenCombatActions.
+	/// </summary>
+	public void StopCancellingAllPlayerDrivenCombatActions()
+	{
+		_logger.Debug("Setting all player queues to stop cancelling non-hook actions");
+		foreach (ActionQueue actionQueue in _actionQueues)
+		{
+			actionQueue.isCancellingPlayerDrivenCombatActions = false;
+		}
+	}
+
 	/// <returns>Returns true if the action queue for the given player is paused.</returns>
 	public bool ActionQueueIsPaused(ulong playerId)
 	{
@@ -389,7 +438,6 @@ public class ActionQueueSet
 		foreach (ActionQueue actionQueue in _actionQueues)
 		{
 			actionQueue.isPaused = false;
-			actionQueue.isCancellingPlayerDrivenCombatActions = false;
 		}
 		this.ActionQueueChanged?.Invoke();
 	}
@@ -401,6 +449,7 @@ public class ActionQueueSet
 	{
 		_logger.Debug("Combat ended. Cancelling all non-executing combat actions in all queues");
 		_isInCombat = false;
+		_isHoldingHookActions = false;
 		foreach (ActionQueue actionQueue in _actionQueues)
 		{
 			for (int i = 0; i < actionQueue.actions.Count; i++)
@@ -459,6 +508,7 @@ public class ActionQueueSet
 	public void Reset()
 	{
 		_wasReset = true;
+		_isHoldingHookActions = false;
 		_actionQueues.Clear();
 		CheckIfQueuesEmpty();
 		this.ActionQueueChanged?.Invoke();

@@ -27,11 +27,11 @@ public static class ActEntryCheck
 	internal static async Task RunAsync(RunState runState, AutoSlayMode mode, TimeSpan dominionTimeout, CancellationToken ct)
 	{
 		ActModel act = runState.Act;
-		EncounterModel encounterModel = act.SecondBossEncounter ?? act.BossEncounter;
+		EncounterModel dominionBossEncounter = act.DominionBossEncounter;
 		string bosses = ((act.SecondBossEncounter == null) ? act.BossEncounter.Id.Entry : (act.BossEncounter.Id.Entry + "+" + act.SecondBossEncounter.Id.Entry));
 		if (mode == AutoSlayMode.Dread)
 		{
-			DominionModel expected = encounterModel.GetDominion();
+			DominionModel expected = dominionBossEncounter.GetDominion();
 			await WaitHelper.Until(() => expected != null && runState.Dominion?.Id == expected.Id, ct, dominionTimeout, () => $"Dread act {runState.CurrentActIndex + 1} ({act.Id.Entry}) entered with dominion {runState.Dominion?.Id.Entry ?? "none"}, expected {expected?.Id.Entry ?? "none (boss has no dominion)"}");
 		}
 		AutoSlayLog.Info($"Act {runState.CurrentActIndex + 1} entered: act={act.Id.Entry}, boss={bosses}, map={runState.Map.GetType().Name}, dominion={runState.Dominion?.Id.Entry ?? "none"}");

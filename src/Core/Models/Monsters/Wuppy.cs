@@ -31,12 +31,14 @@ public sealed class Wuppy : MonsterModel
 	{
 		AnimState animState = new AnimState("idle_loop", isLooping: true);
 		AnimState animState2 = new AnimState("hurt");
-		AnimState state = new AnimState("die");
+		AnimState animState3 = new AnimState("die");
+		AnimState nextState = new AnimState("dead_loop", isLooping: true);
 		animState.AddBranch("Hit", animState2);
 		animState2.NextState = animState;
 		animState2.AddBranch("Hit", animState2);
 		CreatureAnimator creatureAnimator = new CreatureAnimator(animState, controller);
-		creatureAnimator.AddAnyState("Dead", state);
+		creatureAnimator.AddAnyState("Dead", animState3);
+		animState3.NextState = nextState;
 		return creatureAnimator;
 	}
 }

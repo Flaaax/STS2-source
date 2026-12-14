@@ -6,6 +6,7 @@ using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Merchant;
 using MegaCrit.Sts2.Core.Entities.RestSite;
 using MegaCrit.Sts2.Core.Helpers;
+using MegaCrit.Sts2.Core.Localization.Formatters;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Multiplayer.Game;
 using MegaCrit.Sts2.Core.Nodes;
@@ -221,7 +222,7 @@ public static class PreloadManager
 		{
 			source2 = source2.Where((CardModel card) => card.MultiplayerConstraint != CardMultiplayerConstraint.MultiplayerOnly);
 		}
-		return new IEnumerable<string>[10]
+		return new IEnumerable<string>[11]
 		{
 			source2.SelectMany((CardModel card) => card.RunAssetPaths),
 			source.SelectMany((CharacterModel c) => c.CardPool.AllCards.SelectMany((CardModel card) => card.RunAssetPaths)),
@@ -235,7 +236,8 @@ public static class PreloadManager
 				select e.IconPath into p
 				where p != EnchantmentModel.MissingIconPath
 				select p,
-			ModelDb.AllCardPools.Select((CardPoolModel p) => p.EnergyIconPath)
+			ModelDb.AllCardPools.Select((CardPoolModel p) => p.EnergyIconPath),
+			MelodyIcons.AllIconPaths
 		}.SelectMany((IEnumerable<string> s) => s);
 	}
 

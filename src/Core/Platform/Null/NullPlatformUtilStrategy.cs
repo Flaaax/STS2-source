@@ -75,9 +75,9 @@ public class NullPlatformUtilStrategy : IPlatformUtilStrategy
 		return false;
 	}
 
-	public void OpenUrl(string url)
+	bool IPlatformUtilStrategy.OpenUrl(WebLink link)
 	{
-		OS.ShellOpen(url);
+		return OS.ShellOpen(link.AbsoluteUri) == Error.Ok;
 	}
 
 	public void OpenVirtualKeyboard()

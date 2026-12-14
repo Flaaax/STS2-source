@@ -1,0 +1,135 @@
+[gd_scene load_steps=17 format=3 uid="uid://cqqprc0b2gudh"]
+
+[ext_resource type="Script" uid="uid://b5krjjwgv14ln" path="res://src/Core/Nodes/Vfx/NWuppyReviveVfx.cs" id="1_v6imd"]
+[ext_resource type="Material" uid="uid://c4ycqv0gdxvmr" path="res://themes/canvas_item_material_additive_shared.tres" id="2_v6imd"]
+[ext_resource type="Texture2D" uid="uid://b2i5ldnfqap5e" path="res://images/packed/vfx/generic/sparkle_2.png" id="3_hhuyc"]
+[ext_resource type="Texture2D" uid="uid://bwpxaleox0q83" path="res://images/packed/vfx/generic/glow_card_rare.png" id="3_vcbwx"]
+[ext_resource type="Script" uid="uid://c4qan7iso6owx" path="res://src/Core/Nodes/Vfx/NRelicRareGlow.cs" id="4_2xak7"]
+[ext_resource type="SpineSkeletonDataResource" uid="uid://b8waj4ndyc5wa" path="res://animations/monsters/wuppy/wuppy_skel_data.tres" id="4_y1jrp"]
+
+[sub_resource type="Curve" id="Curve_qofjp"]
+_data = [Vector2(0, 0), 0.0, 0.220401, 0, 0, Vector2(0.205212, 0.557265), 3.28838, 3.28838, 0, 0, Vector2(0.498567, 1), 0.0, 0.0, 0, 0, Vector2(0.806189, 0.526916), -3.33054, -3.33054, 0, 0, Vector2(1, 0), -0.0327443, 0.0, 0, 0]
+point_count = 5
+
+[sub_resource type="CurveTexture" id="CurveTexture_v6imd"]
+width = 64
+curve = SubResource("Curve_qofjp")
+
+[sub_resource type="Curve" id="Curve_hhuyc"]
+_limits = [0.99, 3.0, 0.0, 1.0]
+_data = [Vector2(0, 2), 0.0, 0.0180403, 0, 0, Vector2(1, 3), 2.00502e-06, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_vcbwx"]
+width = 64
+curve = SubResource("Curve_hhuyc")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_2xak7"]
+lifetime_randomness = 0.1
+particle_flag_disable_z = true
+angle_min = -180.0
+angle_max = 180.0
+angular_velocity_min = -3.00002
+angular_velocity_max = 2.99998
+gravity = Vector3(0, 0, 0)
+scale_min = 0.8
+scale_curve = SubResource("CurveTexture_vcbwx")
+color = Color(1, 0.877333, 0.08, 0.501961)
+alpha_curve = SubResource("CurveTexture_v6imd")
+hue_variation_min = -0.05
+hue_variation_max = 0.03
+
+[sub_resource type="Curve" id="Curve_vcbwx"]
+_data = [Vector2(0.0092024505, 0.9840882), 0.0, -3.7213025, 0, 0, Vector2(0.5736196, 0.10893512), 0.0, 0.0, 0, 0, Vector2(0.87423307, 0.0373317), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_2xak7"]
+curve = SubResource("Curve_vcbwx")
+
+[sub_resource type="Curve" id="Curve_v6imd"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.084870845, 0.79146755), 0.0, 0.0, 0, 0, Vector2(0.15313654, 0.98668945), 0.0, 0.0, 0, 0, Vector2(0.19372694, 0.7870307), 0.0, 0.0, 0, 0, Vector2(0.24723248, 0.9334471), 0.0, 0.0, 0, 0, Vector2(0.30996308, 0.7426621), 0.0, 0.0, 0, 0, Vector2(0.36346862, 0.9334471), 0.0, 0.0, 0, 0, Vector2(0.41328412, 0.747099), 0.0, 0.0, 0, 0, Vector2(0.46309963, 0.90238905), 0.0, 0.0, 0, 0, Vector2(0.4907749, 0.72491467), -0.43723294, -0.43723294, 0, 0, Vector2(0.54243547, 0.9290103), 0.16396174, 0.16396174, 0, 0, Vector2(0.599631, 0.70273036), 0.0, 0.0, 0, 0, Vector2(0.65313655, 0.89351535), 0.0, 0.0, 0, 0, Vector2(0.6845019, 0.67167234), 0.0, 0.0, 0, 0, Vector2(0.74354243, 0.7870307), 0.0, 0.0, 0, 0, Vector2(1, 0.010580182), -4.9945326, 0.0, 0, 0]
+point_count = 16
+
+[sub_resource type="CurveTexture" id="CurveTexture_hhuyc"]
+curve = SubResource("Curve_v6imd")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_vcbwx"]
+lifetime_randomness = 0.5
+particle_flag_disable_z = true
+emission_shape = 6
+emission_ring_axis = Vector3(0, 0, 1)
+emission_ring_height = 1.0
+emission_ring_radius = 50.0
+emission_ring_inner_radius = 115.39
+emission_ring_cone_angle = 90.0
+direction = Vector3(0, -1, 0)
+spread = 180.0
+radial_velocity_min = 299.99997
+radial_velocity_max = 1999.9999
+radial_velocity_curve = SubResource("CurveTexture_2xak7")
+gravity = Vector3(0, 0, 0)
+scale_min = 0.39999998
+scale_max = 0.79999995
+scale_curve = SubResource("CurveTexture_hhuyc")
+
+[node name="WuppyReviveVfx" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+focus_neighbor_left = NodePath(".")
+focus_neighbor_top = NodePath(".")
+focus_neighbor_right = NodePath(".")
+focus_neighbor_bottom = NodePath(".")
+focus_mode = 2
+script = ExtResource("1_v6imd")
+
+[node name="VfxPosition" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_top = 40.0
+offset_bottom = 40.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="GlowParticles" type="GPUParticles2D" parent="VfxPosition"]
+unique_name_in_owner = true
+material = ExtResource("2_v6imd")
+position = Vector2(0, -130)
+emitting = false
+amount = 3
+texture = ExtResource("3_vcbwx")
+lifetime = 1.8
+local_coords = true
+process_material = SubResource("ParticleProcessMaterial_2xak7")
+script = ExtResource("4_2xak7")
+
+[node name="FinaleParticles" type="GPUParticles2D" parent="VfxPosition"]
+unique_name_in_owner = true
+position = Vector2(0, -112)
+emitting = false
+amount = 40
+texture = ExtResource("3_hhuyc")
+one_shot = true
+explosiveness = 1.0
+fixed_fps = 0
+process_material = SubResource("ParticleProcessMaterial_vcbwx")
+
+[node name="WuppyContainer" type="Node2D" parent="VfxPosition"]
+unique_name_in_owner = true
+
+[node name="Sprite" type="SpineSprite" parent="VfxPosition/WuppyContainer"]
+skeleton_data_res = ExtResource("4_y1jrp")
+preview_skin = "hair/v2"
+preview_animation = "revive"
+preview_frame = false
+preview_time = 0.0
+unique_name_in_owner = true
+position = Vector2(5, 119.999985)
+scale = Vector2(0.3, 0.3)

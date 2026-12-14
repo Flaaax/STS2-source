@@ -4,6 +4,7 @@ using System.Threading.Tasks;
 using Godot;
 using MegaCrit.Sts2.Core.Assets;
 using MegaCrit.Sts2.Core.Audio.Debug;
+using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Helpers;
 using MegaCrit.Sts2.Core.Models;
@@ -199,24 +200,24 @@ public partial class NCardSmithVfx : Node2D
 		{
 			return;
 		}
-		if (cardNodes[0].IsInsideTree() && _cards[0].Pile == null)
+		CardPile pile = _cards[0].Pile;
+		bool flag = pile == null || (pile.IsCombatPile && !CombatManager.Instance.IsInProgress);
+		if (cardNodes[0].IsInsideTree() && flag)
 		{
 			_tween = CreateTween();
 			foreach (NCard item5 in cardNodes)
 			{
 				_tween.SetParallel().TweenProperty(item5, "scale", Vector2.Zero, 0.20000000298023224);
 			}
-			await _tween.AwaitFinished(this);
-		}
-		else
-		{
-			if (!cardNodes[0].IsInsideTree())
+			if (await _tween.AwaitFinished(this) != TweenOutcome.Finished)
 			{
 				return;
 			}
+		}
+		else if (cardNodes[0].IsInsideTree())
+		{
 			for (int i = 0; i < cardNodes.Count; i++)
 			{
-				cardNodes[i].Model.Pile.Type.GetTargetPosition(cardNodes[i]);
 				Vector2 globalPosition = cardNodes[i].GlobalPosition;
 				cardNodes[i].Reparent(this);
 				cardNodes[i].GlobalPosition = globalPosition;
@@ -227,8 +228,8 @@ public partial class NCardSmithVfx : Node2D
 					await nCardFlyVfx.SwooshAwayCompletion.Task;
 				}
 			}
-			this.QueueFreeSafely();
 		}
+		this.QueueFreeSafely();
 	}
 
 	private void PlaySubParticles(Node node)

@@ -4,6 +4,7 @@ using System.Runtime.InteropServices;
 using System.Text;
 using System.Text.RegularExpressions;
 using System.Text.RegularExpressions.Generated;
+using Godot;
 
 namespace MegaCrit.Sts2.Core.Logging;
 
@@ -26,12 +27,13 @@ public static class LogSanitizer
 	[GeneratedCode("System.Text.RegularExpressions.Generator", "9.0.12.31616")]
 	private static Regex SteamIdRegex()
 	{
-		return _003CRegexGenerator_g_003EFACC081AAF3D765EFF87A82C4FBB77F6FD3EA759AA2D03D993988F88E97CC0B5B__SteamIdRegex_4.Instance;
+		return _003CRegexGenerator_g_003EFACC081AAF3D765EFF87A82C4FBB77F6FD3EA759AA2D03D993988F88E97CC0B5B__SteamIdRegex_5.Instance;
 	}
 
 	public static string Sanitize(string text)
 	{
-		string folderPath = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
+		text = ReplacePath(text, OS.GetUserDataDir(), "user:/");
+		string folderPath = System.Environment.GetFolderPath(System.Environment.SpecialFolder.UserProfile);
 		if (!string.IsNullOrEmpty(folderPath))
 		{
 			text = text.Replace(folderPath, _homeReplacement);
@@ -42,6 +44,21 @@ public static class LogSanitizer
 			}
 		}
 		text = SteamIdRegex().Replace(text, ReplaceSteamId);
+		return text;
+	}
+
+	private static string ReplacePath(string text, string path, string replacement)
+	{
+		if (string.IsNullOrEmpty(path))
+		{
+			return text;
+		}
+		text = text.Replace(path, replacement);
+		string text2 = path.Replace('/', '\\');
+		if (text2 != path)
+		{
+			text = text.Replace(text2, replacement);
+		}
 		return text;
 	}
 

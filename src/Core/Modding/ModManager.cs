@@ -27,6 +27,8 @@ public static class ModManager
 
 	private static bool _allowInitForTests;
 
+	private static bool _initializeCalled;
+
 	private static List<Mod> _mods = new List<Mod>();
 
 	private static Callback<ItemInstalled_t>? _steamItemInstalledCallback;
@@ -38,6 +40,13 @@ public static class ModManager
 	private static SemanticVersion? _gameVersion;
 
 	private static readonly Dictionary<string, string> _circularDependencies = new Dictionary<string, string>();
+
+	/// <summary>
+	/// Simple names of the assemblies mods list in extra_dlls, including ones skipped because an assembly with that name
+	/// was already loaded. A reference by name normally binds through the load context's cache. The resolve handler
+	/// uses this when the reference asks for a newer version than the one loaded.
+	/// </summary>
+	private static readonly HashSet<string> _declaredAssemblyNames = new HashSet<string>();
 
 	private static bool? _hasHarmonyPatches;
 
@@ -73,6 +82,13 @@ public static class ModManager
 	/// </summary>
 	public static async Task Initialize(IModManagerFileIo fileIo, ModSettings? settings, SemanticVersion? gameVersion)
 	{
+		ModHelper.RecordLogPath();
+		if (_initializeCalled)
+		{
+			Log.Error("ModManager.Initialize was called again. Mods are only read once, at startup.");
+			return;
+		}
+		_initializeCalled = true;
 		_settings = settings;
 		_fileIo = fileIo;
 		_gameVersion = gameVersion;
@@ -96,14 +112,9 @@ public static class ModManager
 		string executablePath = OS.GetExecutablePath();
 		string directoryName = Path.GetDirectoryName(executablePath);
 		string path = Path.Combine(directoryName, "mods");
-		string path2 = Path.Combine(directoryName, "mods_STEAMTEST");
 		if (fileIo.DirectoryExists(path))
 		{
 			ReadModsInDirRecursive(path, ModSource.ModsDirectory, null);
-		}
-		if (fileIo.DirectoryExists(path2))
-		{
-			ReadModsInDirRecursive(path2, ModSource.SteamWorkshop, null);
 		}
 		if (SteamInitializer.Initialized)
 		{
@@ -167,11 +178,13 @@ public static class ModManager
 			throw new NotImplementedException("Tried to reset ModManager outside of tests! This is not allowed, as we cannot unload DLLs or PCKs");
 		}
 		_mods.Clear();
+		_initializeCalled = false;
 		State = ModManagerState.None;
 		_settings = null;
 		_fileIo = null;
 		_allowInitForTests = true;
 		_circularDependencies.Clear();
+		_declaredAssemblyNames.Clear();
 		TestInitializers.Clear();
 	}
 
@@ -450,9 +463,25 @@ public static class ModManager
 				}
 				return null;
 			}
+			if (!ModIdValidator.IsValid(modManifest.id))
+			{
+				Log.Error("Mod manifest " + filename + " has an id that can't be used in a file name! Ids can't be empty, '.' or '..', or contain '/', '\\', ':' or control characters.");
+				return null;
+			}
+			if (!HasValidExtraFileNames(modManifest, filename))
+			{
+				return null;
+			}
+			int num = modManifest.dependencies?.RemoveAll((ModDependency d) => string.IsNullOrEmpty(d?.id)) ?? 0;
+			if (num > 0)
+			{
+				Log.Warn($"Ignoring {num} entries with no id in the dependencies of mod {modManifest.id}.");
+			}
+			string baseDir = filename.GetBaseDir();
 			return new Mod
 			{
-				path = filename.GetBaseDir(),
+				path = baseDir,
+				DiscoveredPath = baseDir,
 				modSource = source,
 				manifest = modManifest,
 				errors = errors
@@ -792,7 +821,8 @@ public static class ModManager
 		}
 		try
 		{
-			bool flag4 = false;
+			List<Assembly> list3 = LoadExtraDlls(mod);
+			bool flag4 = list3.Count > 0;
 			string text2 = Path.Combine(mod.path, modId + ".dll");
 			if (mod.manifest.hasDll && TestMode.IsOff)
 			{
@@ -815,6 +845,7 @@ public static class ModManager
 			{
 				flag4 = true;
 			}
+			LoadExtraDllTypes(list3);
 			string text3 = Path.Combine(mod.path, modId + ".pck");
 			if (mod.manifest.hasPck && TestMode.IsOff)
 			{
@@ -832,7 +863,7 @@ public static class ModManager
 					Log.Error($"Mod manifest for mod {mod.manifest.id} declares that it should load a PCK, but no PCK at path {text3} was found!");
 				}
 			}
-			if (!flag4)
+			if (!(flag4 | LoadExtraPcks(mod)))
 			{
 				Log.Warn("Neither a DLL nor a PCK was loaded for mod " + mod.manifest.id + ", something seems wrong!");
 			}
@@ -840,12 +871,12 @@ public static class ModManager
 			if (TestMode.IsOff && assembly != null)
 			{
 				flag5 = true;
-				List<Type> list3 = (from t in assembly.GetTypes()
+				List<Type> list4 = (from t in assembly.GetTypes()
 					where t.GetCustomAttribute<ModInitializerAttribute>() != null
 					select t).ToList();
-				if (list3.Count > 0)
+				if (list4.Count > 0)
 				{
-					foreach (Type item in list3)
+					foreach (Type item in list4)
 					{
 						Log.Info($"Calling initializer method of type {item} for {assembly}");
 						bool flag6 = CallModInitializer(item);
@@ -882,7 +913,7 @@ public static class ModManager
 				list.Add(locString10);
 			}
 			Log.Info($"Finished mod initialization for '{mod.manifest.name}' ({modId}).");
-			if (assembly != null)
+			if (assembly != null && !mod.assemblies.Contains(assembly))
 			{
 				mod.assemblies.Add(assembly);
 			}
@@ -897,7 +928,7 @@ public static class ModManager
 			locString11.Add("exceptionType", ex.GetType().ToString());
 			locString11.Add("id", mod.manifest.id);
 			list.Add(locString11);
-			if (assembly != null)
+			if (assembly != null && !mod.assemblies.Contains(assembly))
 			{
 				mod.assemblies.Add(assembly);
 			}
@@ -905,6 +936,137 @@ public static class ModManager
 			mod.errors = ((list.Count == 0) ? null : list);
 			InvokeOnModDetected(mod);
 		}
+	}
+
+	/// <summary>
+	/// Checks every name in the manifest's extra_dlls and extra_pcks. Logs and returns false if any of them could point
+	/// outside the mod's folder or has the wrong extension, in which case the manifest is refused like one without an id.
+	/// </summary>
+	private static bool HasValidExtraFileNames(ModManifest manifest, string manifestPath)
+	{
+		bool result = true;
+		foreach (string item in manifest.extraDlls ?? new List<string>())
+		{
+			if (!ModManifest.IsValidExtraFileName(item, ".dll"))
+			{
+				Log.Error($"Mod manifest {manifestPath} lists '{item}' in extra_dlls. Each entry must be a .dll file name in the mod's folder, so the manifest is skipped.");
+				result = false;
+			}
+		}
+		foreach (string item2 in manifest.extraPcks ?? new List<string>())
+		{
+			if (!ModManifest.IsValidExtraFileName(item2, ".pck"))
+			{
+				Log.Error($"Mod manifest {manifestPath} lists '{item2}' in extra_pcks. Each entry must be a .pck file name in the mod's folder, so the manifest is skipped.");
+				result = false;
+			}
+		}
+		return result;
+	}
+
+	/// <summary>
+	/// Loads the manifest's extra_dlls into the same load context as the main DLL and adds them to the mod's assemblies.
+	/// Returns the ones it loaded.
+	/// </summary>
+	private static List<Assembly> LoadExtraDlls(Mod mod)
+	{
+		List<Assembly> list = new List<Assembly>();
+		if (TestMode.IsOn || mod.manifest?.extraDlls == null)
+		{
+			return list;
+		}
+		foreach (string extraDll in mod.manifest.extraDlls)
+		{
+			string text = Path.Combine(mod.path, extraDll);
+			if (_fileIo == null || !_fileIo.FileExists(text))
+			{
+				Log.Error($"Mod manifest for mod {mod.manifest.id} lists {extraDll} in extra_dlls, but no assembly at path {text} was found!");
+				continue;
+			}
+			AssemblyLoadContext loadContext = AssemblyLoadContext.GetLoadContext(Assembly.GetExecutingAssembly());
+			if (loadContext != null)
+			{
+				string name = AssemblyName.GetAssemblyName(text).Name;
+				if (name != null)
+				{
+					_declaredAssemblyNames.Add(name);
+				}
+				Assembly assembly = ((name == null) ? null : ResolveWithoutMod(loadContext, name));
+				if (name == null || assembly != null)
+				{
+					Log.Warn($"Mod {mod.manifest.id} lists {extraDll} in extra_dlls, but the game already resolves {name} to {assembly?.FullName}, so it is skipped and references to {name} bind to that copy.");
+				}
+				else
+				{
+					Log.Info("Loading extra assembly DLL " + text);
+					Assembly item = loadContext.LoadFromAssemblyPath(text);
+					mod.assemblies.Add(item);
+					list.Add(item);
+				}
+			}
+		}
+		return list;
+	}
+
+	/// <summary>
+	/// The assembly <paramref name="loadContext" /> binds <paramref name="name" /> to without a mod's copy, or null if
+	/// nothing resolves it. Besides assemblies already loaded, this finds ones the game ships but hasn't loaded yet.
+	/// The context loads those lazily on first use (SmartFormat before localization starts, MonoMod.Backports before
+	/// the first Harmony patch). Loading a mod's copy under one of those names first would make the game's own
+	/// reference bind to the mod's copy, or throw if the game's needs a newer version.
+	/// </summary>
+	private static Assembly? ResolveWithoutMod(AssemblyLoadContext loadContext, string name)
+	{
+		try
+		{
+			return loadContext.LoadFromAssemblyName(new AssemblyName(name));
+		}
+		catch (FileNotFoundException)
+		{
+			return null;
+		}
+	}
+
+	/// <summary>
+	/// Loads every type in the mod's extra DLLs, so a type that can't load fails the mod here, the same as the main
+	/// DLL's initializer search does, instead of throwing later from <see cref="P:MegaCrit.Sts2.Core.Helpers.ReflectionHelper.ModTypes" />, which
+	/// doesn't catch. Runs after the main DLL is loaded, because an extra's types may derive from the main DLL's or
+	/// from another extra's.
+	/// </summary>
+	private static void LoadExtraDllTypes(List<Assembly> extraAssemblies)
+	{
+		foreach (Assembly extraAssembly in extraAssemblies)
+		{
+			extraAssembly.GetTypes();
+		}
+	}
+
+	/// <summary>
+	/// Loads the manifest's extra_pcks in the order listed. Returns whether any were loaded.
+	/// </summary>
+	private static bool LoadExtraPcks(Mod mod)
+	{
+		if (TestMode.IsOn || mod.manifest?.extraPcks == null)
+		{
+			return false;
+		}
+		bool result = false;
+		foreach (string extraPck in mod.manifest.extraPcks)
+		{
+			string text = Path.Combine(mod.path, extraPck);
+			if (_fileIo == null || !_fileIo.FileExists(text))
+			{
+				Log.Error($"Mod manifest for mod {mod.manifest.id} lists {extraPck} in extra_pcks, but no PCK at path {text} was found!");
+				continue;
+			}
+			Log.Info("Loading extra Godot PCK " + text);
+			if (!ProjectSettings.LoadResourcePack(text))
+			{
+				throw new InvalidOperationException($"Godot errored while loading PCK file {extraPck} for mod {mod.manifest.id}!");
+			}
+			result = true;
+		}
+		return result;
 	}
 
 	private static void InvokeOnModDetected(Mod mod)
@@ -970,7 +1132,7 @@ public static class ModManager
 			if (mod.state == ModLoadState.Loaded)
 			{
 				string text = $"res://{mod.manifest.id}/localization/{language}/{file}";
-				if (ResourceLoader.Exists(text))
+				if (ModHelper.IsInGamePacks(text))
 				{
 					yield return text;
 				}
@@ -1025,6 +1187,16 @@ public static class ModManager
 		{
 			Log.Info($"Failed to resolve assembly '{ev.Name}' but it looks like the Harmony assembly. Resolving using {typeof(Harmony).Assembly}");
 			return typeof(Harmony).Assembly;
+		}
+		string name = new AssemblyName(ev.Name).Name;
+		if (name != null && _declaredAssemblyNames.Contains(name))
+		{
+			Assembly assembly = AssemblyLoadContext.GetLoadContext(Assembly.GetExecutingAssembly())?.Assemblies.FirstOrDefault((Assembly a) => a.GetName().Name == name);
+			if ((object)assembly != null)
+			{
+				Log.Info($"Failed to resolve assembly '{ev.Name}' but a mod lists an assembly with that name in extra_dlls. Resolving using {assembly}");
+				return assembly;
+			}
 		}
 		return null;
 	}

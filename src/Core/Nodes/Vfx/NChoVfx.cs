@@ -51,7 +51,6 @@ public partial class NChoVfx : Node2D
 		{
 			item.Emitting = true;
 		}
-		SfxCmd.Play("event:/sfx/characters/fugitive/fugitive_cho");
 		TaskHelper.RunSafely(PlaySequence());
 	}
 

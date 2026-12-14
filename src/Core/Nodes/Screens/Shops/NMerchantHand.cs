@@ -64,7 +64,7 @@ public partial class NMerchantHand : Node
 		_time += (float)delta;
 		float x = _noise.GetNoise1D(_time * 0.1f) + 0.4f;
 		float y = _noise.GetNoise1D((_time + 0.25f) * 0.1f) - 0.5f;
-		_parent.GlobalPosition = _parent.GlobalPosition.Lerp(_targetPos + new Vector2(x, y) * 100f, (float)delta * 4f);
+		_parent.GlobalPosition = _parent.GlobalPosition.Lerp(_targetPos + new Vector2(x, y) * 100f, Mathf.Clamp((float)delta * 4f, 0f, 1f));
 		_bone?.SetRotation(Mathf.Lerp(-10f, 10f, (_parent.Position.X - _rug.Size.X * 0.5f - 50f) * 0.01f));
 	}
 

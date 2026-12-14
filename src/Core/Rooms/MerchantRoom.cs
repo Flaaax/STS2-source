@@ -7,6 +7,7 @@ using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.Hooks;
 using MegaCrit.Sts2.Core.Localization;
 using MegaCrit.Sts2.Core.Models;
+using MegaCrit.Sts2.Core.Multiplayer.Game;
 using MegaCrit.Sts2.Core.Nodes;
 using MegaCrit.Sts2.Core.Nodes.Rooms;
 using MegaCrit.Sts2.Core.Runs;
@@ -62,6 +63,16 @@ public class MerchantRoom : AbstractRoom
 		if (runState != null)
 		{
 			await Hook.AfterRoomEntered(runState, this);
+		}
+	}
+
+	public override async Task BeforeExit(IRunState? runState)
+	{
+		if (!TestMode.IsOn)
+		{
+			MerchantSynchronizer merchantSynchronizer = RunManager.Instance.MerchantSynchronizer;
+			merchantSynchronizer.BeforeLocalMerchantExited();
+			await merchantSynchronizer.WaitForAllPlayersLeaving();
 		}
 	}
 

@@ -85,7 +85,7 @@
   "DAILY_RUN_MENU.TIME_FORMAT": "hh':'mm':'ss",
   "DAILY_RUN_MENU.TIME_LEFT": "[gold][b]Pozostało:[/b][/gold] {time}",
   "DAILY_RUN_MENU.disclaimer": "*W Wyzwaniu Dnia nie można odblokowywać nowych Epok, Osiągnięć oraz poziomów Wyniesienia.",
-  "DREAD.description": "Arcytrudne wyzwanie zaprojektowane przez Architekta.\n\nTylko dla mistrzów zdobywania Iglicy.",
+  "DREAD.description": "Arcytrudne wyzwanie zaprojektowane przez Architekta.\n\nTylko dla mistrzów Iglicy.",
   "DREAD.title": "Groza",
   "DREAD_BEST_ROTATING_STREAK": "Najdłuższa seria rotacyjna",
   "DREAD_BEST_ROTATING_STREAK_OLD": "Najdłuższa seria rotacyjna ({Version})",

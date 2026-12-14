@@ -46,6 +46,8 @@ public static class SentryService
 
 	private static volatile bool _suppressAllEvents;
 
+	private static CrashSignalHandlers? _preSentrySignalHandlers;
+
 	private static readonly string _sessionId = Guid.NewGuid().ToString();
 
 	public static bool IsEnabled { get; private set; }
@@ -106,6 +108,7 @@ public static class SentryService
 		ReleaseInfo releaseInfo = ReleaseInfoManager.Instance.ReleaseInfo;
 		string environment = "unknown";
 		string release = releaseInfo?.Version ?? "dev";
+		_preSentrySignalHandlers = CrashSignalHandlers.Capture();
 		Sentry.Godot.SentrySdk.Init(delegate(SentryGodotOptions options)
 		{
 			options.Dsn = dsn;
@@ -413,6 +416,7 @@ public static class SentryService
 			Log.Warn("[Sentry.NET] Cannot initialize for testing: no DSN configured");
 			return;
 		}
+		_preSentrySignalHandlers = CrashSignalHandlers.Capture();
 		Sentry.Godot.SentrySdk.Init(delegate(SentryGodotOptions options)
 		{
 			options.Dsn = dsn;
@@ -440,7 +444,11 @@ public static class SentryService
 
 	/// <summary>
 	/// Shuts down the Sentry SDK gracefully, closing both the .NET and native layers.
-	/// Should be called when the game exits.
+	/// Called when the game exits, and at startup for sessions that must not report (modded, no Steam, etc.).
+	/// On Linux, closing the native layer resets the crash signal handlers to the default, which would turn the
+	/// next managed null dereference into a crash, so the handlers from before init are put back afterwards.
+	/// They are only back once Close returns: sentry_close resets them before it flushes the send queue, which can
+	/// take up to the 2 s shutdown timeout, and a null dereference on another thread in that window still crashes.
 	/// </summary>
 	public static void Shutdown()
 	{
@@ -449,6 +457,8 @@ public static class SentryService
 			Log.LogCallback -= OnLogCallback;
 			Log.Info("[Sentry.NET] Shutting down");
 			Sentry.Godot.SentrySdk.Close();
+			_preSentrySignalHandlers?.RestoreWhereReset();
+			_preSentrySignalHandlers = null;
 			IsEnabled = false;
 		}
 	}

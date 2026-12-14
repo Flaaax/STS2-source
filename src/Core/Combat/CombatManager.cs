@@ -257,6 +257,12 @@ public class CombatManager
 	internal Task? DebugOnlyCurrentTurnLoopTask => _turnLoopTask;
 
 	/// <summary>
+	/// Replaces the staggered wait before an end-of-turn card flies in, so that a test can choose when it ends. In test
+	/// mode the real wait ends at once, so a test cannot otherwise reproduce the order a peer sees in game.
+	/// </summary>
+	internal Func<CardModel, Task>? TurnEndCardDelayForTest { get; set; }
+
+	/// <summary>
 	/// Replaces the wait on the tween that moves an end-of-turn card to its result pile, so that a test can set
 	/// how that tween ends. A test cannot reach the real wait, because
 	/// <c>CardPileCmd.GetTweenForCardsChangingPiles</c> makes no tween in test mode. The wait never runs, so a test
@@ -1535,8 +1541,9 @@ public class CombatManager
 		{
 			return;
 		}
-		RunManager.Instance.ActionQueueSynchronizer.SetCombatState(ActionSynchronizerCombatState.EndTurnPhaseOne);
+		RunManager.Instance.ActionQueueSynchronizer.SetCombatState(ActionSynchronizerCombatState.PreEndTurnPhaseOne);
 		await WaitUntilQueueIsEmptyOrWaitingOnNonPlayerDrivenAction(turnState);
+		RunManager.Instance.ActionQueueSynchronizer.SetCombatState(ActionSynchronizerCombatState.EndTurnPhaseOne);
 		if ((signal.ScheduledPlayer.PlayerCombatState?.TurnNumber ?? (-1)) != signal.ScheduledTurnNumber)
 		{
 			Log.Error($"Combat #{turnState.Id}: stale player-turn-end transition for player {signal.ScheduledPlayer.NetId}: the turn it was scheduled for has ended. Running it anyway; only the turn loop advances turns, so something has resumed a turn the turn loop did not.");
@@ -1643,6 +1650,7 @@ public class CombatManager
 				autoPostPlayContexts.Add((player, playerChoiceContext));
 			}
 		}
+		RunManager.Instance.ActionQueueSynchronizer.SetCombatState(ActionSynchronizerCombatState.EndTurnPhaseOneFlush);
 		foreach (var (player, hookPlayerChoiceContext) in autoPostPlayContexts)
 		{
 			await hookPlayerChoiceContext.WaitForCompletion();
@@ -1652,11 +1660,16 @@ public class CombatManager
 		{
 			return;
 		}
-		await Hook.BeforeSideTurnEnd(turnState.State, turnState.State.CurrentSide, playersEndingTurn.Select((Player p) => p.Creature));
+		RunManager.Instance.ActionQueueSynchronizer.SetCombatState(ActionSynchronizerCombatState.EndTurnPhaseOne);
+		await Hook.BeforeSideTurnEnd(turnState.State, turnState.State.CurrentSide, playersEndingTurn.Select((Player p) => p.Creature), delegate
+		{
+			RunManager.Instance.ActionQueueSynchronizer.SetCombatState(ActionSynchronizerCombatState.EndTurnPhaseOneFlush);
+		});
 		if (await CheckWinCondition(turnState))
 		{
 			return;
 		}
+		RunManager.Instance.ActionQueueSynchronizer.SetCombatState(ActionSynchronizerCombatState.EndTurnPhaseOne);
 		List<HookPlayerChoiceContext> playerEndContexts = new List<HookPlayerChoiceContext>();
 		foreach (Player item in playersEndingTurn)
 		{
@@ -1668,6 +1681,7 @@ public class CombatManager
 				playerEndContexts.Add(playerChoiceContext);
 			}
 		}
+		RunManager.Instance.ActionQueueSynchronizer.SetCombatState(ActionSynchronizerCombatState.EndTurnPhaseOneFlush);
 		foreach (HookPlayerChoiceContext item2 in playerEndContexts)
 		{
 			await item2.WaitForCompletion();
@@ -1737,39 +1751,40 @@ public class CombatManager
 		int num2 = 0;
 		foreach (CardModel turnEndCard in turnEndCards)
 		{
-			Task task2 = AddTurnEndCardToPlayPileWithDelay(turnEndCard, num);
-			Task waitTask = task2;
+			Task task2 = TurnEndCardDelayForTest?.Invoke(turnEndCard) ?? Cmd.Wait(num);
+			Task task3;
 			if (task != null)
 			{
 				global::_003C_003Ey__InlineArray2<Task> buffer = default(global::_003C_003Ey__InlineArray2<Task>);
 				global::_003CPrivateImplementationDetails_003E.InlineArrayElementRef<global::_003C_003Ey__InlineArray2<Task>, Task>(ref buffer, 0) = task2;
 				global::_003CPrivateImplementationDetails_003E.InlineArrayElementRef<global::_003C_003Ey__InlineArray2<Task>, Task>(ref buffer, 1) = task;
-				waitTask = Task.WhenAll(global::_003CPrivateImplementationDetails_003E.InlineArrayAsReadOnlySpan<global::_003C_003Ey__InlineArray2<Task>, Task>(in buffer, 2));
+				task3 = Task.WhenAll(global::_003CPrivateImplementationDetails_003E.InlineArrayAsReadOnlySpan<global::_003C_003Ey__InlineArray2<Task>, Task>(in buffer, 2));
 			}
-			if (!turnEndCard.HasBeenRemovedFromState)
+			else
 			{
-				Task<CardPileAddResult?> task3 = ResolveTurnEndCardEffects(turnEndCard, choiceContext, waitTask);
-				Task item = TweenTurnEndCardToResultPile(turnState, task3);
-				list.Add(item);
-				task = task3;
-				float num3 = 1f - (float)num2 / ((float)num2 + 3f);
-				float num4 = ((!LocalContext.IsMine(turnEndCard)) ? 0.3f : ((SaveManager.Instance.PrefsSave.FastMode == FastModeType.Fast) ? 0.4f : 0.8f));
-				num += num4 * num3;
-				num2++;
+				task3 = task2;
 			}
+			Task waitTask = task3;
+			Task<CardPileAddResult?> task4 = ResolveTurnEndCardEffects(turnEndCard, choiceContext, waitTask);
+			Task item = TweenTurnEndCardToResultPile(turnState, task4);
+			list.Add(item);
+			task = task4;
+			float num3 = 1f - (float)num2 / ((float)num2 + 3f);
+			float num4 = (LocalContext.IsMine(turnEndCard) ? ((SaveManager.Instance.PrefsSave.FastMode == FastModeType.Fast) ? 0.4f : 0.8f) : 0.3f);
+			num += num4 * num3;
+			num2++;
 		}
 		await Task.WhenAll(list);
-	}
-
-	private async Task AddTurnEndCardToPlayPileWithDelay(CardModel card, float delay)
-	{
-		await Cmd.Wait(delay);
-		await CardPileCmd.Add(card, PileType.Play);
 	}
 
 	private async Task<CardPileAddResult?> ResolveTurnEndCardEffects(CardModel card, PlayerChoiceContext choiceContext, Task waitTask)
 	{
 		await waitTask;
+		if (card.HasBeenRemovedFromState)
+		{
+			return null;
+		}
+		await CardPileCmd.Add(card, PileType.Play);
 		await card.OnTurnEndInHandWrapper(choiceContext);
 		return (!card.Keywords.Contains(CardKeyword.Ethereal)) ? new CardPileAddResult?(await CardPileCmd.Add(card, PileType.Discard.GetPile(card.Owner), CardPilePosition.Bottom, null, skipVisuals: true)) : (await CardCmd.Exhaust(choiceContext, card, causedByEthereal: true, skipVisuals: true));
 	}

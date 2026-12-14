@@ -161,8 +161,6 @@ public class ENetHost : NetHost
 			{
 				switch (num)
 				{
-				case ENetConnection.EventType.Receive:
-					continue;
 				case ENetConnection.EventType.None:
 					_logger.Error("Got error from ENetConnection! TODO: Expand me");
 					continue;
@@ -172,9 +170,27 @@ public class ENetHost : NetHost
 				case (ENetConnection.EventType)4L:
 					HandlePacketReceived(output.Value);
 					continue;
+				case ENetConnection.EventType.Receive:
+					HandleTransportDisconnect(output.Value.peer);
+					continue;
 				}
 			}
 			throw new ArgumentOutOfRangeException();
+		}
+	}
+
+	/// <summary>
+	/// ENet reports a peer as disconnected. A client that left and whose Disconnection packet arrived is already
+	/// gone from the list, so a peer still in it went without the host being told why: its game crashed, the
+	/// connection timed out, it disconnected at once without sending the packet, or the packet (sent unreliably)
+	/// was lost. All of those are reported as a timeout, which is what the host can know.
+	/// </summary>
+	private void HandleTransportDisconnect(ENetPacketPeer peer)
+	{
+		ClientConnection? connectionByPeer = GetConnectionByPeer(peer);
+		if (connectionByPeer.HasValue)
+		{
+			HandleClientDisconnection(connectionByPeer.Value, NetError.Timeout);
 		}
 	}
 

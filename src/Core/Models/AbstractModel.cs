@@ -1759,7 +1759,7 @@ public abstract class AbstractModel : IComparable<AbstractModel>
 	/// Modify the amount of HP that will be lost by the target.
 	/// This runs when damage is being dealt, after block is applied.
 	/// This runs BEFORE damage is redirected from Necrobinder to Osty. If you want to modify damage AFTER this
-	/// redirection, use <see cref="M:MegaCrit.Sts2.Core.Models.AbstractModel.ModifyHpLostAfterOsty(MegaCrit.Sts2.Core.Entities.Creatures.Creature,System.Decimal,MegaCrit.Sts2.Core.ValueProps.ValueProp,MegaCrit.Sts2.Core.Entities.Creatures.Creature,MegaCrit.Sts2.Core.Models.CardModel)" />.
+	/// redirection, use <see cref="M:MegaCrit.Sts2.Core.Models.AbstractModel.ModifyHpLostAfterOsty(MegaCrit.Sts2.Core.Entities.Creatures.Creature,System.Decimal,MegaCrit.Sts2.Core.ValueProps.ValueProp,MegaCrit.Sts2.Core.Entities.Creatures.Creature,MegaCrit.Sts2.Core.Models.CardModel,MegaCrit.Sts2.Core.Entities.Creatures.DamagePreviewTiming)" />.
 	/// Note: Only <see cref="T:MegaCrit.Sts2.Core.Models.Powers.DieForYouPower" /> causes damage redirection. If we ever get a second source of damage
 	/// redirection, we should rename this method to be more general.
 	/// </summary>
@@ -1768,8 +1768,9 @@ public abstract class AbstractModel : IComparable<AbstractModel>
 	/// <param name="props">ValueProp for amount.</param>
 	/// <param name="dealer">Creature who will be causing the HP loss.</param>
 	/// <param name="cardSource">Card that will be causing the HP loss.</param>
+	/// <param name="timing">If this is previewing damage, when the damage would be dealt.</param>
 	/// <returns>New amount of HP to be lost.</returns>
-	public virtual decimal ModifyHpLostBeforeOsty(Creature target, decimal amount, ValueProp props, Creature? dealer, CardModel? cardSource)
+	public virtual decimal ModifyHpLostBeforeOsty(Creature target, decimal amount, ValueProp props, Creature? dealer, CardModel? cardSource, DamagePreviewTiming timing)
 	{
 		return amount;
 	}
@@ -1779,7 +1780,7 @@ public abstract class AbstractModel : IComparable<AbstractModel>
 	/// Modify the amount of HP that will be lost by the target.
 	/// This runs when damage is being dealt, after block is applied.
 	/// This runs BEFORE damage is redirected from Necrobinder to Osty. If you want to modify damage AFTER this
-	/// redirection, use <see cref="M:MegaCrit.Sts2.Core.Models.AbstractModel.ModifyHpLostAfterOsty(MegaCrit.Sts2.Core.Entities.Creatures.Creature,System.Decimal,MegaCrit.Sts2.Core.ValueProps.ValueProp,MegaCrit.Sts2.Core.Entities.Creatures.Creature,MegaCrit.Sts2.Core.Models.CardModel)" />.
+	/// redirection, use <see cref="M:MegaCrit.Sts2.Core.Models.AbstractModel.ModifyHpLostAfterOsty(MegaCrit.Sts2.Core.Entities.Creatures.Creature,System.Decimal,MegaCrit.Sts2.Core.ValueProps.ValueProp,MegaCrit.Sts2.Core.Entities.Creatures.Creature,MegaCrit.Sts2.Core.Models.CardModel,MegaCrit.Sts2.Core.Entities.Creatures.DamagePreviewTiming)" />.
 	/// Note: Only <see cref="T:MegaCrit.Sts2.Core.Models.Powers.DieForYouPower" /> causes damage redirection. If we ever get a second source of damage
 	/// redirection, we should rename this method to be more general.
 	/// </summary>
@@ -1788,8 +1789,9 @@ public abstract class AbstractModel : IComparable<AbstractModel>
 	/// <param name="props">ValueProp for amount.</param>
 	/// <param name="dealer">Creature who will be causing the HP loss.</param>
 	/// <param name="cardSource">Card that will be causing the HP loss.</param>
+	/// <param name="timing">If this is previewing damage, when the damage would be dealt.</param>
 	/// <returns>New amount of HP to be lost.</returns>
-	public virtual decimal ModifyHpLostBeforeOstyLate(Creature target, decimal amount, ValueProp props, Creature? dealer, CardModel? cardSource)
+	public virtual decimal ModifyHpLostBeforeOstyLate(Creature target, decimal amount, ValueProp props, Creature? dealer, CardModel? cardSource, DamagePreviewTiming timing)
 	{
 		return amount;
 	}
@@ -1798,7 +1800,7 @@ public abstract class AbstractModel : IComparable<AbstractModel>
 	/// Modify the amount of HP that will be lost by the target.
 	/// This runs when damage is being dealt, after block is applied.
 	/// This runs AFTER damage is redirected from Necrobinder to Osty. If you want to modify damage BEFORE this
-	/// redirection, use <see cref="M:MegaCrit.Sts2.Core.Models.AbstractModel.ModifyHpLostBeforeOsty(MegaCrit.Sts2.Core.Entities.Creatures.Creature,System.Decimal,MegaCrit.Sts2.Core.ValueProps.ValueProp,MegaCrit.Sts2.Core.Entities.Creatures.Creature,MegaCrit.Sts2.Core.Models.CardModel)" />.
+	/// redirection, use <see cref="M:MegaCrit.Sts2.Core.Models.AbstractModel.ModifyHpLostBeforeOsty(MegaCrit.Sts2.Core.Entities.Creatures.Creature,System.Decimal,MegaCrit.Sts2.Core.ValueProps.ValueProp,MegaCrit.Sts2.Core.Entities.Creatures.Creature,MegaCrit.Sts2.Core.Models.CardModel,MegaCrit.Sts2.Core.Entities.Creatures.DamagePreviewTiming)" />.
 	/// Note: Only <see cref="T:MegaCrit.Sts2.Core.Models.Powers.DieForYouPower" /> causes damage redirection. If we ever get a second source of damage
 	/// redirection, we should rename this method to be more general.
 	/// </summary>
@@ -1807,8 +1809,9 @@ public abstract class AbstractModel : IComparable<AbstractModel>
 	/// <param name="props">ValueProp for amount.</param>
 	/// <param name="dealer">Creature who will be causing the HP loss.</param>
 	/// <param name="cardSource">Card that will be causing the HP loss.</param>
+	/// <param name="timing"></param>
 	/// <returns>New amount of HP to be lost.</returns>
-	public virtual decimal ModifyHpLostAfterOsty(Creature target, decimal amount, ValueProp props, Creature? dealer, CardModel? cardSource)
+	public virtual decimal ModifyHpLostAfterOsty(Creature target, decimal amount, ValueProp props, Creature? dealer, CardModel? cardSource, DamagePreviewTiming timing)
 	{
 		return amount;
 	}
@@ -1818,7 +1821,7 @@ public abstract class AbstractModel : IComparable<AbstractModel>
 	/// Modify the amount of HP that will be lost by the target.
 	/// This runs when damage is being dealt, after block is applied.
 	/// This runs AFTER damage is redirected from Necrobinder to Osty. If you want to modify damage BEFORE this
-	/// redirection, use <see cref="M:MegaCrit.Sts2.Core.Models.AbstractModel.ModifyHpLostBeforeOsty(MegaCrit.Sts2.Core.Entities.Creatures.Creature,System.Decimal,MegaCrit.Sts2.Core.ValueProps.ValueProp,MegaCrit.Sts2.Core.Entities.Creatures.Creature,MegaCrit.Sts2.Core.Models.CardModel)" />.
+	/// redirection, use <see cref="M:MegaCrit.Sts2.Core.Models.AbstractModel.ModifyHpLostBeforeOsty(MegaCrit.Sts2.Core.Entities.Creatures.Creature,System.Decimal,MegaCrit.Sts2.Core.ValueProps.ValueProp,MegaCrit.Sts2.Core.Entities.Creatures.Creature,MegaCrit.Sts2.Core.Models.CardModel,MegaCrit.Sts2.Core.Entities.Creatures.DamagePreviewTiming)" />.
 	/// Note: Only <see cref="T:MegaCrit.Sts2.Core.Models.Powers.DieForYouPower" /> causes damage redirection. If we ever get a second source of damage
 	/// redirection, we should rename this method to be more general.
 	/// </summary>
@@ -1827,8 +1830,9 @@ public abstract class AbstractModel : IComparable<AbstractModel>
 	/// <param name="props">ValueProp for amount.</param>
 	/// <param name="dealer">Creature who will be causing the HP loss.</param>
 	/// <param name="cardSource">Card that will be causing the HP loss.</param>
+	/// <param name="timing"></param>
 	/// <returns>New amount of HP to be lost.</returns>
-	public virtual decimal ModifyHpLostAfterOstyLate(Creature target, decimal amount, ValueProp props, Creature? dealer, CardModel? cardSource)
+	public virtual decimal ModifyHpLostAfterOstyLate(Creature target, decimal amount, ValueProp props, Creature? dealer, CardModel? cardSource, DamagePreviewTiming timing)
 	{
 		return amount;
 	}

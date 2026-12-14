@@ -3,6 +3,8 @@ using System.Threading.Tasks;
 using Godot;
 using MegaCrit.Sts2.Core.Nodes.CommonUi;
 using MegaCrit.Sts2.Core.Nodes.GodotExtensions;
+using MegaCrit.Sts2.Core.Saves;
+using MegaCrit.Sts2.Core.Settings;
 
 namespace MegaCrit.Sts2.Core.Nodes.Screens.Timeline;
 
@@ -126,7 +128,7 @@ public partial class NSlotsContainer : Control
 	public override void _Process(double delta)
 	{
 		float a = Mathf.Sign(_whatsMoved.Position.X - _targetPosition.X);
-		_whatsMoved.Position = _whatsMoved.Position.Lerp(_targetPosition, (float)delta * 20f);
+		_whatsMoved.Position = _whatsMoved.Position.Lerp(_targetPosition, Mathf.Clamp((float)delta * 20f, 0f, 1f));
 		float b = Mathf.Sign(_whatsMoved.Position.X - _targetPosition.X);
 		if (Math.Abs(_whatsMoved.Position.X - _targetPosition.X) < 0.5f || !Mathf.IsEqualApprox(a, b))
 		{
@@ -139,11 +141,11 @@ public partial class NSlotsContainer : Control
 			float num3 = _epochSlots.Position.X + _epochSlots.Size.X - _whatsMoved.Size.X;
 			if (num < num2)
 			{
-				num = Mathf.Lerp(num, num2, (float)delta * 36f);
+				num = Mathf.Lerp(num, num2, Mathf.Clamp((float)delta * 36f, 0f, 1f));
 			}
 			else if (num > num3)
 			{
-				num = Mathf.Lerp(num, num3, (float)delta * 36f);
+				num = Mathf.Lerp(num, num3, Mathf.Clamp((float)delta * 36f, 0f, 1f));
 			}
 			_targetPosition = new Vector2(num, _targetPosition.Y);
 		}
@@ -169,9 +171,10 @@ public partial class NSlotsContainer : Control
 	public async Task LerpToSlot(float slotPositionX)
 	{
 		float num = _whatsMoved.GlobalPosition.X - slotPositionX + 960f - 96f + (base.Size.X - 1920f) * 0.5f;
+		bool flag = SaveManager.Instance.PrefsSave.FastMode == FastModeType.Fast;
 		_tween?.Kill();
 		_tween = CreateTween();
-		_tween.TweenProperty(_whatsMoved, "global_position:x", num, 2.5).SetEase(Tween.EaseType.InOut).SetTrans(Tween.TransitionType.Cubic);
+		_tween.TweenProperty(_whatsMoved, "global_position:x", num, flag ? 1.0 : 2.5).SetEase(Tween.EaseType.InOut).SetTrans(Tween.TransitionType.Cubic);
 		if (await _tween.AwaitFinished(this) == TweenOutcome.Finished)
 		{
 			_targetPosition = _whatsMoved.Position;

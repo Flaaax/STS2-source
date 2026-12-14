@@ -536,7 +536,6 @@ public class RunManager : IRunLobbyListener
 		EventSynchronizer = new EventSynchronizer(RunLocationTargetedBuffer, NetService, State, State, netId, State.Rng.Seed);
 		RewardSynchronizer = new RewardSynchronizer(RunLocationTargetedBuffer, NetService, State, netId);
 		RewardsSetSynchronizer = new RewardsSetSynchronizer(RunLocationTargetedBuffer, NetService, State, netId);
-		MerchantSynchronizer = new MerchantSynchronizer(NetService, State, RunLocationTargetedBuffer);
 		OneOffSynchronizer = new OneOffSynchronizer(RunLocationTargetedBuffer, NetService, State, netId);
 		TreasureRoomRelicSynchronizer = new TreasureRoomRelicSynchronizer(State, netId, ActionQueueSynchronizer, State.SharedRelicGrabBag, State.Rng.TreasureRoomRelics);
 		CombatReplayWriter = new CombatReplayWriter(PlayerChoiceSynchronizer, RewardsSetSynchronizer, ActionQueueSet, ActionQueueSynchronizer, ChecksumTracker);
@@ -568,6 +567,7 @@ public class RunManager : IRunLobbyListener
 		}
 		CombatStateSynchronizer = new CombatStateSynchronizer(NetService, RunLobby, state);
 		RestSiteSynchronizer = new RestSiteSynchronizer(RunLocationTargetedBuffer, NetService, state, NetService.NetId, RunLobby);
+		MerchantSynchronizer = new MerchantSynchronizer(NetService, state, RunLocationTargetedBuffer, MapSelectionSynchronizer, RunLobby);
 	}
 
 	/// <summary>
@@ -1102,7 +1102,7 @@ public class RunManager : IRunLobbyListener
 				{
 					return false;
 				}
-				if (SaveManager.Instance.Progress.NumberOfRuns > 0)
+				if (SaveManager.Instance.Progress.GetTotalNumberOfRuns() > 0)
 				{
 					return false;
 				}
@@ -1279,6 +1279,7 @@ public class RunManager : IRunLobbyListener
 			return null;
 		}
 		RewardsSetSynchronizer.BeforeLeavingRoom();
+		await State.CurrentRoom.BeforeExit(State);
 		AbstractRoom currentRoom = State.PopCurrentRoom();
 		await currentRoom.Exit(State);
 		this.RoomExited?.Invoke();
@@ -1779,6 +1780,7 @@ public class RunManager : IRunLobbyListener
 			RewardSynchronizer.Dispose();
 			RewardsSetSynchronizer.Dispose();
 			RestSiteSynchronizer.Dispose();
+			MerchantSynchronizer.Dispose();
 			FlavorSynchronizer.Dispose();
 			ChecksumTracker.Dispose();
 			if (RunLobby != null)
@@ -1839,6 +1841,7 @@ public class RunManager : IRunLobbyListener
 		{
 			using (SaveManager.Instance.BeginSaveBatch())
 			{
+				int dreadStreak = AscensionHelper.GetDreadStreak(state);
 				postRunProgressUpdateResult = SaveManager.Instance.UpdateProgressWithRunData(serializableRun, isVictory);
 				foreach (string discoveredEpoch in me2.DiscoveredEpochs)
 				{
@@ -1848,9 +1851,9 @@ public class RunManager : IRunLobbyListener
 					}
 				}
 				AchievementsHelper.AfterRunEnded(state, me, isVictory);
-				RunHistoryUtilities.CreateRunHistoryEntry(serializableRun, isVictory, IsAbandoned, NetService.Platform);
+				RunHistoryUtilities.CreateRunHistoryEntry(serializableRun, isVictory, IsAbandoned, dreadStreak, NetService.Platform);
 				MetricUtilities.UploadRunMetrics(serializableRun, isVictory, NetService.NetId);
-				if (SaveManager.Instance.Progress.NumberOfRuns == 5)
+				if (SaveManager.Instance.Progress.GetTotalNumberOfRuns() == 5)
 				{
 					MetricUtilities.UploadSettingsMetric();
 				}

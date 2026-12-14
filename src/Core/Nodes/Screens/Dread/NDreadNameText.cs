@@ -39,7 +39,7 @@ public partial class NDreadNameText : Control
 	public void SetNameText(LocString locString, Color color)
 	{
 		string formattedText = locString.GetFormattedText();
-		string text = formattedText.ToUpper();
+		string text = formattedText.ToUpper(LocManager.Instance.CultureInfo);
 		_nameEffect.CenterCharacter = GetTextCenterGlyphIndex(text, _nameLabel.GetThemeFont(ThemeConstants.RichTextLabel.NormalFont, "RichTextLabel"), _nameLabel.GetThemeFontSize(ThemeConstants.RichTextLabel.NormalFontSize, "RichTextLabel"));
 		_nameLabel.SelfModulate = color;
 		_nameLabel.Text = "[ancient_banner]" + text + "[/ancient_banner]";
